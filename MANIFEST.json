@@ -1,0 +1,99 @@
+{
+  "archive": "determinantal-hydrohedron-v9",
+  "title": "Realizable Hydrodynamic Dispersion Relations: Reversible-to-RTA Collapse, Nonreversible Coercive Envelopes, and a Certified Nonreversible Separation Witness",
+  "author": "Whetstone Math",
+  "contact": "whetstone@outside-context.dev",
+  "file_count": 18,
+  "files": [
+    {
+      "path": "BUILD_RECEIPT.log",
+      "bytes": 6452,
+      "sha256": "913506488ad92090d9f388c74132c86e2593a9220e39b9b5cf91fd522fd77c0e"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1071,
+      "sha256": "4951995b4467224c11bade2f4159f5fb3b102254ea2db810830410a7f0e1a1ec"
+    },
+    {
+      "path": "README.md",
+      "bytes": 7719,
+      "sha256": "fdfa96e8bb3cd91dde291fbbfe7db2d91dc09c44938036cffea3bfce54149839"
+    },
+    {
+      "path": "THEOREM_MAP.json",
+      "bytes": 23918,
+      "sha256": "69b3a10f85edee73ade5056c94cedea59ed4f55200d56e8752b195bb75ef21fe"
+    },
+    {
+      "path": "assets/overview.png",
+      "bytes": 115447,
+      "sha256": "4bbfcfb380d5a990772a71b5d2d03f5c6941816caed9dbbaf0ace38f9a65d369"
+    },
+    {
+      "path": "lean/DeterminantalHydrohedron.lean",
+      "bytes": 53295,
+      "sha256": "09383ff234f520c97a7f5d3bd9d405c0e69feef6c9d0c79420ead468a2135aa8"
+    },
+    {
+      "path": "lean/DeterminantalHydrohedron/AxiomAudit.lean",
+      "bytes": 6472,
+      "sha256": "119edad79792cd461dc1bb3d1614216d7a3908308520d4e55939cf80decc8b48"
+    },
+    {
+      "path": "lean/lakefile.toml",
+      "bytes": 242,
+      "sha256": "45b245b6754bf6d0b5be6b4604828ebb75ed7d276da43d2d7c6cf0bb457ad8a1"
+    },
+    {
+      "path": "lean/lean-toolchain",
+      "bytes": 25,
+      "sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+    },
+    {
+      "path": "paper/figures/fig1_transport_hierarchy.pdf",
+      "bytes": 58734,
+      "sha256": "a4317716dd0fdf5be3f2671fb34f4f1ec17f8851c0a19e827c4ac9b07f35be3a"
+    },
+    {
+      "path": "paper/figures/fig2_sound_separation.pdf",
+      "bytes": 57356,
+      "sha256": "8b20eb8acf435fd57fc1da46a8c509d5354ff87432cf258f5b61e36e4746b20e"
+    },
+    {
+      "path": "paper/figures/fig3_sectorial_and_N4.pdf",
+      "bytes": 48838,
+      "sha256": "4ee9944180ed5ccb2f13d551da669b949f99a8b08a36a028e8181b7c041e8d2c"
+    },
+    {
+      "path": "paper/generate_figs.py",
+      "bytes": 17631,
+      "sha256": "e574c4108514cd6108a440668b78ededb47f042b10e673f9b41adf1d8466811f"
+    },
+    {
+      "path": "paper/main.pdf",
+      "bytes": 888815,
+      "sha256": "d2ebccc59378387325a9bf666a717fb7ce581beb7a4de1be7e26c17d4d66a1b9"
+    },
+    {
+      "path": "paper/main.tex",
+      "bytes": 152841,
+      "sha256": "2b3a855bb162a998383391b06ee52b3a6d3e71cd328a495fc99699a3b3769236"
+    },
+    {
+      "path": "test_verify_negative.py",
+      "bytes": 13426,
+      "sha256": "9a41f859f9c41c7a00137703ecbd088ed29a1a994c69f41dcd0d8143e901dc75"
+    },
+    {
+      "path": "verify.py",
+      "bytes": 112611,
+      "sha256": "c2c719ac4e60814681b7cf4046a344dc68bb4c3fe4e3bc972b87511879cbf874"
+    },
+    {
+      "path": "verify_arb_receipt.json",
+      "bytes": 8373,
+      "sha256": "7d96a6a20cad7c8a55f93d36a3014a0fd1f71808de81230a976435f06a6df614"
+    }
+  ]
+}

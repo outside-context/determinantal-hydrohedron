@@ -1,0 +1,390 @@
+{
+  "schema": "whetstone-theorem-map/v2",
+  "paper": "paper/main.pdf",
+  "title": "Realizable Hydrodynamic Dispersion Relations: Reversible-to-RTA Collapse, Nonreversible Coercive Envelopes, and a Certified Nonreversible Separation Witness",
+  "author": "Whetstone Math",
+  "contact": "whetstone@outside-context.dev",
+  "lean_package": {
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "root": "lean/",
+    "module": "DeterminantalHydrohedron",
+    "audit_module": "DeterminantalHydrohedron.AxiomAudit",
+    "audited_theorems": 36,
+    "principal_load_bearing_certificates": 10,
+    "supporting_identities_and_helpers": 26,
+    "total_declarations": 203,
+    "total_declarations_note": "10 principal polynomial/matrix certificates + 26 supporting identities/helpers (36 designated declarations / 203 total non-internal declarations in the DeterminantalHydrohedron namespace).",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "quot_only_theorems": [
+      "DeterminantalHydrohedron.finSum_ext"
+    ],
+    "scope_boundary": "The mathematical module DeterminantalHydrohedron (pure Init, Lean v4.36.0) checks strictly inside Lean's kernel (0 sorry, 0 native_decide, standard axioms only, enforced at compile time in AxiomAudit.lean) 10 principal polynomial/matrix certificates (Order-4 piecewise-cubic scalar optimization theorem_A1_upper/lower plus the 8 matrix-linked 5x5 witness certificates: parity, rQuad contraction & SOS coercivity, exact rho_*^2, exact D_* & rational breach arithmetic, exact beta_{4*}, generic Laplace det5MatK & formal Taylor-derivative lock, Bezout eliminant identity, and 8-step integer Schur-Cohn exclusion) together with 26 supporting identities, Gram/Hankel checks, low-order moment rewrites, and helpers. All complex-analytic proofs and inspectable algebraic-to-analytic bridges are documented explicitly in Appendix D (Chain of Trust) of paper/main.pdf.",
+    "comment_label_note": "lean/DeterminantalHydrohedron.lean is frozen byte-for-byte from v8; its internal comments referring to 'Theorem 2.5' and 'Theorem 5.1' correspond to Remark 2.5 and Proposition 5.1 in paper/main.pdf, and theorem_A3_sound_order3_bounds corresponds to the drifting diffusive Order-3 slice of Corollary 3.3(4)."
+  },
+  "verifiers": {
+    "stdlib_verifier": "verify.py (Python >= 3.9; live-parses N5_P_int, N5_dP_int, and N5_disc_coeffs directly from lean/DeterminantalHydrohedron.lean, verifies the exact e_0-resolvent cofactor resultant Res_lam(P_int, C), and verifies the BDNK (4,4) similarity scaling)",
+    "verifier_suites": 5,
+    "optional_arb_suite": "verify.py --with-arb (Suite 6: python-flint 0.9.0, 80-digit working precision, builds its shifted polynomial directly from Suite 1's live-parsed Lean N5_P_int dictionary with live sync check, refinement hint tol=1e-55, maxprec=512, strictly native Arb comparisons with zero float() casts, certified complex real/imag and radial root-ball half-widths < 1e-70, exact fmpz_poly square-free discriminant check, explicit 6-outer-root separation, and 3,072 interval Rouche sheet-separation inequalities certifying R_phys(V_*, H_*) = |w_0|^{1/2} exact; full raw output archived in verify_arb_receipt.json)",
+    "negative_suite": "test_verify_negative.py",
+    "negative_test_count": 26
+  },
+  "results": [
+    {
+      "id": "lem:block",
+      "label": "Lemma 2.2",
+      "section": "2.2",
+      "title": "Block-Diagonal Structure of H",
+      "summary": "If a densely defined operator H satisfies e_0 in D(H), H e_0 = 0, and Re <u, H u> >= gamma ||P_perp u||^2 for some gamma >= 0, then automatically e_0 in D(H^dagger), H^dagger e_0 = 0, and H = 0 (+) H_perp reduces C e_0 (+) e_0^perp.",
+      "lean_declarations": [],
+      "exact_instance_checks": [],
+      "numerical_sanity_checks": [],
+      "source_hygiene": [],
+      "classical_only_steps": [
+        "Perturbation u_t = e_0 + t v as t -> 0+- on dense domain D(H) directly proving e_0 in D(H^dagger) and H^dagger e_0 = 0"
+      ],
+      "figures": []
+    },
+    {
+      "id": "prop:lmi",
+      "label": "Proposition 2.3",
+      "section": "2.2",
+      "title": "Gram LMI Equivalence to Finite-Dimensional Coercive Realizability",
+      "summary": "For gamma > 0 and jet order K >= 1, feasibility of the finite-order Gram LMI (G >= 0, G e_0 = e_0, G +- X >= 0, M + M^dagger >= 2 gamma (G - e_0 e_0^dagger)) is equivalent to realizability (infinite- or finite-dimensional) of dimension rank G <= K + 1 (preserving reversibility M = M^dagger and real matrices).",
+      "lean_declarations": [],
+      "exact_instance_checks": [],
+      "numerical_sanity_checks": [],
+      "source_hygiene": [],
+      "classical_only_steps": [
+        "PSD Cauchy-Schwarz kernel inclusion ker G subset ker X cap ker M cap ker M^dagger, surjective Gram factorization G = U^dagger U with e_0^dagger U^+ = u_0^dagger, and simplicity of lambda = 0 under gamma > 0"
+      ],
+      "figures": []
+    },
+    {
+      "id": "thm:A0",
+      "label": "Remark 2.5",
+      "section": "2.2",
+      "title": "Real-Complex Gram LMI Reduction",
+      "summary": "For real dispersion jets, projecting any complex Hermitian Gram LMI solution (G, X) to (Re G, Re X) yields a real symmetric solution for the exact same jet, preserving reversibility M = M^dagger.",
+      "lean_declarations": [
+        "DeterminantalHydrohedron.finSum_ext",
+        "DeterminantalHydrohedron.sq_nonneg",
+        "DeterminantalHydrohedron.rpsd_of_cpsd",
+        "DeterminantalHydrohedron.theorem_A0_real_complex_reduction",
+        "DeterminantalHydrohedron.theorem_A0_reversibility_preserved"
+      ],
+      "exact_instance_checks": [],
+      "numerical_sanity_checks": [],
+      "source_hygiene": [
+        "suite_5_lean_and_metadata_hygiene"
+      ],
+      "classical_only_steps": [
+        "Realization interpretation via Proposition 2.3; Lean formalizes the algebraic Gram LMI projection over any CommRing with order relation [LE K]"
+      ],
+      "figures": []
+    },
+    {
+      "id": "thm:A3",
+      "label": "Theorem 3.1",
+      "section": "3",
+      "title": "All-Order Reversible-to-RTA Collapse & Voiculescu Free R-Transform",
+      "summary": "Every reversible covariantly stable causal operator (H = H^dagger = P_perp + Delta with Delta >= 0, any dimension N <= infty, including unbounded self-adjoint H) collapses at all orders onto the effective RTA dispersion germ of a unique measure mu in P([-1, 1]) with lambda(z) = z R_mu(-z) = sum_{n>=1} (-1)^{n-1} kappa_n(mu) z^n, identifying R_K^rev(gamma=1) = Phi^{-1}(H_K([-1, 1])) for all K >= 1. In finite dimensions, the Cauchy-transform representation specializes Dinh-Le-Vuong (arXiv:2610.31851, Lemma 3.2; lineage Heinavaara arXiv:2310.03227, Paunescu-Radulescu-Thom arXiv:2611.23122, Dinh-Le-Ho arXiv:2612.04952) via S = I - H, T = V; new contributions are the hydrodynamic effective-RTA / Voiculescu R-transform and Hausdorff moment-body characterization (lifting Gavassino arXiv:2607.10148 Thm. 3 to all orders) and the general unbounded Hilbert-space extension (Part B).",
+      "lean_declarations": [
+        "DeterminantalHydrohedron.phiDiff_inv_left",
+        "DeterminantalHydrohedron.phiDiff_inv_right"
+      ],
+      "exact_instance_checks": [
+        "suite_2_voiculescu_free_R_and_hankel"
+      ],
+      "numerical_sanity_checks": [],
+      "source_hygiene": [],
+      "classical_only_steps": [
+        "Lean covers only the 3-variable Order-6 symmetric polynomial inversion phiDiff_inv_left/right",
+        "Part A: direct finite-N specialization of Dinh-Le-Vuong (arXiv:2610.31851, Lemma 3.2) via S = I - H, T = V, plus self-contained specialized Rouche homotopy t -> 0+, Sylvester inertia + Hellmann-Feynman z'(s) > 0, Schwarz reflection, Riesz-Herglotz-Nevanlinna, and Helly/Weierstrass uniqueness",
+        "Part B: general unbounded self-adjoint Hilbert-space extension via analytic family of type (A) (Kato Ch. VII), Krylov compression onto span{psi_0, ..., psi_K}, and weak-* Helly limit"
+      ],
+      "figures": [
+        "paper/figures/fig3_sectorial_and_N4.pdf"
+      ]
+    },
+    {
+      "id": "cor:A3_bodies",
+      "label": "Corollary 3.3",
+      "section": "3",
+      "title": "Exact Closed-Form Reversible Diffusion & Drifting-Diffusive Moment Bodies",
+      "summary": "Exact closed-form Order-4, Order-6 (boundary rigidity), and Order-8 (Schur-complement slice) reversible diffusion moment bodies, Order-3 drifting diffusive bounds, Wigner semicircle exact pure diffusion ((2+1)D massless RTA shear), and exact rational Order-6/Order-8 Hankel infeasibility certificates.",
+      "lean_declarations": [
+        "DeterminantalHydrohedron.theorem_A3_order4_iff",
+        "DeterminantalHydrohedron.theorem_A3_order6_upper_iff",
+        "DeterminantalHydrohedron.theorem_A3_order6_lower_iff",
+        "DeterminantalHydrohedron.theorem_A3_order6_width_factorization",
+        "DeterminantalHydrohedron.theorem_A3_order8_iff",
+        "DeterminantalHydrohedron.theorem_A3_sound_order3_bounds",
+        "DeterminantalHydrohedron.cert_order6_rev_infeasible",
+        "DeterminantalHydrohedron.cert_order8_rev_infeasible"
+      ],
+      "exact_instance_checks": [
+        "suite_2_voiculescu_free_R_and_hankel"
+      ],
+      "numerical_sanity_checks": [],
+      "source_hygiene": [],
+      "classical_only_steps": [
+        "Truncated Hausdorff moment Hankel PSD equivalence on [0, 1] and [-1, 1] (Akhiezer, Krein-Nudelman); Lean proves the algebraic determinant rewrites and denominator-cleared Hankel infeasibility arithmetic"
+      ],
+      "figures": [
+        "paper/figures/fig3_sectorial_and_N4.pdf"
+      ]
+    },
+    {
+      "id": "thm:A1",
+      "label": "Theorem 4.1",
+      "section": "4",
+      "title": "Order-4 Coercive Piecewise-Cubic Envelope",
+      "summary": "For any bounded or m-accretive coercive diffusive system (gamma = 1, real d in [0, 1]), min(2d^2 - d, d^2(2d - 1)) <= Re lambda_4 <= max(d^2, d(1 - 2d + 2d^2)), saturated by explicit 3D/4D normal witnesses, isometric direct-sum interpolation, and Z_2-symmetric realizations of dimension <= 5.",
+      "lean_declarations": [
+        "DeterminantalHydrohedron.theorem_A1_cayley_scalar_bound",
+        "DeterminantalHydrohedron.theorem_A1_upper",
+        "DeterminantalHydrohedron.theorem_A1_lower",
+        "DeterminantalHydrohedron.theorem_A1_witness_3D_lower",
+        "DeterminantalHydrohedron.theorem_A1_witness_4D_upper",
+        "DeterminantalHydrohedron.theorem_A1_strict_separation_rational"
+      ],
+      "exact_instance_checks": [
+        "suite_3_theorem_A1_coercive_witnesses"
+      ],
+      "numerical_sanity_checks": [],
+      "source_hygiene": [],
+      "classical_only_steps": [
+        "Hilbert-space Cayley contraction C = 2 H_perp^{-1} - I (||C|| <= 1) giving T^dagger T, T T^dagger <= Re T directly",
+        "Isometric direct-sum interpolation for normal interior attainment and checkerboard Gram averaging for Z_2-symmetric dim <= 5 attainment"
+      ],
+      "figures": [
+        "paper/figures/fig3_sectorial_and_N4.pdf"
+      ]
+    },
+    {
+      "id": "cor:drift_order3",
+      "label": "Corollary 4.3",
+      "section": "4",
+      "title": "Drifting Order-3 Coercive Envelope",
+      "summary": "For any coercive system (gamma = 1) with linear speed c_s in [0, 1) and real d in [0, 1 - c_s^2], -(1+c_s)d + d^2/(1+c_s) <= Re lambda_3 <= (1+c_s)d - (1+3c_s)d^2/(1-c_s^2), saturated across the slice by finite-dimensional real normal operators (explicit 3x3 upper-boundary witness).",
+      "lean_declarations": [],
+      "exact_instance_checks": [
+        "suite_3_theorem_A1_coercive_witnesses"
+      ],
+      "numerical_sanity_checks": [],
+      "source_hygiene": [],
+      "classical_only_steps": [
+        "Schur-complement bounds of I +- V >= 0, Hilbert-space Cayley contraction, and isometric direct-sum interior attainment"
+      ],
+      "figures": []
+    },
+    {
+      "id": "thm:egervary",
+      "label": "Theorem 4.4",
+      "section": "4",
+      "title": "All-Order Normal Attainment via Egervary Finite Unitary Dilation",
+      "summary": "For every finite jet order K >= 1, R_K^normal(gamma = 1) = R_K(gamma = 1): Gram compression plus Egervary's phase-shifted finite unitary M-dilation (M = max(1, K - 1)) of the Cayley contraction C = 2 H_perp^{-1} - I yields a finite-dimensional normal realization (Re H_tilde_perp = I, dim <= 1 + K^2 complex or 1 + 2K^2 real via realification) matching the entire dispersion jet through order K.",
+      "lean_declarations": [],
+      "exact_instance_checks": [],
+      "numerical_sanity_checks": [
+        "suite_3_theorem_A1_coercive_witnesses"
+      ],
+      "source_hygiene": [],
+      "classical_only_steps": [
+        "Gram compression (Proposition 2.3), phase-shifted Egervary finite unitary M-dilation with det(I + U_0) = det(I + C) != 0 avoiding -1 in sigma(U_xi), spectral theorem Re((I + U_xi)/2)^{-1} = I, Feshbach word-compression bound (j + 1 <= K - 1 = M), and realification for real jets"
+      ],
+      "figures": []
+    },
+    {
+      "id": "thm:A4",
+      "label": "Proposition 5.1",
+      "section": "5.2",
+      "title": "Dissipative Transfer of Pajer-Salehian Ceilings and Bounded-Relaxation Bound",
+      "summary": "Via Kato numerical-range inclusion, transfers the non-dissipative bounds of Pajer-Salehian (arXiv:2611.38176) verbatim to all dissipative reversible operators (N <= infty, H = H^dagger >= 0, arbitrary gamma >= 0) without assuming c_s = alpha_3 = 0 (Parts 1, 2, 4: R D <= 8/(3 pi), |R^3 beta_4| <= 16(1+sqrt(2))/(15 pi), R Gamma_s^rev(c_s) <= B_rev(c_s) := (16/(3 pi)) cos^3 alpha <= 4(1 - |c_s|)), and adds the H >= 0 Rogosinski wedge -R D <= R^3 beta_4 <= 3 R D with degeneracy rigidity (Part 3) and a 3-line Fourier bound R^2 D <= M for bounded reversible 0 <= H <= M I (Part 5).",
+      "lean_declarations": [
+        "DeterminantalHydrohedron.theorem_A4_numrange_bounds",
+        "DeterminantalHydrohedron.theorem_A4_trig_wedge"
+      ],
+      "exact_instance_checks": [],
+      "numerical_sanity_checks": [
+        "suite_4_theorem_A4_A5_and_sound_witness"
+      ],
+      "source_hygiene": [],
+      "classical_only_steps": [
+        "Neumann-series resolvent argument, connectedness of C \\ cl(W(T(k))), Kato Ch. V Theorem 3.2 numerical-range inclusion",
+        "Reality symmetry, Fourier orthogonality, half-circle wedge, Cauchy-Riemann rigidity, Neyman-Pearson maximization, maximum principle on omega_a (Appendix C), and 3-line Fourier proof of R^2 D <= M (plus derived-univalence Gronwall remark for RTA)"
+      ],
+      "figures": [
+        "paper/figures/fig1_transport_hierarchy.pdf",
+        "paper/figures/fig2_sound_separation.pdf"
+      ]
+    },
+    {
+      "id": "prop:cheb_sharp",
+      "label": "Proposition 5.2",
+      "section": "5.3",
+      "title": "Coupled Reversible Sharpness and Chebyshev-U_n Realization",
+      "summary": "Combines Pajer-Salehian's Appendix A graph-Laplacian finite-dimensional pencils (arXiv:2611.38176) with an explicit Chebyshev-U_n unilateral-shift realization in R_infty^{rev,pole}(1) (Appendix B) to establish sup_{R_fin^rev(1)} D = sup_{R_infty^{rev,pole}(1)} D = 8/(3 pi).",
+      "lean_declarations": [],
+      "exact_instance_checks": [],
+      "numerical_sanity_checks": [
+        "suite_4_theorem_A4_A5_and_sound_witness"
+      ],
+      "source_hygiene": [],
+      "classical_only_steps": [
+        "Pajer-Salehian Appendix A bipartite graph-Laplacian positivity for finite-dimensional sharpness",
+        "Chebyshev-U_n Wiener-Hopf factorization, analytic uniform isolation proof, and Fredholm index-0 discrete-pole + nonvanishing e_0-resolvent residue proof (Appendix B)"
+      ],
+      "figures": [
+        "paper/figures/fig1_transport_hierarchy.pdf"
+      ]
+    },
+    {
+      "id": "cor:rigidity",
+      "label": "Corollary 5.3",
+      "section": "5.3",
+      "title": "Diffusion-Wall Rigidity and Strict Finite-Dimensional Nonattainment",
+      "summary": "Transfers Pajer-Salehian's uniqueness and strict nonattainment (arXiv:2611.38176, Sections 4.2 and 7.3) to dissipative reversible pencils: omega_ext is the unique extremizer at D = 8/(3 pi) and its logarithmic branch cut forces D < 8/(3 pi) strictly across R_fin^rev(1).",
+      "lean_declarations": [],
+      "exact_instance_checks": [],
+      "numerical_sanity_checks": [],
+      "source_hygiene": [],
+      "classical_only_steps": [
+        "Fatou radial boundary limit + Poisson-integral uniqueness fixing omega_0 = omega_ext, and logarithmic monodromy non-algebraicity"
+      ],
+      "figures": [
+        "paper/figures/fig1_transport_hierarchy.pdf"
+      ]
+    },
+    {
+      "id": "thm:A5",
+      "label": "Theorem 6.1",
+      "section": "6.1",
+      "title": "Kato-Sectorial Continuous Diffusion Ceiling",
+      "summary": "Every m-sectorial operator with Kato parameter rho < infty (automatically finite for strictly coercive gamma > 0 finite-dimensional systems) obeys R Re D <= min{8/(3 pi) + 4 rho/pi, (4/pi)(1 + rho/(3 sqrt(1 + rho^2)))} < 16/(3 pi).",
+      "lean_declarations": [
+        "DeterminantalHydrohedron.theorem_A5_kato_sectorial_bounds",
+        "DeterminantalHydrohedron.theorem_A5_companion_bound"
+      ],
+      "exact_instance_checks": [],
+      "numerical_sanity_checks": [
+        "suite_4_theorem_A4_A5_and_sound_witness"
+      ],
+      "source_hygiene": [],
+      "classical_only_steps": [
+        "Lemma 2.2 form reduction (Kato Ch. VI Thm. 2.1), Neumann-series resolvent, Kato Ch. V Theorem 3.2 numerical-range inclusion, and Fourier integration"
+      ],
+      "figures": [
+        "paper/figures/fig3_sectorial_and_N4.pdf"
+      ]
+    },
+    {
+      "id": "thm:N5",
+      "label": "Theorem 6.3",
+      "section": "6.2",
+      "title": "Certified Exact Rational 5x5 Nonreversible Separation Witness (machine-checked algebraic certificate + classical root-exclusion proof)",
+      "summary": "Explicit 5x5 rational pencil (V_*, H_*) with ||V_*||_2 = 1, parity involution J, strict SOS coercivity gamma = 1/625 > 0, oscillatory gapped spectrum {1, 0.5203, 0.2286 +- 0.5295i}, nonnormality (47646 != 60646, exact rho_*^2 = 938875/92), exact D_* = 25680625/8450703 and beta_{4*} = -8780344227207143359375/603501725401045578927, and two independent root-exclusion methods (pure-Z 8-step Schur-Cohn + 80-digit native Arb) proving R_phys(V_*, H_*) D_* >= 0.86571757... > 8/(3 pi). Exactness R_phys(V_*, H_*) = |w_0|^{1/2} is certified separately in Remark 6.4 via 3,072 Arb interval Rouche checks.",
+      "lean_declarations": [
+        "DeterminantalHydrohedron.cert_N5_parity_involution",
+        "DeterminantalHydrohedron.cert_N5_strict_separation_coercivity",
+        "DeterminantalHydrohedron.cert_N5_kato_sectorial_rho_sq",
+        "DeterminantalHydrohedron.cert_N5_strict_separation_arithmetic",
+        "DeterminantalHydrohedron.cert_N5_beta4_exact",
+        "DeterminantalHydrohedron.cert_N5_charpoly_det5",
+        "DeterminantalHydrohedron.cert_N5_bezout_discriminant",
+        "DeterminantalHydrohedron.cert_N5_double_root_implies_disc_zero",
+        "DeterminantalHydrohedron.cert_N5_disc_coeffs_match",
+        "DeterminantalHydrohedron.cert_N5_schur_cohn_284881",
+        "DeterminantalHydrohedron.cert_N5_nonnormal_and_schur_invariants"
+      ],
+      "exact_instance_checks": [
+        "suite_1_N5_witness_path1_exact",
+        "suite_6_N5_witness_path2_arb"
+      ],
+      "numerical_sanity_checks": [
+        "suite_4_theorem_A4_A5_and_sound_witness"
+      ],
+      "source_hygiene": [
+        "suite_5_lean_and_metadata_hygiene"
+      ],
+      "classical_only_steps": [
+        "Inspectable algebraic/matrix bridges listed in Appendix D (det5MatK, row-scaling rule, Int-to-C extension, 3x3 skew spectrum, Boolean Schur-Cohn soundness)",
+        "Closed-disc Schur-Cohn / Rouche induction on |X| <= 1 and Monodromy Theorem on |z| < R_rat",
+        "Constant bound pi > 3.141592 (bracketed via Machin's identity in verify.py)"
+      ],
+      "figures": [
+        "paper/figures/fig1_transport_hierarchy.pdf",
+        "paper/figures/fig3_sectorial_and_N4.pdf"
+      ]
+    },
+    {
+      "id": "rem:N5_exact",
+      "label": "Remark 6.4",
+      "section": "6.2",
+      "title": "Certified Exactness R_phys(V_*, H_*) = |w_0|^{1/2} via Interval Rouche Sheet Separation",
+      "summary": "Exact fmpz_poly square-freeness gcd(D_tilde, D_tilde') = 1 plus 3,072 80-digit native Arb interval Rouche inequalities (using Suite 1's live-parsed Lean N5_P_int polynomial) across 1,024 subintervals covering t in [0, 1] isolate three simple sheets inside pairwise-disjoint radius-1/20 discs excluding lambda = 0 at t = 0, forcing the remaining two sheets (including the hydrodynamic branch) to form a genuine square-root branch point at w_0, certifying R_phys(V_*, H_*) = |w_0|^{1/2} exact. Additionally, Suite 1 verifies the exact e_0-resolvent cofactor resultant Res_lam(P_int, C) = c * w^5 * (174421875 w - 613723306) * (79013109375 w - 295458330808), whose nonzero roots lie far outside |w| <= R_phys^2, ruling out residue cancellation on 0 < |k| < R_phys.",
+      "lean_declarations": [],
+      "exact_instance_checks": [
+        "suite_1_N5_witness_path1_exact",
+        "suite_6_N5_witness_path2_arb"
+      ],
+      "numerical_sanity_checks": [
+        "suite_4_theorem_A4_A5_and_sound_witness"
+      ],
+      "source_hygiene": [],
+      "classical_only_steps": [
+        "Rouche's theorem on the three pairwise-disjoint moving closed discs and square-free discriminant non-holomorphicity argument at a simple double collision"
+      ],
+      "figures": [
+        "paper/figures/fig1_transport_hierarchy.pdf",
+        "paper/figures/fig3_sectorial_and_N4.pdf"
+      ]
+    },
+    {
+      "id": "cor:hierarchy",
+      "label": "Corollary 6.6",
+      "section": "6.2",
+      "title": "Strict Operator Hierarchy Across Coupled Classes",
+      "summary": "Combines Propositions 5.1, 5.2 with Theorems 6.1, 6.3 via rescaling H_hat = H_*/R_rat and HSSW's boundary-singular extremizer omega_* (arXiv:2305.07703 App. A Eq. (32), pole-like divergences with logarithmic branch points at k = +-1) to establish R_5^{coer}(1) \\ R_infty^{rev,pole}(1) != empty and R_infty^{rev,pole}(1) = R_infty^{(0),pole}(1) subsetneq R_infty^{(rho<infty),pole}(1) subsetneq H_disc(1); Appendix C treats coupled-pole loopholes and the 6D RTA degree-6 obstruction.",
+      "lean_declarations": [],
+      "exact_instance_checks": [
+        "suite_1_N5_witness_path1_exact"
+      ],
+      "numerical_sanity_checks": [
+        "suite_4_theorem_A4_A5_and_sound_witness"
+      ],
+      "source_hygiene": [],
+      "classical_only_steps": [
+        "Unit-radius rescaling, extended maximum principle on omega_* in H_disc(1), and Appendix C decoupled-annulus / 6D degree-6 proofs"
+      ],
+      "figures": [
+        "paper/figures/fig1_transport_hierarchy.pdf"
+      ]
+    },
+    {
+      "id": "prop:bdnk_max",
+      "label": "Proposition 6.7",
+      "section": "6.3",
+      "title": "Exact Conformal BDNK Causal-Window Maximum",
+      "summary": "Proves analytically from Serantes Eq. (7.51) (arXiv:2612.02945) that across the entire conformal BDNK causal window a_1 >= 4, a_2 > 0, 1/a_1 + 3/a_2 <= 1, every admissible choice obeys R_phys <= sqrt(3)/(8 bar_eta) and R_phys Gamma_s <= sqrt(3)/6 ~ 0.248 B_rev(1/sqrt(3)), uniquely attained at the causal corner (a_1, a_2) = (4, 4).",
+      "lean_declarations": [],
+      "exact_instance_checks": [
+        "suite_4_theorem_A4_A5_and_sound_witness"
+      ],
+      "numerical_sanity_checks": [
+        "suite_4_theorem_A4_A5_and_sound_witness"
+      ],
+      "source_hygiene": [],
+      "classical_only_steps": [
+        "Exact polynomial factorization in (x, y, r, Q), monotonicity on the causal boundary y = (1 - x)/3, corner factorization at Q_0 = 1/64, and first-critical-point obstruction to holomorphic continuation along imaginary momentum"
+      ],
+      "figures": [
+        "paper/figures/fig2_sound_separation.pdf"
+      ]
+    }
+  ]
+}

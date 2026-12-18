@@ -1,0 +1,1263 @@
+\pdfoutput=1
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+\documentclass[11pt]{article}
+
+\usepackage[margin=0.90in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\DeclareUnicodeCharacter{0144}{\'n}
+\DeclareUnicodeCharacter{0107}{\'c}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[obeyspaces]{url}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+
+\linespread{1.05}
+\emergencystretch=2.0em
+\clubpenalty=10000
+\widowpenalty=10000
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{11pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.80}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\DeclareUrlCommand\code{\urlstyle{tt}}
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\_\do\.}
+\makeatother
+
+\hypersetup{
+  pdftitle={Realizable Hydrodynamic Dispersion Relations: Reversible-to-RTA Collapse, Nonreversible Coercive Envelopes, and a Certified Nonreversible Separation Witness},
+  pdfauthor={Whetstone Math},
+  pdfcreator={},
+  pdfproducer={},
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\Hdisc}{\mathcal{H}_{\mathrm{disc}}}
+\newcommand{\cs}{c_s}
+\DeclareMathOperator{\RePart}{Re}
+\DeclareMathOperator{\ImPart}{Im}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\cof}{cof}
+\DeclareMathOperator{\adj}{adj}
+
+\title{\Large\bfseries Realizable Hydrodynamic Dispersion Relations:\\Reversible-to-RTA Collapse, Nonreversible Coercive Envelopes,\\and a Certified Nonreversible Separation Witness}
+\author{Whetstone Math}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In a broad class of linear relativistic dissipative models---including symmetric-hyperbolic PDEs, Israel--Stewart/BDNK linearizations, and linearized kinetic equations---hydrodynamic dispersion branches arise from covariantly stable operator pencils $\omega(k)\in\sigma(kV-iH)$ with $V=V^\dagger$, $\|V\|_{\mathrm{op}}\le 1$, $He_0=0$, and $\RePart\langle u,Hu\rangle\ge\gamma\|P_\perp u\|^2$ ($\gamma\ge 0$). We establish a structural characterization of reversible dispersion germs and nonreversible fixed-coercivity envelopes, together with a certified strict fixed-radius separation between reversible and nonreversible pencils ($+2.0\%$ breach; open nonreversible supremum interval $[0.865718, \frac{16}{3\pi}]$).
+
+In the fixed-coercivity regime ($\gamma=1$), finite-order Gram LMI feasibility equals finite-dimensional realizability ($\dim\le K+1$), and \emph{every} reversible relaxation operator ($H=H^\dagger=P_\perp+\Delta$, $\Delta\succeq 0$, any dimension $N\le\infty$, including unbounded self-adjoint $H$) collapses at all orders onto a unique effective relaxation-time-approximation (RTA) measure $\mu\in\cP([-1,1])$ via Voiculescu's free $R$-transform, $\lambda(z)=zR_\mu(-z)=\sum_{n\ge 1}(-1)^{n-1}\kappa_n(\mu)z^n$ (specializing the finite-dimensional selected-root Herglotz theorem of Dinh--Le--Vuong, \code{arXiv:2610.31851}, to $S=I-H$, extending it to arbitrary unbounded self-adjoint Hilbert-space operators, lifting Gavassino's order-2 bound to all orders, and realizing $\Delta=cP_\perp$ as Nica--Speicher free compression). Dropping reversibility strictly enlarges the fixed-coercivity coefficient bodies to sharp piecewise-cubic (Order-4 diffusion) and quadratic (Order-3 drifting) envelopes via Hilbert-space Cayley contraction, while Egerv\'ary's finite unitary dilation proves all-order normal attainment $\cR_K^{\mathrm{normal}}(\gamma=1)=\cR_K(\gamma=1)$ for every finite jet order $K\ge 1$.
+
+In the fixed first-sheet spectral radius regime ($R_{\mathrm{phys}}\ge 1$), Kato's numerical range transfers the non-dissipative ceilings of Pajer and Salehian (\code{arXiv:2611.38176}) to all dissipative reversible pencils ($RD\le\frac{8}{3\pi}$, adding the $H\succeq 0$ Rogosinski wedge and $R^2D\le M$ for $0\le H\le MI$). Every finite Kato sectoriality parameter $\rho<\infty$ enforces an intermediate ceiling strictly below the open-disc ceiling $\frac{16}{3\pi}$; nevertheless, an explicit strictly coercive ($\gamma=\frac{1}{625}$) rational $5\times 5$ nonreversible pencil $(V_*,H_*)$ with oscillatory gapped modes strictly exceeds the sharp reversible wall ($R_{\mathrm{phys}}D_*\ge 0.86571757\ldots>\frac{8}{3\pi}$, with $R_{\mathrm{phys}}=|w_0|^{1/2}$ certified exact via 80-digit Arb interval Rouch\'e sheet separation). By contrast, we prove analytically across the full causal window of nonnormal conformal BDNK sound that $R_{\mathrm{phys}}\Gamma_s\le\frac{\sqrt{3}}{6}\approx 0.25\,B_{\mathrm{rev}}(1/\sqrt{3})$, uniquely attained at the corner $(4,4)$. Finite polynomial and integer Schur--Cohn certificates are checked in Lean~4 (\code{v4.36.0}) and cross-checked with 80-digit native Arb enclosures; all analytic steps are proved conventionally (Appendix~\ref{app:formal}).
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}
+\label{sec:intro}
+
+Microscopic causality in a stationary, homogeneous Lorentz-invariant medium forbids retarded singularities in the forward light-cone tube $\ImPart\omega > |\ImPart k|$~\cite{Heller:2022ejw,Heller:2023jtd,Gavassino:2023caus,Hoult:2023clg}. Whenever a gapless hydrodynamic mode $\omega_0(k)$ is holomorphic on a prescribed momentum disc $|k| < R$ and remains a physical-sheet singularity of the retarded Green's function there, microcausality enforces
+\begin{equation}
+  \ImPart\omega_0(k) \le |\ImPart k| \qquad \forall k \in \C \text{ with } |k| < R.
+  \label{eq:microcausality}
+\end{equation}
+On higher Riemann sheets reached across branch cuts,~\eqref{eq:microcausality} is no longer automatic and instead defines an analytic-continuation radius $R_{\mathrm{causal}}$ (e.g., the entire $(2+1)$D RTA / Wigner semicircle branch $\omega(k) = -\frac{i}{4}k^2$~\cite{Bajec:2024,Gavassino:2026prx} violates~\eqref{eq:microcausality} at $k = 5i$ once it leaves the first sheet). In the hydrohedron program of Heller, Serantes, Spali\'nski, and Withers (HSSW)~\cite{Heller:2022ejw,Heller:2023jtd}, testing~\eqref{eq:microcausality} against positive trigonometric multipliers yields universal necessary bounds on dimensionless transport coefficients: $RD \le \frac{16}{3\pi} \approx 1.69765$, $R^3\beta_4 \ge -\frac{64}{15\pi} \approx -1.35812$, and the upper quartic parabola $R^3\beta_4 \le \frac{256 - 15\pi R\beta_2(8 + 3\pi R\beta_2)}{90\pi}$ for diffusion ($\omega_0(k) = -i D k^2 + i\beta_4 k^4 + \dots$, $\beta_2 = -D$), together with $R\Gamma_s(\cs) \le \frac{32}{3\pi} - \pi \cs^2$~\cite[Eq.~(12)]{Heller:2023jtd} for sound ($\omega_0(k) = \cs k - \frac{i}{2}\Gamma_s k^2 + \dots$). We denote by $\Hdisc(1)$ the open-disc microcausal analytic class of all holomorphic $\omega_0 : \D \to \C$ with $\omega_0(0) = 0$ obeying~\eqref{eq:microcausality} on $\D = \{|k| < 1\}$ (allowing boundary singularities on $\partial\D$, unlike HSSW's pole-free global-causality hydrohedron; see Corollary~\ref{cor:hierarchy}).
+
+Empirically, benchmark relativistic models sit well below $\frac{16}{3\pi}$: strongly coupled $\mathcal{N}=4$ super-Yang--Mills shear diffusion lies at $RD \approx 0.7457$~\cite{Grozdanov:2019uhi}, conformal RTA charge diffusion at $R_{\mathrm{phys}} D = \frac{\pi}{6} \approx 0.5236$~\cite{Romatschke:2015gic}, conformal RTA shear diffusion at $R_{\mathrm{phys}} D = 0.3000$~\cite{Heller:2020uuy}, $(2+1)$D massless RTA shear at $R_{\mathrm{phys}} D = 0.5000$~\cite{Bajec:2024}, Maxwell--Cattaneo at $RD = 0.5000$, and an explicit $3\times 3$ symmetric-hyperbolic toy benchmark (Table~\ref{tab:physical}) at $RD \approx 0.0284$---all below \emph{half} of $\frac{16}{3\pi}$. Within the class of linear dissipative PDEs and kinetic equations admitting a reversible (self-adjoint) operator realization, a concrete structural mechanism explains this factor-of-two restriction: self-adjointness $H = H^\dagger$ in the energy metric (a mechanism that does not apply to holographic $\mathcal{N}=4$ SYM, which is not a reversible finite-dimensional pencil). As we prove below, dropping reversibility allows nonreversible pencils with oscillatory gapped modes to exceed the sharp reversible ceiling $\frac{8}{3\pi}$.
+
+Motivated by symmetric-hyperbolic PDEs, Israel--Stewart/BDNK linearizations, and kinetic collision equations~\cite{ShizutaKawashima:1985,GerochLindblom:1990,Hoult:2023clg,Gavassino:2026prx,Gavassino:2026plb,Brants:2026,Serantes:2026ser}, we study dispersion branches realized as spectral points $\omega(k) \in \sigma(kV - iH)$ of a covariantly stable operator pencil
+\begin{equation}
+  P(\omega, k) \;=\; \det\!\big(-i\omega I + i k V + H\big) \;=\; 0,
+  \qquad V = V^\dagger,\;\; \|V\|_{\mathrm{op}} \le 1,\;\; H e_0 = 0,\;\; \RePart\langle u, H u\rangle \ge \gamma \|P_\perp u\|^2,
+  \label{eq:pencil}
+\end{equation}
+on a Hilbert space $\cH$ with conserved unit vector $e_0$ ($\|e_0\| = 1$), orthogonal complement projection $P_\perp = I - |e_0\rangle\langle e_0|$, and coercivity constant $\gamma \ge 0$ formulated on $\cD(H)$ (for bounded $H$, $H = H_s + K$ with $H_s := \frac{1}{2}(H + H^\dagger) \succeq \gamma P_\perp$ and skew-Hermitian $K := \frac{1}{2}(H - H^\dagger)$). Throughout, \emph{reversibility} refers specifically to this mathematical self-adjointness assumption $H = H^\dagger$ in the same Hilbert-space inner product where $V = V^\dagger$ is a contraction (corresponding to detailed balance in the energy metric, rather than every physical implementation of microscopic time reversal or Onsager reciprocity). In Feshbach coordinates $z := ik$, $\lambda := i\omega$ ($|z| = |k|$), the hydrodynamic eigenvalue branch solving
+\begin{equation}
+  \big(H + z V - \lambda(z) I\big)\psi(z) = 0, \qquad \lambda(0) = 0, \qquad \langle e_0, \psi(z)\rangle = 1,
+  \label{eq:feshbach_eig}
+\end{equation}
+expands as
+\begin{equation}
+  \lambda(z) \;=\; \sum_{n=1}^{\infty} \lambda_n z^n
+  \quad\Longleftrightarrow\quad
+  \omega_0(k) \;=\; \lambda_1 k + i\lambda_2 k^2 - \lambda_3 k^3 - i\lambda_4 k^4 + \dots,
+  \label{eq:feshbach_series}
+\end{equation}
+covering two transport regimes:
+\begin{itemize}
+  \item \textbf{Diffusion ($\lambda_1 = 0$):} $\omega_0(k) = i\beta_2 k^2 + \alpha_3 k^3 + i\beta_4 k^4 + \dots$ (with $\alpha_{2j+1} = 0$ under parity), where $D = -\beta_2 = -\lambda_2$, $\beta_4 = -\lambda_4 = -e$, and $d := -\lambda_2$. For real pencils with an isolated simple zero eigenvalue (or branches obeying $\omega_0(k) = -\overline{\omega_0(-\bar k)}$), $D \ge 0$ is real; when $\gamma = 0$ and $\dim\ker H \ge 2$, nonreversible pencils can produce complex $D$ (e.g.\ $H = 0_2 \oplus \begin{psmallmatrix} 1 & 1 \\ -1 & 1 \end{psmallmatrix}$, $V = \begin{psmallmatrix} 0 & I_2 \\ I_2 & 0 \end{psmallmatrix}$ gives $D_\pm = \frac{1 \mp i}{2}$), and our sectorial bounds control $\RePart D$.
+  \item \textbf{Drifting diffusion and acoustic sound ($\lambda_1 = \cs \in (-1, 1)$):} $\omega_0(k) = \cs k - \frac{i}{2}\Gamma_s k^2 + \dots$ with $\Gamma_s = -2\lambda_2$. In the fixed-coercivity ($\gamma = 1$) setting of Sections~\ref{sec:framework}--\ref{sec:order4} with a single conserved vector $e_0$, $\cs \neq 0$ models a single-mode drifting/advected diffusive channel, whereas physical two-mode acoustic sound requires $\dim\ker H \ge 2$ ($\gamma = 0$). For reversible acoustic systems with a holomorphic branch, Proposition~\ref{thm:A4}(4) applies without requiring a simple conserved mode.
+\end{itemize}
+
+\paragraph{Prior Art and Positioning.}
+Our results connect directly to recent 2024--2026 progress in relativistic causality, tracial spectral-measure theory, and classical operator theory:
+\begin{itemize}
+  \item \textbf{Gavassino's self-adjoint relaxation framework and nonnormal kinetic theory:} In~\cite[Eq.~(6), Thms.~1, 3, and~8]{Gavassino:2026prx}, Gavassino formulates purely relaxational linear dynamics as $\partial_t\Psi = -\sigma\Psi - E\partial_x\Psi$ with self-adjoint $\sigma, E$ on a common Hilbert space and $\|E\| \le 1$, proves the order-2 diffusivity bound $0 \le D \le \|E\|^2 \tau_g$ (Theorem~3), and proves that every finite-order purely relaxational spectral curve admits such a self-adjoint realization (Theorem~8). This common-Hilbert-space self-adjoint framework \emph{is} our reversible class (noting the distinction between a fixed realization and existence of some self-adjoint realization of a given spectral curve). Our Theorem~\ref{thm:A3} gives the exact all-order hydrodynamic effective-RTA and Voiculescu free-cumulant extension of Gavassino's Theorem~3. Relatedly, Gavassino's exact all-order continued-fraction resummation for arbitrary elastic scattering kernels~\cite{Gavassino:2026resum} shows how microscopic angular harmonics enter the full frequency- and wavenumber-dependent response; Theorem~\ref{thm:A3} shows that, despite that microscopic richness, the scalar hydrodynamic \emph{dispersion germ} alone is indistinguishable at all orders from an effective RTA velocity law (without implying equivalence of full kinetic operators, Green functions, non-hydrodynamic spectra, or first-sheet radii). For non-normal kinetic operators, Gavassino, Zhou, and Noronha~\cite{Gavassino:2026nn} show that non-normality separates the spectral gap from the pseudospectral scale, allowing unboundedly large $D$ at fixed gap as well as hypocoercive $D = 0$, $D_4 > 0$ modes (a $\gamma = 0$ regime excluded by our $\gamma > 0$ normalization). See also~\cite{Gavassino:2024,Gavassino:2025rad,Gavassino:2026prl,Gavassino:2026plb,Brants:2026,Gavassino:2026diamond,Gavassino:2023caus,Hoult:2025aniso}.
+  \item \textbf{Selected-root Herglotz measures, free cumulants, and finite dilation theory:} For finite Hermitian matrices $S, T$, Dinh, Le, and Vuong~\cite[Lemma~3.2]{DinhLeVuong:2026} (building on Hein\"avaara's tracial joint spectral measures~\cite[Thms.~1.7 and~3.1]{Heinavaara:2025}, and recently extended to bounded operators in finite tracial von Neumann algebras by P\u{a}unescu, R\u{a}dulescu, and Thom~\cite[Prop.~3.2]{PaunescuRadulescuThom:2026} and Dinh, Le, and Ho~\cite[Prop.~1]{DinhHoLe:2026}) proved that the sum $m_{S,T}(s)$ of lower-half-plane eigenvalues of $S(sI - T)^{-1}$ admits a Cauchy--Stieltjes representation $m_{S,T}(s) = \int \frac{d\nu_{S,T}(v)}{s-v}$ supported in $\operatorname{conv}\sigma(T)$ with total mass $\Tr S_+$. As shown in Section~\ref{sec:freeR}, setting $S = I - H$ ($\rank S_+ = \Tr S_+ = 1$) and $T = V$ directly yields the finite-dimensional Cauchy-transform representation underlying Theorem~\ref{thm:A3}. Our contribution in Section~\ref{sec:freeR} is therefore: (i) the hydrodynamic effective-RTA / Voiculescu free-$R$-transform identification and all-order Hausdorff coefficient-body characterization (Corollary~\ref{cor:A3_bodies}), lifting Gavassino's order-2 bound to all orders and extending the rank-one resetting identity $\Psi(q) = q^2 R_W(q^2/r)$ of Gu\'eneau, Majumdar, and Schehr~\cite{Gueneau:2025} and Gu\'eneau, Schorlepp, Majumdar, and Schehr~\cite{Gueneau:2026} (rooted in~\cite{Aronszajn:1957,Donoghue:1974,KreinLanger:1977,DerkachHassiDeSnoo:2002,Voiculescu:1986,Speicher:1994,Biane:1998,NicaSpeicher:2006,BelinschiBercovici:2007,Belinschi:2017}) to arbitrary $\Delta \succeq 0$; and (ii) the extension to arbitrary unbounded self-adjoint operators $H \succeq P_\perp$ on general Hilbert spaces (Part~B, beyond finite matrices and bounded finite tracial von Neumann algebras). In the nonreversible coercive regime, finite unitary $M$-dilations of contractions due to Egerv\'ary~\cite{Egervary:1954} (see~\cite[Thm.~1.3]{LevyShalit:2014} and~\cite{SzNagyFoias:2010}) resolve all-order normal realizability of finite jets (Theorem~\ref{thm:egervary}).
+  \item \textbf{Determinantal realizations and Serantes's transport bounds:} Serantes~\cite{Serantes:2026ser} establishes the equivalence between covariantly stable polynomial curves and finite-dimensional pencils $(V, H)$ using Knese~\cite[Thm.~3.2]{Knese:2019} (building on~\cite{HeltonVinnikov:2007,Grinshpan:2016}) and Baran--Pikul--Woerdeman--Wojtylak~\cite[Thm.~A.10]{Baran:2026}, obtaining rigorous bounds on $D$, $\Gamma_s$, and convergence radii in terms of the front speed and $\tau_\star = \|H_\perp^{-1}\|$, and proving that conformal BDNK sound~\cite{Bemfica:2018,Kovtun:2019} admits no normal realization~\cite[\S 7.3.1]{Serantes:2026ser}. Serantes's Outlook also announces independent forthcoming bounds on the phase velocity $\omega(k)/k$ and cumulative sums of squared coefficients at every order, closely neighboring the fixed-radius bridge of Section~\ref{sec:fixedR}.
+  \item \textbf{Non-dissipative bounds and their dissipative transfer:} For non-dissipative real dispersion laws ($|\ImPart\omega| \le |\ImPart k|$ on $\D$), Creminelli--Mancini--McBlain~\cite{Creminelli:2026} (following~\cite{Creminelli:2025pos,Rogosinski:1932}) and Pajer--Salehian~\cite{Pajer:2026ps} (crediting Gavassino in Footnote~21 for the real symmetric matrix family) derived the ceilings $\frac{8}{3\pi}$, $\frac{16(1+\sqrt{2})}{15\pi}$, $\frac{16}{3\pi}\cos^3\alpha$, extremizer $\omega_{\mathrm{ext}}$, uniqueness, and real symmetric approximants. Section~\ref{sec:fixedR} is a compact bridge transferring those results verbatim to dissipative reversible pencils via Kato's numerical range, adding the $H \succeq 0$ Rogosinski wedge, the bounded-relaxation bound $R^2 D \le M$, and a Chebyshev-$U_n$ realization in Appendix~\ref{app:cheb}.
+\end{itemize}
+
+\paragraph{Organization.}
+Section~\ref{sec:framework} sets up the operator classes, block diagonalization (Lemma~\ref{lem:block}), and Gram LMI equivalence (Proposition~\ref{prop:lmi}, Remark~\ref{thm:A0}). Sections~\ref{sec:freeR}--\ref{sec:order4} address the fixed-coercivity jet problem: all-order reversible-to-RTA collapse (Theorem~\ref{thm:A3}, Corollary~\ref{cor:A3_bodies}), sharp nonreversible Order-4 and drifting Order-3 envelopes (Theorem~\ref{thm:A1}, Corollary~\ref{cor:drift_order3}), and all-order normal attainment via Egerv\'ary dilation (Theorem~\ref{thm:egervary}). Sections~\ref{sec:fixedR}--\ref{sec:nonnormal} address the fixed-radius regime: dissipative transfer of Pajer--Salehian's ceilings (Propositions~\ref{thm:A4}--\ref{prop:cheb_sharp}, Corollary~\ref{cor:rigidity}), the Kato-sectorial barrier (Theorem~\ref{thm:A5}), our certified $5\times 5$ nonreversible breach of $\frac{8}{3\pi}$ (Theorem~\ref{thm:N5}, Remark~\ref{rem:N5_exact}, Corollary~\ref{cor:hierarchy}), the exact conformal BDNK causal-window maximum (Proposition~\ref{prop:bdnk_max}), and physical benchmarks (Table~\ref{tab:physical}). Section~\ref{sec:conclusions} states open problems, and Appendices~\ref{app:witness}--\ref{app:formal} collect technical constructions and formal verification scope (companion archive \code{determinantal-hydrohedron-v9}).
+
+\section{Operator-Theoretic Framework, Block Structure, and Gram LMI Equivalence}
+\label{sec:framework}
+
+\subsection{Fixed-Coercivity and Fixed-Radius Operator Classes}
+
+Let $\Hdisc(1)$ denote the open-disc microcausal analytic class of all holomorphic dispersion relations $\omega_0 : \D \to \C$ with $\omega_0(0) = 0$ and $\ImPart\omega_0(k) \le |\ImPart k|$ on $\D = \{|k| < 1\}$. For prescribed speed $\cs \in (-1, 1)$, let
+\[
+  \Hdisc^{\mathrm{sym}}(1; \cs) \;:=\; \big\{\omega_0 \in \Hdisc(1) : \omega_0(k) = -\overline{\omega_0(-\bar k)}\;\;(\forall k \in \D),\;\;\omega_0'(0) = \cs\big\}
+\]
+denote the fixed-speed, reality-symmetric slice (so $\Gamma_s(\omega_0) = i\omega_0''(0) \in \R$ is automatically real).
+
+\begin{definition}[Fixed-Coercivity Jet Bodies and Fixed-Radius Operator Classes]
+\label{def:classes}
+An \emph{admissible operator pair} $(V, H)$ on a complex Hilbert space $\cH$ with conserved unit vector $e_0 \in \cH$ ($\|e_0\| = 1$, $P_\perp := I - |e_0\rangle\langle e_0|$) satisfies $V = V^\dagger$, $\|V\|_{\mathrm{op}} \le 1$, $e_0 \in \cD(H)$, $H e_0 = 0$, with $\cD(H)$ dense in $\cH$. We distinguish jet order $K \ge 1$ from Hilbert-space dimension $N \in \N \cup \{\infty\}$:
+\begin{enumerate}
+  \item \textbf{Fixed-coercivity jet bodies ($\gamma = 1$, jet order $K \ge 1$):} $\cR_K(\gamma = 1) \subset \C^K$ is the set of Taylor jets $(\lambda_1, \dots, \lambda_K)$ of the hydrodynamic branch~\eqref{eq:feshbach_eig}--\eqref{eq:feshbach_series} arising from an admissible pair $(V, H)$ with reducing block decomposition $H = 0 \oplus H_\perp$ on $\C e_0 \oplus e_0^\perp$ and $H_\perp - I_\perp$ $m$-accretive (in particular, any bounded $H$ with $H + H^\dagger \succeq 2 P_\perp$). Let $\cR_K^{\mathrm{rev}}(\gamma = 1)$ denote the subset with $H = H^\dagger$ self-adjoint, and $\cR_K^{\mathrm{normal}}(\gamma = 1)$ the subset with $H$ normal ($H H^\dagger = H^\dagger H$).
+  \item \textbf{Finite-dimensional fixed-radius classes ($R_{\mathrm{phys}} \ge 1$, finite $N \in \N$):}
+  $\cR_N^{\mathrm{rev}}(1) \subset \Hdisc(1)$ consists of all $\omega_0 \in \Hdisc(1)$ realized on $\D$ as an eigenvalue branch $\omega_0(k) \in \sigma(kV - iH)$ emerging from $\ker H$ at $k = 0$ of an admissible reversible pair with $\dim\cH \le N$ ($H = H^\dagger \succeq 0$; allowing $\dim\ker H \ge 2$ when $\gamma = 0$ for acoustic sound).
+
+  $\cR_N^{\mathrm{coer}}(1) \subset \Hdisc(1)$ consists of all $\omega_0 \in \Hdisc(1)$ realized on $\D$ as the unique isolated simple $e_0$-coupled hydrodynamic branch of an admissible strictly coercive pair with $\dim\cH \le N$ and global $H_s := \frac{1}{2}(H + H^\dagger) \succeq \gamma P_\perp$ for some $\gamma > 0$ (forcing $H^\dagger e_0 = 0$ by Lemma~\ref{lem:block}). Set $\cR_{\mathrm{fin}}^{\mathrm{rev}}(1) := \bigcup_{N < \infty} \cR_N^{\mathrm{rev}}(1)$ and $\cR_{\mathrm{fin}}^{\mathrm{coer}}(1) := \bigcup_{N < \infty} \cR_N^{\mathrm{coer}}(1)$.
+  \item \textbf{Global discrete-pole classes (separable $\dim\cH \le \infty$):}
+  $\cR_\infty^{\mathrm{rev,pole}}(1)$ (resp.\ $\cR_\infty^{(\rho),\mathrm{pole}}(1)$ for $\rho \in [0, \infty)$) consists of all $\omega_0 \in \Hdisc(1)$ arising from a reversible pair $H = H^\dagger \succeq 0$ (resp.\ $m$-sectorial pair with closed sectorial form $\mathfrak{h}$ obeying $|\ImPart\mathfrak{h}[\psi]| \le \rho\RePart\mathfrak{h}[\psi]$) on a separable Hilbert space $\cH$ such that: (i) $H = 0 \oplus H_\perp$ has $H_\perp - \gamma I_\perp$ $m$-accretive for some $\gamma > 0$; (ii) $\omega_0(k) \in \sigma_{\mathrm{disc}}(kV - iH)$ (isolated finite-multiplicity eigenvalues outside the Fredholm essential spectrum $\sigma_{\mathrm{ess}}$) for every $k \in \D$; and (iii) $\omega_0(k)$ is a pole of the $e_0$-resolvent $\langle e_0, (H + ikV - i\omega I)^{-1} e_0\rangle$ away from isolated points of $\D$.
+
+  Set $\cR_\infty^{(\rho<\infty),\mathrm{pole}}(1) := \bigcup_{\rho \in [0,\infty)} \cR_\infty^{(\rho),\mathrm{pole}}(1)$, so $\cR_\infty^{\mathrm{rev,pole}}(1) = \cR_\infty^{(0),\mathrm{pole}}(1)$. Every finite-dimensional strictly coercive pencil has $\sigma_{\mathrm{ess}} = \varnothing$ and non-identically-zero $e_0$-resolvent cofactor ($\det H_\perp \neq 0$), so $\cR_N^{\mathrm{coer}}(1) \subseteq \cR_{\mathrm{fin}}^{\mathrm{coer}}(1) \subseteq \cR_\infty^{(\rho<\infty),\mathrm{pole}}(1)$ (and embeds into an infinite-dimensional separable space via off-spectrum padding $V_{\mathrm{aux}} = 0$, $H_{\mathrm{aux}} = C I$ with $C > 1 + \|H\|_{\mathrm{op}}$). First-sheet continuum RTA models and the Chebyshev-$U_n$ realizations of Proposition~\ref{prop:cheb_sharp} also lie in $\cR_\infty^{\mathrm{rev,pole}}(1)$. (Decoupled spectral-selection loopholes are treated in Appendix~\ref{app:loopholes}.)
+\end{enumerate}
+\end{definition}
+
+\subsection{Block Structure, Gram LMI Equivalence, and Real--Complex Reduction}
+
+We first record the densely defined Hilbert-space extension of the finite-dimensional accretive block-diagonalization lemma (finite-dimensional version in~\cite[\S 4.1, Lemma~2]{Serantes:2026ser}; cf.~\cite[Ch.~V]{Kato:1995}).
+
+\begin{lemma}[Block-Diagonal Structure of $H$]
+\label{lem:block}
+If a densely defined linear operator $H$ on a Hilbert space $\cH$ satisfies $e_0 \in \cD(H)$, $H e_0 = 0$, and $\RePart\langle u, H u\rangle \ge \gamma \|P_\perp u\|^2$ for all $u \in \cD(H)$ and some $\gamma \ge 0$, then $e_0 \in \cD(H^\dagger)$ and $H^\dagger e_0 = 0$. Consequently, $H = 0 \oplus H_\perp$ reduces $\cH = \C e_0 \oplus e_0^\perp$.
+\end{lemma}
+\begin{proof}
+For any $v \in \cD(H)$ and $t \in \R$, setting $u_t = e_0 + t v \in \cD(H)$ and using $H e_0 = 0$ gives
+\[
+  0 \;\le\; 2\RePart\langle u_t, H u_t\rangle \;=\; 2t\RePart\langle e_0, H v\rangle + 2t^2\RePart\langle v, H v\rangle.
+\]
+Dividing by $t \to 0^\pm$ forces $\RePart\langle e_0, H v\rangle = 0$; replacing $v$ by $i v$ yields $\langle e_0, H v\rangle = 0$ for all $v \in \cD(H)$. By definition of the adjoint on dense $\cD(H)$, $e_0 \in \cD(H^\dagger)$ and $H^\dagger e_0 = 0$, so $H = 0 \oplus H_\perp$.
+\end{proof}
+
+For jet order $K \ge 1$, let $L \in \R^{(K+1)\times(K+1)}$ be the nilpotent upper-shift ($L e_n = e_{n-1}$ for $n \ge 1$, $L e_0 = 0$), and for $(\lambda_1, \dots, \lambda_K) \in \C^K$ set $\Lambda := \sum_{r=1}^K \lambda_r L^r$.
+
+\begin{proposition}[Gram LMI $\iff$ Finite-Dimensional Coercive Realizability for $\gamma > 0$]
+\label{prop:lmi}
+Fix $\gamma > 0$ and jet order $K \ge 1$. A jet $(\lambda_1, \dots, \lambda_K) \in \C^K$ is realized by an admissible (possibly infinite-dimensional or unbounded $m$-accretive) pair with coercivity $\gamma$ if and only if it is realized by a finite-dimensional pair $(V_0, H_0)$ with $V_0 = V_0^\dagger$, $\|V_0\|_{\mathrm{op}} \le 1$, $H_0 e_0 = 0$, and $H_0 + H_0^\dagger \succeq 2\gamma P_\perp$ (respectively, reversible $H_0 = H_0^\dagger$), if and only if there exist Hermitian matrices $(G, X) \in \C^{(K+1)\times(K+1)}$ satisfying the Gram LMI
+\begin{equation}
+  G \succeq 0,\quad G e_0 = e_0,\quad G + X \succeq 0,\quad G - X \succeq 0,\quad
+  M + M^\dagger \succeq 2\gamma(G - e_0 e_0^\dagger), \qquad M := G\Lambda - X L
+  \label{eq:gram_lmi}
+\end{equation}
+(with $M = M^\dagger$ in the reversible case). Moreover, every feasible $(G, X)$ yields a realization of dimension $r = \rank G \le K + 1$ (real if $G, X, \Lambda$ are real).
+\end{proposition}
+\begin{proof}
+($\Rightarrow$) Given any (possibly unbounded $m$-accretive) realization $(V, H)$ with coercivity $\gamma > 0$, $H_\perp^{-1}$ is bounded ($\|H_\perp^{-1}\|_{\mathrm{op}} \le \gamma^{-1}$) and maps $e_0^\perp$ into $\cD(H_\perp)$, so the Feshbach jet vectors $\psi_0 = e_0, \psi_1, \dots, \psi_K \in \cD(H)$ ($\langle e_0, \psi_n\rangle = \delta_{n0}$) satisfy $H\psi_n + V\psi_{n-1} = \sum_{r=1}^n \lambda_r\psi_{n-r}$. Defining Gram matrices $G_{ij} := \langle\psi_i, \psi_j\rangle$, $X_{ij} := \langle\psi_i, V\psi_j\rangle$, and $M_{ij} := \langle\psi_i, H\psi_j\rangle$ gives $M = G\Lambda - X L$; for every $c \in \C^{K+1}$ and $u := \sum_{j=0}^K c_j\psi_j \in \cD(H)$, $c^\dagger(M + M^\dagger)c = 2\RePart\langle u, Hu\rangle \ge 2\gamma\|P_\perp u\|^2 = 2\gamma\, c^\dagger(G - e_0 e_0^\dagger)c$, verifying~\eqref{eq:gram_lmi} (and $M = M^\dagger$ when $H = H^\dagger$).
+
+($\Leftarrow$) Conversely, let $(G, X)$ solve~\eqref{eq:gram_lmi} and let $v \in \ker G$. From $G \pm X \succeq 0$, $\pm\langle v, X v\rangle = \langle v, (G \pm X)v\rangle \ge 0$, so $\langle v, (G \pm X)v\rangle = 0$; PSD Cauchy--Schwarz gives $(G \pm X)v = 0$, hence $X v = 0$. Furthermore, $e_0^\dagger v = \langle G e_0, v\rangle = 0$, so $(G - e_0 e_0^\dagger)v = 0$. Thus $M^\dagger v = (\Lambda^\dagger G - L^\dagger X)v = 0$ and $\langle v, M v\rangle = 0$. Setting $S := M + M^\dagger - 2\gamma(G - e_0 e_0^\dagger) \succeq 0$, $\langle v, S v\rangle = 0 \implies S v = 0 \implies M v = 0$. Hence $\ker G \subseteq \ker X \cap \ker M \cap \ker M^\dagger$.
+
+Factor $G = U^\dagger U$ with $U \in \C^{r\times(K+1)}$ surjective ($r = \rank G \le K+1$, real if $G$ is real) and pick a right inverse $U^+$ ($U U^+ = I_r$). Define $V_0 := (U^+)^\dagger X U^+$, $H_0 := (U^+)^\dagger M U^+$, and $u_0 := U e_0$. Since $G e_0 = e_0$, $\|u_0\|^2 = 1$ and $u_0^\dagger = e_0^\dagger U^\dagger = e_0^\dagger G U^+ = e_0^\dagger U^+$, giving $(U^+)^\dagger(G - e_0 e_0^\dagger)U^+ = I_r - u_0 u_0^\dagger$. Thus $V_0 = V_0^\dagger$, $\|V_0\|_{\mathrm{op}} \le 1$, $H_0 + H_0^\dagger \succeq 2\gamma(I_r - u_0 u_0^\dagger)$, $H_0 u_0 = 0$, and $H_0 = H_0^\dagger$ whenever $M = M^\dagger$. Because $\ker U = \ker G \subseteq \ker X \cap \ker M \cap \ker M^\dagger$, $U^\dagger V_0 U = X$ and $U^\dagger H_0 U = M = U^\dagger U\Lambda - U^\dagger V_0 U L$; injectivity of $U^\dagger$ yields $H_0 U + V_0 U L = U\Lambda$. Since $\gamma > 0$, $\lambda = 0$ is a simple eigenvalue of $H_0 = 0 \oplus H_{0,\perp}$, so the columns of $U$ match the Feshbach jet of $(V_0, H_0)$ in dimension $r \le K+1$.
+\end{proof}
+
+\begin{remark}[Single-SDP Affineness in $\lambda_K$]
+Since $G e_0 = e_0$, the top-order term $G L^K = e_0 e_K^\dagger$ is independent of $G$, so $M = G\Lambda - X L$ is jointly affine in $(G, X, \lambda_K)$ when $(\lambda_1, \dots, \lambda_{K-1})$ are fixed. Uniform norm bounds from $\|H_{0,\perp}^{-1}\|_{\mathrm{op}} \le \gamma^{-1}$ make the feasible slice compact; hence extremal values of any real linear functional of $\lambda_K$ are each formulated as a single semidefinite program.
+\end{remark}
+
+\begin{remark}[Real--Complex Gram LMI Reduction]
+\label{thm:A0}
+If $\lambda_1, \dots, \lambda_K \in \R$ and $(G, X)$ solves~\eqref{eq:gram_lmi}, then $(\RePart G, \RePart X)$ is a real symmetric solution for the identical jet $(\lambda_1, \dots, \lambda_K)$, preserving reversibility $M = M^\dagger$. Indeed, restricting any Hermitian PSD form $\langle z, A z\rangle \ge 0$ to real $z = x \in \R^{K+1}$ gives $\langle x, (\RePart A) x\rangle \ge 0$, and since $e_0, L, \Lambda$ are real, $(G, X) \mapsto (\RePart G, \RePart X)$ commutes with $M = G\Lambda - X L$ and preserves $M = M^\dagger$ and every PSD constraint in~\eqref{eq:gram_lmi} (algebraic projection over any commutative ring with order relation \code{[LE K]} is checked in \code{DeterminantalHydrohedron.lean}). Thus complex realizations never enlarge the feasible set of real dispersion jets over real symmetric $V$ and real $H$ (complementing~\cite[Thm.~A.10]{Baran:2026} at fixed jet order $K$).
+\end{remark}
+
+\section{All-Order Reversible-to-RTA Collapse and Voiculescu's Free \texorpdfstring{$R$}{R}-Transform}
+\label{sec:freeR}
+
+For rank-one resetting (the pure RTA operator $H = P_\perp$), the inverse-Cauchy / free-cumulant identity $\lambda(z) = z R_\mu(-z)$ follows directly from the resolvent equation and has been exploited in switching diffusion by Gu\'eneau, Majumdar, and Schehr~\cite{Gueneau:2025} and Gu\'eneau, Schorlepp, Majumdar, and Schehr~\cite{Gueneau:2026}. Here we establish the exact all-order hydrodynamic extension of Gavassino's order-2 bound $0 \le D \le \|E\|^2\tau_g$~\cite[Thm.~3]{Gavassino:2026prx}: imposing reversibility ($H = H^\dagger \succeq P_\perp$) with \emph{arbitrary} additional positive self-adjoint relaxation $\Delta = H - P_\perp \succeq 0$ (any $N \le \infty$, including unbounded self-adjoint $H$) collapses the entire hydrodynamic \emph{dispersion germ} onto an effective RTA velocity law $\mu \in \cP([-1, 1])$.
+
+In finite dimensions, the underlying Cauchy-transform representation is a direct specialization of the selected-root Herglotz theorem of Dinh, Le, and Vuong~\cite[Lemma~3.2]{DinhLeVuong:2026} (in the tracial spectral-measure lineage of Hein\"avaara~\cite{Heinavaara:2025} and finite tracial von Neumann algebra extensions~\cite{PaunescuRadulescuThom:2026,DinhHoLe:2026}), which also provides explicit formulas for the atoms and absolutely continuous density of $\mu$ in finite dimensions. Via the Schur complement in $w := -1/z$, the shifted eigenvalue equation takes the subordination fixed-point form $w = s - v_{00} - \langle u, (s I_\perp + w\Delta_\perp - V_\perp)^{-1} u\rangle$, linking to operator-valued free analytic subordination~\cite{Biane:1998,BelinschiBercovici:2007,Belinschi:2017} and rank-one perturbations in Pontryagin $\Pi_1$ spaces~\cite{KreinLanger:1977,DerkachHassiDeSnoo:2002}. Crucially, as emphasized by Gavassino's continued-fraction resummation for arbitrary elastic kernels~\cite{Gavassino:2026resum}, this collapse is a theorem about the \emph{scalar hydrodynamic dispersion germ}, not equivalence of the full kinetic operators, Green functions, non-hydrodynamic spectra, or first-sheet analyticity radii.
+
+\begin{theorem}[All-Order Reversible-to-RTA Collapse \& Voiculescu Free $R$-Transform]
+\label{thm:A3}
+Let $(V, H)$ be \emph{any} reversible covariantly stable causal system on a Hilbert space $\cH$ (finite-dimensional or infinite-dimensional, including unbounded self-adjoint $H$) with coercivity $\gamma = 1$:
+\[
+  V = V^\dagger,\quad \|V\|_{\mathrm{op}} \le 1, \qquad H = H^\dagger = P_\perp + \Delta,\quad \Delta = \Delta^\dagger \succeq 0,\quad \Delta e_0 = 0.
+\]
+Let $\lambda(z) = \sum_{n=1}^\infty \lambda_n z^n$ be the unique holomorphic hydrodynamic eigenvalue germ near $z = 0$ solving~\eqref{eq:feshbach_eig}. Then there exists a \emph{unique} Borel probability measure $\mu \in \cP([-1, 1])$ such that:
+\begin{enumerate}
+  \item \textbf{Cauchy--Stieltjes / RTA representation:} The local inverse germ of $z \mapsto s := (\lambda(z) - 1)/z$ near $z = 0$ extends analytically to a single-valued holomorphic function $z(s)$ on $\C \setminus [-1, 1]$ satisfying
+  \begin{equation}
+    -z(s) \;=\; G_\mu(s) \;:=\; \int_{-1}^{1} \frac{d\mu(v)}{s - v} \quad \forall s \in \C \setminus [-1, 1]
+    \quad\Longleftrightarrow\quad
+    \int_{-1}^{1} \frac{d\mu(v)}{1 - \lambda(z) + z v} \;=\; 1 \text{ near } z = 0.
+    \label{eq:rta_cauchy}
+  \end{equation}
+  \item \textbf{Voiculescu free $R$-transform and free cumulants:} Since $G_\mu(s) = -z \iff s = G_\mu^{-1}(-z) = -\frac{1}{z} + R_\mu(-z)$~\cite{Voiculescu:1986},
+  \begin{equation}
+    \lambda(z) \;=\; 1 + s z \;=\; z\, R_\mu(-z) \;=\; \sum_{n=1}^{\infty} (-1)^{n-1} \kappa_n(\mu)\, z^n,
+    \label{eq:voiculescu}
+  \end{equation}
+  where $\kappa_n(\mu)$ are the free cumulants of $\mu \in \cP([-1, 1])$.
+  \item \textbf{All-order Hausdorff realizability moment body:} Under Speicher's invertible triangular non-crossing partition bijection~\cite{Speicher:1994,NicaSpeicher:2006} $\Phi : (\lambda_1, \dots, \lambda_K) \leftrightarrow (m_1, \dots, m_K)$ ($m_n = \sum_{\pi \in \mathrm{NC}(n)} \prod_{B \in \pi} \kappa_{|B|}$),
+  \begin{equation}
+    \cR_K^{\mathrm{rev}}(\gamma = 1) \;=\; \Phi^{-1}\!\big(\cH_K([-1, 1])\big) \qquad \forall K \ge 1,
+    \label{eq:hausdorff_bijection}
+  \end{equation}
+  where $\cH_K([-1, 1])$ is the classical Hausdorff moment body on $[-1, 1]$~\cite{Akhiezer:1965,Krein:1977}.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Non-Injectivity and Nica--Speicher Free Compression for $\Delta = c P_\perp$]
+\label{rem:free_compression}
+\begin{enumerate}
+  \item \emph{Multiple sheets:} Although $z(s)$ in~\eqref{eq:rta_cauchy} is single-valued on $\C \setminus [-1, 1]$, it need not be globally injective: for $\mu = \frac{1}{2}(\delta_{-1}+\delta_1)$, $G_\mu(s) = s/(s^2-1)$ gives $z(2i) = z(i/2) = \frac{2i}{5}$ (two distinct eigenvalue sheets).
+  \item \emph{Free compression for $\Delta = c P_\perp$:} Perturbing an RTA operator $H_0 = P_\perp$ (velocity law $\mu_0$) by uniform extra relaxation $\Delta = c P_\perp$ ($t := 1 + c \ge 1$, $H_c = t P_\perp$) yields
+  \[
+    \lambda_c(z) \;=\; t\,\lambda_0\!\left(\frac{z}{t}\right) \;=\; z\,R_{\mu_0}\!\left(-\frac{z}{t}\right) \;=\; z\,R_{D_{1/t}(\mu_0^{\boxplus t})}(-z),
+  \]
+  because $\kappa_n(D_{1/t}(\mu_0^{\boxplus t})) = t^{1-n}\kappa_n(\mu_0)$~\cite[Lecture~14]{NicaSpeicher:2006}. Thus Theorem~\ref{thm:A3}'s effective measure $\mu_c$ is the \emph{Nica--Speicher free compression} $D_{1/t}(\mu_0^{\boxplus t})$ (e.g., $\mu_0 = \frac{1}{2}(\delta_{-1}+\delta_1)$ at $t = 2$ gives $\lambda_c(z) = 1 - \sqrt{1+z^2}$, the exact arcsine law $d\mu_2(v) = \frac{dv}{\pi\sqrt{1-v^2}}$). Theorem~\ref{thm:A3} generalizes this contraction from scalar multiples $c P_\perp$ to arbitrary positive self-adjoint $\Delta \succeq 0$.
+\end{enumerate}
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A3}]
+\textbf{Part A (Finite dimension $N < \infty$: direct reduction to Dinh--Le--Vuong and self-contained specialized proof).}
+By Lemma~\ref{lem:block}, $H = P_\perp + \Delta$ with $\Delta e_0 = 0$ and $\Delta \succeq 0$. Setting $S := I - H = |e_0\rangle\langle e_0| - \Delta$ and $T := V$, we have $S_+ = |e_0\rangle\langle e_0|$ ($\rank S_+ = \Tr S_+ = 1$), and the shifted eigenvalue equation at $\lambda = 1 + sz$ reads
+\[
+  0 \;=\; \det\!\big(H + z V - (1 + sz)I\big) \;=\; (-1)^N \det\!\big(S + z(sI - V)\big),
+\]
+so $-z$ is an eigenvalue of $S(sI - V)^{-1}$. Consequently, in finite dimensions Dinh--Le--Vuong~\cite[Lemma~3.2]{DinhLeVuong:2026} directly yields the unique lower-half-plane selected root $-z(s) = G_{\nu_{I-H,V}}(s)$ for a unique probability measure $\mu := \nu_{I-H,V} \in \cP([-1, 1])$ (together with explicit formulas for the atoms and absolutely continuous density of $\mu$ and absence of singular continuous spectrum in finite dimensions); asymptotic normalization at $s \to \infty$ identifies this selected root with the inverse of the hydrodynamic germ $s = (\lambda(z)-1)/z$, and inversion gives~\eqref{eq:voiculescu}--\eqref{eq:hausdorff_bijection}.
+
+For completeness, we also record a short self-contained specialized proof for the rank-one positive-part case $S_+ = |e_0\rangle\langle e_0|$, which makes the perturbation homotopy $t \downarrow 0^+$ and branch identification explicit. For $\varepsilon > 0$, set $\Delta_\varepsilon := \Delta + \varepsilon P_\perp$ ($\Delta_\varepsilon|_{e_0^\perp} \succeq \varepsilon I_\perp \succ 0$) and consider the homotopy polynomial
+\[
+  p_{\varepsilon, t}(z; s) \;:=\; \det\!\big(z(V - s I) + t\Delta_\varepsilon - |e_0\rangle\langle e_0|\big), \qquad t \in (0, 1].
+\]
+\emph{Step 1 (No roots on $\R \cup \{\infty\}$ for $s \in \C^+$ and $t \in (0, 1]$).}
+If $z \in \R \setminus \{0\}$ and $(z(V - s I) + t\Delta_\varepsilon - |e_0\rangle\langle e_0|)\psi = 0$ with $\psi \neq 0$, taking $\ImPart\langle\psi, \cdot\,\psi\rangle$ yields $0 = -z(\ImPart s)\|\psi\|^2 \neq 0$, a contradiction. At $z = 0$, $t\Delta_\varepsilon - |e_0\rangle\langle e_0|$ has inertia $(N-1, 0, 1)$ (invertible). At $z = \infty$, $\det(V - s I) \neq 0$ since $V = V^\dagger$ and $\ImPart s > 0$.
+
+\emph{Step 2 (Unique simple root in $\C^+$ via Rouch\'e homotopy $t \downarrow 0^+$).}
+Fix $s \in \C^+$. Every root $\zeta$ of $q_s(\zeta) := \det(\zeta(V_\perp - s I_\perp) + \Delta_{\varepsilon, \perp}) = 0$ obeys $\zeta = -\langle\phi, \Delta_{\varepsilon,\perp}\phi\rangle / \langle\phi, (V_\perp - s I_\perp)\phi\rangle$ for an eigenvector $\phi \in e_0^\perp \setminus \{0\}$, so
+\[
+  \ImPart\zeta \;=\; -(\ImPart s)\,\frac{\langle\phi, \Delta_{\varepsilon,\perp}\phi\rangle\,\|\phi\|^2}{|\langle\phi,(V_\perp - s I_\perp)\phi\rangle|^2} \;<\; 0.
+\]
+Choose a smooth bounded domain $\Omega_- \Subset \C^-$ enclosing all $N - 1$ roots of $q_s$. Expanding along row and column $0$ gives $t^{-(N-1)} p_{\varepsilon, t}(t\zeta; s) \to -q_s(\zeta)$ uniformly on $\partial\Omega_-$ as $t \downarrow 0^+$; Rouch\'e's theorem places at least $N - 1$ roots (with multiplicity) in $t\Omega_- \subset \C^-$ for small $t > 0$. Simultaneously, $p_{\varepsilon, t}(z; s) \to z^{N-1}\det(V - s I)(z - z_0)$ uniformly near $z_0 := \langle e_0, (V - s I)^{-1} e_0\rangle$, which satisfies $\ImPart z_0 = (\ImPart s)\|(V - s I)^{-1} e_0\|^2 > 0$, yielding $1$ simple root in $\C^+$. Since no root crosses $\R \cup \{\infty\}$ for $t \in (0, 1]$, continuity of polynomial roots implies $p_{\varepsilon, 1}(z; s) = 0$ has a \emph{unique simple root} $z_\varepsilon(s) \in \C^+$ for every $s \in \C^+$, holomorphic on $\C^+$.
+
+\emph{Step 3 (Real analyticity on $\R \setminus [-1, 1]$ and branch identification).}
+For real $s > 1$, $s I - V \succ 0$ and $|e_0\rangle\langle e_0| - \Delta_\varepsilon$ has inertia $(1, 0, N-1)$, so Sylvester's law gives a unique simple root $z < 0$ (and symmetrically a unique $z > 0$ for $s < -1$). Differentiating along this simple real branch (Hellmann--Feynman) gives
+\[
+  z'(s) \;=\; \frac{-z(s)\,\|\psi(s)\|^2}{\langle\psi(s), (s I - V)\psi(s)\rangle} \;>\; 0 \qquad \forall s \in \R \setminus [-1, 1],
+\]
+so $z(s + i\eta) = z(s) + i\eta z'(s) + O(\eta^2) \in \C^+$ for small $\eta > 0$, coinciding with the unique $\C^+$-root $z_\varepsilon(s + i\eta)$ of Step~2. Thus $z_\varepsilon(s)$ is real-analytic across $\R \setminus [-1, 1]$ and extends to $\C^-$ by Schwarz reflection $z_\varepsilon(\bar s) = \overline{z_\varepsilon(s)}$. Setting $w := 1/s$ and $\xi := z / w = s z$ transforms $z(V - s I) + \Delta_\varepsilon - |e_0\rangle\langle e_0|$ into $\xi(w V - I) + \Delta_\varepsilon - |e_0\rangle\langle e_0|$, yielding $\det(\xi(w V - I) + \Delta_\varepsilon - |e_0\rangle\langle e_0|) = 0$. At $w = 0$, the block-diagonal matrix $(-\xi - 1) \oplus (-\xi I_\perp + \Delta_{\varepsilon,\perp})$ has simple unique negative root $\xi = -1$ (the remaining $N - 1$ roots are the strictly positive eigenvalues of $\Delta_{\varepsilon,\perp} \succeq \varepsilon I_\perp$). By the implicit function theorem, this simple root continues uniquely to a real-analytic branch $\xi(w)$ near $w = 0$ with $\xi(0) = -1$, selected by continuity from the unique negative branch $\xi(w) = z_\varepsilon(1/w)/w < 0$ on $w \in (0, 1)$. Hence $z_\varepsilon(s)$ matches the local inverse of $s = (\lambda_\varepsilon(z) - 1)/z$ near $z = 0$ ($\lambda_\varepsilon(z) = 1 + \xi(w) = O(z)$), with $\lim_{s\to\infty} s(-z_\varepsilon(s)) = 1$.
+
+\emph{Step 4 (Nevanlinna--Herglotz representation and Helly uniqueness as $\varepsilon \downarrow 0$).}
+Hence $m_\varepsilon(s) := -z_\varepsilon(s)$ is holomorphic on $\C \setminus [-1, 1]$, maps $\C^+ \to \C^-$, is real on $\R \setminus [-1, 1]$, and obeys $\lim_{s\to\infty} s\, m_\varepsilon(s) = 1$. By the Riesz--Herglotz--Nevanlinna theorem~\cite{Donoghue:1974}, $-z_\varepsilon(s) = \int_{-1}^1 \frac{d\mu_\varepsilon(v)}{s - v}$ for a unique $\mu_\varepsilon \in \cP([-1, 1])$. Since $\lambda = 0$ is an isolated simple eigenvalue of $H = 0 \oplus H_\perp$, Rouch\'e's theorem gives $\lambda_\varepsilon \to \lambda$ uniformly near $z = 0$, fixing every moment $m_r = \int_{-1}^1 v^r d\mu(v)$ of any weak-$*$ Helly limit $\mu$ of $\{\mu_\varepsilon\}$. By Weierstrass approximation on $[-1, 1]$, $\mu$ is unique and $-z(s) = G_\mu(s)$.
+
+\textbf{Part B (General infinite-dimensional and unbounded self-adjoint $H \succeq P_\perp$ via Krylov compression).}
+Unlike finite-matrix results~\cite{DinhLeVuong:2026} and bounded finite tracial von Neumann algebra extensions~\cite{PaunescuRadulescuThom:2026,DinhHoLe:2026}, this argument requires neither boundedness of $H$ nor a finite trace. Since $V$ is bounded, $H + z V$ is an analytic family of type~(A) near $z = 0$ with isolated simple eigenvalue $\lambda = 0$~\cite[Ch.~VII]{Kato:1995}, and $H_\perp^{-1}$ maps into $\cD(H_\perp)$, so the Feshbach vectors $\psi_0 = e_0, \psi_1, \dots, \psi_K \in \cD(H)$ are well-defined to all orders. Compressing $(V, H)$ orthogonally onto $\mathcal{K}_K := \spn\{\psi_0, \dots, \psi_K\} \subset \cD(H)$ yields a finite-dimensional reversible pair $(V_K, H_K)$ matching $(\lambda_1, \dots, \lambda_K)$ identically; Part~A gives $\mu_K \in \cP([-1, 1])$ matching order $K$, and any weak-$*$ Helly limit $\mu \in \cP([-1, 1])$ matches every $\lambda_n$ uniquely. Conversely, every $(m_1, \dots, m_K) \in \cH_K([-1, 1])$ is realized by a finite atomic RTA pencil ($H = P_\perp$) of dimension $\le K + 1$.
+\end{proof}
+
+\begin{corollary}[Exact Closed-Form Reversible Diffusion \& Drifting-Diffusive Moment Bodies]
+\label{cor:A3_bodies}
+By the truncated Hausdorff moment criterion~\cite{Akhiezer:1965,Krein:1977}, for symmetric diffusion ($\kappa_{2r+1} = 0$, $X = v^2 \in [0, 1]$, $\mu_r := \mathbb{E}[X^r] = m_{2r}$), Speicher's bijection reads
+\begin{equation}
+  \mu_0 = 1,\qquad \mu_1 = d,\qquad \mu_2 = 2d^2 - e,\qquad \mu_3 = 5d^3 - 6de - \lambda_6,
+  \qquad \mu_4 = 14 d^4 - 28 d^2 e + 4 e^2 - 8 d\lambda_6 - \lambda_8,
+  \label{eq:catalan_moments}
+\end{equation}
+exhibiting the Catalan numbers $1, 2, 5, 14$. Consequently:
+\begin{enumerate}
+  \item \textbf{Order-4 diffusion:} $0 \le d \le 1$ and $2d^2 - d \le e \le d^2$.
+  \item \textbf{Order-6 diffusion (boundary rigidity):} $d = 0 \implies e = \lambda_6 = 0$, $d = 1 \implies e = 1, \lambda_6 = -2$; for $0 < d < 1$ and $2d^2 - d \le e \le d^2$,
+  \begin{equation}
+    \frac{e^2 + (1 - 5d + 2d^2)e - d^2(1 - 3d + d^2)}{1 - d}
+    \;\le\; \lambda_6^{\mathrm{rev}} \;\le\;
+    \frac{d^4 - 2d^2 e - e^2}{d},
+    \label{eq:order6_exact}
+  \end{equation}
+  with interval width $\lambda_6^{\max} - \lambda_6^{\min} = \frac{(d^2 - e)(e - (2d^2 - d))}{d(1 - d)}$ vanishing along the boundary arcs of $\partial\cR_4^{\mathrm{rev}}(\gamma=1)$.
+  \item \textbf{Order-8 diffusion (Schur-complement slice):} With $m := d$, $q := 2d^2 - e$, $t := 5d^3 - 6de - \lambda_6$, $A := 14 d^4 - 28 d^2 e + 4 e^2 - 8 d\lambda_6$, feasibility is exact iff $(\mu_{i+j})_{0\le i,j\le 2} \succeq 0$ and $(\mu_{i+j+1} - \mu_{i+j+2})_{0\le i,j\le 1} \succeq 0$; on every interior triple ($q > m^2, m > q$),
+  \begin{equation}
+    A - t + \frac{(q - t)^2}{m - q} \;\le\; \lambda_8^{\mathrm{rev}} \;\le\; A - \frac{q^3 - 2 m q t + t^2}{q - m^2}
+    \label{eq:order8_exact}
+  \end{equation}
+  (e.g.\ at $(d, e, \lambda_6) = (\frac{1}{2}, \frac{1}{10}, -\frac{1}{50})$,~\eqref{eq:order8_exact} equals $[-\frac{79}{4000}, -\frac{31}{6000}]$; rational Hankel infeasibility certificates at Order~6 and Order~8 are checked in Lean and \code{verify.py}).
+  \item \textbf{Order-3 drifting diffusive germ ($\lambda_1 = \cs$, $\kappa_2 = -\lambda_2 = \frac{1}{2}\Gamma_s$, $\lambda_3 = \kappa_3$):} $|\cs| \le 1$, $0 \le \kappa_2 \le 1 - \cs^2$, and for $|\cs| < 1$,
+  \[
+    \frac{\kappa_2^2 - \kappa_2(1+\cs)^2}{1+\cs} \;\le\; \lambda_3^{\mathrm{rev}} \;\le\; \frac{\kappa_2(1-\cs)^2 - \kappa_2^2}{1-\cs}.
+  \]
+  \item \textbf{Wigner semicircle exact diffusion ($(2+1)$D massless RTA shear):} The Wigner semicircle law $d\mu(v) = \frac{2}{\pi}\sqrt{1-v^2}\,dv$ ($\mu_r = C_r/4^r$) has $\kappa_2 = \frac{1}{4}$ and $\kappa_n = 0$ ($n \ge 3$), giving exact pure quadratic diffusion $\omega_0(k) = -\frac{i}{4}k^2$ (realized physically in $(2+1)$D massless RTA shear~\cite[Eq.~(4.20)]{Bajec:2024}; cf.~\cite{Gavassino:2026prl,Gavassino:2026prx}). Its inverse map $z = -G_\mu(s) = -2(s - \sqrt{s^2 - 1})$ maps $\C \setminus [-1, 1]$ conformally onto $\{0 < |z| < 2\}$, fixing $R_{\mathrm{phys}} = 2$, $R_{\mathrm{phys}} D = \frac{1}{2}$, whereas its second-sheet continuation has $R_{\mathrm{Taylor}} = \infty$ and $R_{\mathrm{causal}} = 4$ ($R_{\mathrm{causal}} D = 1$).
+\end{enumerate}
+\end{corollary}
+
+\section{Nonreversible Coercive Envelopes and All-Order Normal Attainment}
+\label{sec:order4}
+
+Dropping reversibility ($H \neq H^\dagger$) breaks the free-cumulant collapse at fourth order, strictly enlarging $\cR_4^{\mathrm{rev}}(\gamma=1)$ to a sharp piecewise-cubic body. Although nonreversibility enlarges the coefficient bodies, \emph{nonnormality} ($H H^\dagger \neq H^\dagger H$) never enlarges $\cR_K(\gamma = 1)$ at any finite jet order $K$: after deriving the sharp low-dimensional envelopes via Hilbert-space Cayley contraction, we prove all-order normal attainment $\cR_K^{\mathrm{normal}}(\gamma=1) = \cR_K(\gamma=1)$ via Egerv\'ary's finite unitary dilation.
+
+\begin{theorem}[Order-4 Coercive Piecewise-Cubic Envelope]
+\label{thm:A1}
+Let $(V, H)$ be any (possibly nonreversible, real or complex) covariantly stable diffusive system on a Hilbert space $\cH$ with coercivity $\gamma = 1$ ($\langle e_0, V e_0\rangle = 0$, $H = 0 \oplus H_\perp$, $H_\perp - I_\perp$ $m$-accretive). Assume $d := -\lambda_2 = \langle u, H_\perp^{-1} u\rangle \in [0, 1]$ is real (automatic for real $(V, H)$). Then, without assuming $\lambda_3 = 0$,
+\begin{equation}
+  \min\!\big(2d^2 - d,\; d^2(2d - 1)\big) \;\le\; \RePart\lambda_4 \;\le\; \max\!\big(d^2,\; d(1 - 2d + 2d^2)\big).
+  \label{eq:thm_A1}
+\end{equation}
+On the real-diffusion slice $\pi_{d,e}(\cdot)$ ($\lambda_1 = 0$, $d \in [0, 1]$ real),
+\[
+  \pi_{d,e}\!\big(\cR_4^{\mathrm{rev}}(\gamma=1)\big) \;\subsetneq\; \pi_{d,e}\!\big(\cR_4^{\mathrm{normal}}(\gamma=1)\big) \;=\; \pi_{d,e}\!\big(\cR_4(\gamma=1)\big).
+\]
+Specifically, every $(d, e)$ in~\eqref{eq:thm_A1} is attained (i) by a finite-dimensional real coercive $\Z_2$-symmetric system ($J H J = H$, $J V J = -V$, forcing $\lambda_1 = \lambda_3 = \dots = 0$) of dimension $\le 5$, and (ii) by a finite-dimensional real \emph{normal} coercive system, with the nonreversible cubic arcs for $d \in (0, 1)$ saturated by explicit 3D and 4D normal non-Hermitian operators (the endpoints $d \in \{0, 1\}$ admit Hermitian realizations, with the displayed skew-coupled families becoming Hermitian at $d = 1$).
+\end{theorem}
+
+\begin{remark}[Role of $m$-Accretivity, Real $d$, and Hypocoercive Regimes]
+\label{rem:A1_hypo}
+On $L^2(0, 1)$, $A = I + \frac{d}{dx}$ on $H_0^1(0,1)$ obeys $\RePart\langle f, A f\rangle = \|f\|^2$ yet fails surjectivity ($m$-accretivity guarantees bounded $H_\perp^{-1}$). For complex $d$, $N = 2$ with $V = \sigma_x$ and $H_\perp = 1 + i$ gives $d = \frac{1-i}{2}$ and $\RePart\lambda_4 = -\frac{1}{4} < 0$, refuting naive $d \mapsto \RePart d$ in~\eqref{eq:thm_A1}. Note also that the hypocoercive $D = 0$, $D_4 > 0$ kinetic regime of Gavassino, Zhou, and Noronha~\cite{Gavassino:2026nn} requires $\gamma = 0$ and lies outside our $\gamma > 0$ normalization (where $d = 0 \implies u = 0 \implies \omega_0 \equiv 0$).
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A1}]
+On $\cH = \C e_0 \oplus \cH_\perp$, $H = 0 \oplus H_\perp$ and $V = \begin{psmallmatrix} 0 & u^\dagger \\ u & V_\perp \end{psmallmatrix}$ with $\|u\|^2 \le 1$ and $V_\perp^2 \preceq I_\perp - |u\rangle\langle u|$. Set $T := H_\perp^{-1}$ ($\|T\| \le 1$), $w := T u$, and $y := T^\dagger u$. If $d = 0$, Step~1 gives $\|Tu\|^2 \le d = 0 \implies u = 0 \implies \lambda_4 = 0$ (attained by $V = 0, H = P_\perp$). For $d \in (0, 1]$, expanding $-\lambda(z) = z^2\langle u, (H_\perp + z V_\perp - \lambda(z) I_\perp)^{-1} u\rangle$ to $O(z^4)$ yields (independently of $\lambda_3 = \langle y, V_\perp w\rangle$)
+\[
+  d \;=\; \langle u, w\rangle \;=\; \langle y, u\rangle, \qquad
+  \lambda_4 \;=\; d\,\langle y, w\rangle - \langle V_\perp y,\, T V_\perp w\rangle.
+\]
+\emph{Step 1 (Cayley contraction without domain intersections).}
+For every $x \in \cH_\perp$, setting $v = T x \in \cD(H_\perp)$ gives $\langle x, (T + T^\dagger)x\rangle = 2\RePart\langle v, H_\perp v\rangle \ge 2\|Tx\|^2$, i.e.\ $(2T - I)^\dagger(2T - I) \preceq I$. Hence $C := 2T - I$ is a contraction ($\|C\|_{\mathrm{op}} \le 1$) and $T = \frac{1}{2}(I + C)$. Expanding $C^\dagger C \preceq I$ and $C C^\dagger \preceq I$ gives $T^\dagger T \preceq \frac{T + T^\dagger}{2}$ and $T T^\dagger \preceq \frac{T + T^\dagger}{2}$; evaluating on $u$ yields $\|w\|^2 \le d$ and $\|y\|^2 \le d$.
+
+\emph{Step 2 (Symmetrized vectors and contraction estimate).} Set $a := \frac{w+y}{2}$, $b := \frac{w-y}{2}$, $r := V_\perp a$, $s := V_\perp b$, $A := \|a\|^2$, $B := \|b\|^2$. Then $A + B \le d$, $\langle u, a\rangle = d \implies A \ge d^2$, $\langle u, b\rangle = 0$, $\RePart\langle y, w\rangle = A - B$, $\|r\|^2 \le A - d^2$, and $\|s\|^2 \le B$. Since $V_\perp w = r + s$, $V_\perp y = r - s$, and $|\langle r - s, C(r + s)\rangle| \le \|r\|^2 + \|s\|^2$,
+\[
+  -\|r\|^2 \;\le\; \RePart\!\big(-\langle V_\perp y, T V_\perp w\rangle\big)
+  \;=\; \frac{\|s\|^2 - \|r\|^2}{2} - \frac{1}{2}\RePart\langle r - s, C(r + s)\rangle \;\le\; \|s\|^2.
+\]
+Combining gives $d(A - B) - (A - d^2) \le \RePart\lambda_4 \le d A + (1 - d) B$; optimizing linearly over $\{A \ge d^2, B \ge 0, A + B \le d\}$ yields~\eqref{eq:thm_A1} (scalar optimization checked in Lean: \code{theorem_A1_upper}, \code{theorem_A1_lower}).
+
+\emph{Step 3 (Explicit 3D and 4D normal witnesses and slice attainment).}
+For $d \in (0, 1]$, set $\eta := \sqrt{(1-d)/d} \ge 0$ so $d(1 + \eta^2) = 1$ ($\eta = 0$ at $d = 1$):
+\begin{itemize}
+  \item \textbf{Lower cubic branch ($d \in [\frac{1}{2}, 1]$, $e = d^2(2d-1)$, 3D normal):} $V = \begin{psmallmatrix} 0 & 1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 0 \end{psmallmatrix}$, $H = 0 \oplus \begin{psmallmatrix} 1 & \eta \\ -\eta & 1 \end{psmallmatrix}$ satisfies $H H^T = H^T H$, $H + H^T = 2P_\perp$, $\lambda_2 = -d$, $\lambda_3 = 0$, $\lambda_4 = d^2(2d - 1)$.
+  \item \textbf{Upper cubic branch ($d \in (0, \frac{1}{2}]$, $e = d(1-2d+2d^2)$, 4D normal):} $V = \begin{psmallmatrix} 0 & 1 \\ 1 & 0 \end{psmallmatrix} \oplus \begin{psmallmatrix} 0 & 1 \\ 1 & 0 \end{psmallmatrix}$, $H = 0 \oplus \begin{psmallmatrix} 1 & \eta \\ -\eta & 1 \end{psmallmatrix} \oplus 1$ satisfies $V^2 = I_4$, $H H^T = H^T H$, $H + H^T = 2P_\perp$, $\lambda_2 = -d$, $\lambda_3 = 0$, $\lambda_4 = d(1 - 2d + 2d^2)$.
+\end{itemize}
+Rational strict separation follows at $\eta = \frac{1}{2}$ ($d = \frac{4}{5}$, $e = \frac{48}{125} < \frac{60}{125}$) and $\eta = 3$ ($d = \frac{1}{10}$, $e = \frac{41}{500} > \frac{5}{500}$; Figure~\ref{fig:sectorial_N4}(b)). For any interior point $(d, e)$ at fixed $d \in (0, 1]$, given normal boundary realizations $(V_1, H_1)$ and $(V_2, H_2)$ (both having $\lambda_1 = \lambda_3 = 0$), the isometry $W(x_0, x_1, x_2) := ((\sqrt{t}\, x_0, x_1), (\sqrt{1-t}\, x_0, x_2))$ ($t \in [0, 1]$) yields a normal coercive realization $(W^\dagger(V_1 \oplus V_2)W,\, 0 \oplus H_{\perp,1} \oplus H_{\perp,2})$ with $\lambda_1 = \lambda_3 = 0$, $-\lambda_2 = d$, and $\lambda_4 = t e_{\min}(d) + (1-t) e_{\max}(d)$. Finally, applying the parity Gram averaging $(G, X) \mapsto \frac{1}{2}(G + S G S,\, X - S X S)$ with $S := \diag(1, -1, 1, -1, 1)$ to a real Order-4 Gram LMI solution $(G, X)$ for an \emph{even} jet ($\lambda_1 = \lambda_3 = 0$, so $S\Lambda S = \Lambda$ and $S L S = -L$ imply $\widetilde{M} = \frac{1}{2}(M + S M S)$) preserves~\eqref{eq:gram_lmi}, and factoring $\widetilde{G} = \widetilde{G}_E \oplus \widetilde{G}_O$ equivariantly produces a real $\Z_2$-symmetric realization of dimension $\le 5$. (Note that when $\lambda_3 \neq 0$, $S\Lambda S \neq \Lambda$, so this averaging applies specifically to even jets with $\lambda_1 = \lambda_3 = 0$, which the preceding endpoint witnesses and fixed-$d$ interpolation already supply.)
+\end{proof}
+
+\begin{corollary}[Drifting Order-3 Coercive Envelope]
+\label{cor:drift_order3}
+Let $(V, H)$ be any coercive system ($\gamma = 1$, $H_\perp - I_\perp$ $m$-accretive) with linear speed $\cs := \langle e_0, V e_0\rangle \in [0, 1)$ and real $d := -\lambda_2 \in [0, 1 - \cs^2]$. Then
+\begin{equation}
+  -(1 + \cs) d + \frac{d^2}{1 + \cs} \;\le\; \RePart\lambda_3 \;\le\; (1 + \cs) d - \frac{(1 + 3\cs) d^2}{1 - \cs^2},
+  \label{eq:drift_order3}
+\end{equation}
+strictly enlarging Corollary~\ref{cor:A3_bodies}(4)'s reversible upper bound by $2\cs\big(d - \frac{d^2}{1 - \cs^2}\big) > 0$ for $\cs \in (0, 1)$, $d \in (0, 1 - \cs^2)$ (for $\cs \in (-1, 0)$, reflect $V \mapsto -V$). Every point in~\eqref{eq:drift_order3} is attained by a finite-dimensional real normal coercive operator: the lower endpoint is reversible, and for $d \in (0, 1 - \cs^2]$ the upper endpoint is attained by the $3\times 3$ normal operator
+\begin{equation}
+  V = \begin{pmatrix} \cs & \sqrt{1 - \cs^2} & 0 \\ \sqrt{1 - \cs^2} & -\cs & 0 \\ 0 & 0 & -1 \end{pmatrix},
+  \qquad
+  H = 0 \oplus \begin{pmatrix} 1 & \eta \\ -\eta & 1 \end{pmatrix},
+  \qquad
+  \eta := \sqrt{\frac{1 - \cs^2}{d} - 1}
+  \label{eq:drift_order3_witness}
+\end{equation}
+(reducing to Hermitian at $d = 1 - \cs^2$, with interior attainment by isometric direct-sum interpolation).
+\end{corollary}
+\begin{proof}
+Write $V = \begin{psmallmatrix} \cs & u^\dagger \\ u & B \end{psmallmatrix}$; the Schur complements of $I \pm V \succeq 0$ give $\|u\|^2 \le 1 - \cs^2$ and $-(1+\cs)I_\perp + \frac{u u^\dagger}{1+\cs} \preceq B - \cs I_\perp \preceq (1-\cs)I_\perp - \frac{u u^\dagger}{1-\cs}$. With $a, b$ as in Theorem~\ref{thm:A1} ($A \ge \frac{d^2}{1-\cs^2}$, $A + B_0 \le d$), $\RePart\lambda_3 = \langle a, (B - \cs I_\perp)a\rangle - \langle b, (B - \cs I_\perp)b\rangle$ is bounded between $-(1+\cs)A - (1-\cs)B_0 + \frac{d^2}{1+\cs}$ and $(1-\cs)A + (1+\cs)B_0 - \frac{d^2}{1-\cs}$. Optimizing over $\{A \ge \frac{d^2}{1-\cs^2}, B_0 \ge 0, A + B_0 \le d\}$ yields~\eqref{eq:drift_order3}, and direct substitution verifies~\eqref{eq:drift_order3_witness}.
+\end{proof}
+
+We now show that the normal attainment observed at low order in Theorem~\ref{thm:A1} and Corollary~\ref{cor:drift_order3} holds universally at \emph{every} finite jet order $K \ge 1$.
+
+\begin{theorem}[All-Order Normal Attainment via Egerv\'ary Finite Unitary Dilation]
+\label{thm:egervary}
+For every finite jet order $K \ge 1$, every fixed-coercivity dispersion jet is realized by a finite-dimensional \emph{normal} coercive operator with $\RePart \widetilde{H}_\perp = I$:
+\begin{equation}
+  \cR_K^{\mathrm{normal}}(\gamma = 1) \;=\; \cR_K(\gamma = 1) \qquad \forall K \ge 1.
+  \label{eq:all_order_normal}
+\end{equation}
+More precisely, any jet $(\lambda_1, \dots, \lambda_K) \in \cR_K(\gamma = 1)$ admits a complex normal realization of dimension $\le 1 + K^2$ (and every real jet $(\lambda_1, \dots, \lambda_K) \in \cR_K(\gamma = 1) \cap \R^K$ admits a real normal realization of dimension $\le 1 + 2K^2$).
+\end{theorem}
+\begin{proof}
+Fix $K \ge 1$ and $(\lambda_1, \dots, \lambda_K) \in \cR_K(\gamma = 1)$. By Proposition~\ref{prop:lmi} (and Remark~\ref{thm:A0} when the jet is real), there exists a finite-dimensional realization $(V_0, H_0)$ on $\C e_0 \oplus E$ of dimension $r = 1 + m \le K + 1$ ($m := \dim E \le K$; real if the jet is real), with $V_0 = \begin{psmallmatrix} v_{00} & u^\dagger \\ u & V_{0,\perp} \end{psmallmatrix}$ and $H_0 = 0 \oplus H_{0,\perp}$ obeying $H_{0,\perp} + H_{0,\perp}^\dagger \succeq 2 I_E$. If $m = 0$ or $K = 1$, $(V_0, P_\perp)$ is already Hermitian and normal. Assume $m \ge 1$ and $K \ge 2$, and set $M := K - 1 \ge 1$.
+
+As in Theorem~\ref{thm:A1} Step~1, $T := H_{0,\perp}^{-1}$ satisfies $\|C\|_{\mathrm{op}} \le 1$ where $C := 2T - I_E$, and $\det(I_E + C) = \det(2T) \neq 0$. Let $D_C := (I_E - C^\dagger C)^{1/2} \succeq 0$ and $D_{C^\dagger} := (I_E - C C^\dagger)^{1/2} \succeq 0$ be the defect operators (obeying $C D_C = D_{C^\dagger} C$ and $D_C C^\dagger = C^\dagger D_{C^\dagger}$). On the enlarged finite-dimensional space $F := E^{\oplus (M+1)}$ ($\dim F = (M+1)m = K m \le K^2$; identifying $E$ with the first summand via projection $P_E$), form Egerv\'ary's phase-shifted finite unitary $M$-dilation~\cite{Egervary:1954,LevyShalit:2014,SzNagyFoias:2010}:
+\begin{equation}
+  U_\xi \;:=\; \begin{pmatrix}
+    C & 0 & \cdots & 0 & \xi D_{C^\dagger} \\
+    D_C & 0 & \cdots & 0 & -\xi C^\dagger \\
+    0 & I_E & \cdots & 0 & 0 \\
+    \vdots & \ddots & \ddots & \vdots & \vdots \\
+    0 & \cdots & 0 & I_E & 0
+  \end{pmatrix} \in \C^{(M+1)m \times (M+1)m}, \qquad |\xi| = 1.
+  \label{eq:egervary_U}
+\end{equation}
+Direct block multiplication confirms $U_\xi^\dagger U_\xi = I_F$ for every $|\xi| = 1$, and induction on $q = 0, 1, \dots, M$ shows that the last block of $U_\xi^q(x, 0, \dots, 0)^T$ vanishes for $q < M$, so the last block column is not reached until $q = M + 1$; consequently,
+\[
+  P_E U_\xi^q|_E \;=\; C^q \qquad \forall\, 0 \le q \le M.
+\]
+To ensure $-1 \notin \sigma(U_\xi)$, observe that $p(\xi) := \det(I_F + U_\xi)$ is a polynomial in $\xi \in \C$. At $\xi = 0$, $I_F + U_0$ is block lower-triangular with diagonal blocks $(I_E + C, I_E, \dots, I_E)$, so $p(0) = \det(I_E + C) = \det(2T) \neq 0$. Thus $p(\xi)$ has at most $m$ roots in $\C$; pick any $\xi \in S^1$ with $p(\xi) \neq 0$.
+
+Define $\widetilde{T} := \frac{1}{2}(I_F + U_\xi)$ and $\widetilde{H}_\perp := \widetilde{T}^{-1}$ on $F$. Because $U_\xi$ is unitary with $-1 \notin \sigma(U_\xi)$, $\widetilde{H}_\perp$ is normal and the spectral theorem yields
+\[
+  \RePart\widetilde{H}_\perp \;=\; \frac{1}{2}\big((I_F + U_\xi)^{-1} + (I_F + U_\xi^\dagger)^{-1}\big)\cdot 2 \;=\; (I_F + U_\xi)^{-1}(I_F + U_\xi^\dagger + I_F + U_\xi)(I_F + U_\xi^\dagger)^{-1} \;=\; I_F
+\]
+(using $U_\xi U_\xi^\dagger = I_F$ so $(I_F + U_\xi)(I_F + U_\xi^\dagger) = 2I_F + U_\xi + U_\xi^\dagger$). Moreover, $P_E \widetilde{T}^p|_E = P_E (\frac{I_F + U_\xi}{2})^p|_E = (\frac{I_E + C}{2})^p = T^p$ for every $0 \le p \le M$.
+
+Extend $V_0$ by zero on $F \ominus E$: $\widetilde{V} := \begin{psmallmatrix} v_{00} & \widetilde{u}^\dagger \\ \widetilde{u} & \widetilde{V}_\perp \end{psmallmatrix}$ with $\widetilde{u} = (u, 0, \dots, 0)^T$ and $\widetilde{V}_\perp = V_{0,\perp} \oplus 0_{F\ominus E}$ ($\|\widetilde{V}\|_{\mathrm{op}} = \|V_0\|_{\mathrm{op}} \le 1$), and $\widetilde{H} := 0 \oplus \widetilde{H}_\perp$ on $\C e_0 \oplus F$ (dimension $1 + K m \le 1 + K^2$). In the Feshbach equation
+\[
+  -\lambda(z) \;=\; -z v_{00} + z^2\sum_{j=0}^{\infty} (-1)^j \big\langle \widetilde{u},\, \widetilde{T}\big((z \widetilde{V}_\perp - \lambda(z) I_F)\widetilde{T}\big)^j \widetilde{u}\big\rangle,
+\]
+since $\lambda(z) = O(z)$, a summand contributes to coefficients through order $z^K$ only when $j + 2 \le K$, i.e.\ $j + 1 \le K - 1 = M$. Because $\widetilde{u} \in E$ and $\widetilde{V}_\perp = P_E V_{0,\perp} P_E$ vanishes on $F \ominus E$, every maximal consecutive run $\widetilde{T}^p$ (arising from consecutive $-\lambda(z) I_F$ factors) has length $p \le j + 1 \le M$ and is sandwiched between $P_E$'s, collapsing identically to $P_E \widetilde{T}^p|_E = T^p$. Hence the formal power series of the Schur complement matches the original system identically through $O(z^K)$, proving $\widetilde{\lambda}_n = \lambda_n$ for all $1 \le n \le K$.
+
+Finally, if $(\lambda_1, \dots, \lambda_K) \in \R^K$, then $(V_0, H_0)$ is real, so $\widetilde{V}$ is real while $\widetilde{H}_\perp = A + i B$ ($A, B \in \R^{\dim F \times \dim F}$) is complex normal with $A + A^T = 2I_F$ and $B = B^T$. On $\R e_0 \oplus \R^{2\dim F}$ (dimension $1 + 2Km \le 1 + 2K^2$), define the realification
+\[
+  \widehat{H}_\perp \;:=\; \begin{pmatrix} A & -B \\ B & A \end{pmatrix},
+  \qquad
+  \widehat{V}_\perp \;:=\; \begin{pmatrix} \widetilde{V}_\perp & 0 \\ 0 & \widetilde{V}_\perp \end{pmatrix},
+  \qquad
+  \widehat{u} \;:=\; \begin{pmatrix} \widetilde{u} \\ 0 \end{pmatrix}.
+\]
+Because $A + iB \mapsto \begin{psmallmatrix} A & -B \\ B & A \end{psmallmatrix}$ is a $*$-algebra homomorphism ($\dagger \mapsto T$), $\widehat{H}_\perp$ is real normal with $\frac{1}{2}(\widehat{H}_\perp + \widehat{H}_\perp^T) = I_{2\dim F}$, and $\widehat{V}$ is real symmetric with $\|\widehat{V}\|_{\mathrm{op}} = \|V_0\|_{\mathrm{op}} \le 1$. Over $\C^{2\dim F}$, $(\widehat{H}_\perp, \widehat{V}_\perp, \widehat{u})$ is unitarily similar to $(\widetilde{H}_\perp \oplus \overline{\widetilde{H}_\perp},\; \widetilde{V}_\perp \oplus \widetilde{V}_\perp,\; \frac{1}{\sqrt{2}}(\widetilde{u}, \widetilde{u}))$, so its Schur complement is the average of those of $(\widetilde{V}, \widetilde{H})$ and $(\widetilde{V}, \overline{\widetilde{H}})$. Since both share the same real jet $(\lambda_1, \dots, \lambda_K)$ through order $K$, $(\widehat{V}, \widehat{H})$ is a real normal coercive realization of $(\lambda_1, \dots, \lambda_K)$. (Verified numerically in \code{verify.py} Suite~3 at $K = 8$, $M = 7$ on a nonnormal $H_\perp$: observed complex and real jet differences $\le 2.8\times 10^{-17}$ against enforced tolerance $10^{-14}$.)
+\end{proof}
+
+\begin{remark}[Physical Reading, Realization Dependence of $\gamma$, and Contrast with Fixed-$R_{\mathrm{phys}}$]
+Physically, Theorem~\ref{thm:egervary} shows that all extremal finite-order jet structure at fixed coercivity $\gamma = 1$ is carried solely by normal oscillatory frequencies at unit damping ($\RePart\widetilde{H}_\perp = I$), with nonnormality contributing no new transport coefficients at any finite order $K$; the explicit 3D/4D witnesses of Theorem~\ref{thm:A1} and Corollary~\ref{cor:drift_order3} remain sharp because Egerv\'ary's general dilation pays a quadratic dimension cost $\dim \le K^2 + 1$. Note, however, an important caveat for nonreversible systems: as shown by Serantes's similarity analysis~\cite[\S 5.2]{Serantes:2026ser} (and illustrated explicitly on conformal BDNK in Section~\ref{sec:benchmarks}), the coercivity constant $\gamma$ and pseudospectral scale $\tau_\star$ depend on the chosen nonreversible realization $(V, H)$ rather than solely on the dispersion curve itself, so $\cR_K(\gamma = 1)$ and Theorem~\ref{thm:egervary} classify realizations at fixed coercivity normalization rather than intrinsic invariants of a spectral curve. Moreover, Egerv\'ary's dilation does \emph{not} preserve the global spectral curve or the first-sheet analyticity radius $R_{\mathrm{phys}}$, leaving fixed-$R_{\mathrm{phys}}$ normal vs.\ nonnormal separation wide open (Open Problem~1).
+\end{remark}
+
+\section{Dissipative Bridge: Transfer of Fixed-Radius Reversible Ceilings}
+\label{sec:fixedR}
+
+We now connect our operator framework to the fixed-radius microcausality bounds of HSSW~\cite{Heller:2022ejw,Heller:2023jtd} and Pajer--Salehian~\cite{Pajer:2026ps}. Because $\gamma = 0$ makes the unnormalized Gram LMI scale-covariant under $H \mapsto \alpha H$ (rescaling $\lambda_n \mapsto \alpha^{1-n}\lambda_n$), comparing operator pencils directly against $\Hdisc(1)$ requires fixing a momentum analyticity radius rather than $\gamma$.
+
+\subsection{Three Analyticity Radii and Spectral vs.\ Pole Observability}
+
+Following prior literature (where $R_{\mathrm{phys}}$ has also been termed the \emph{validity radius}), we distinguish three radii for a hydrodynamic branch $\omega_0(k)$:
+\begin{enumerate}
+  \item \textbf{First-sheet spectral radius $R_{\mathrm{phys}} = R_{\mathrm{spec}}(V, H; \omega_0)$:} the largest radius $R$ on which $\omega_0(k)$ extends holomorphically as a genuine spectral point $\omega_0(k) \in \sigma(kV - iH)$.
+  \item \textbf{Taylor radius $R_{\mathrm{Taylor}}(\omega_0)$:} the Maclaurin convergence radius of $\sum \lambda_n z^n$. For every finite-dimensional algebraic pencil, $R_{\mathrm{Taylor}} = R_{\mathrm{phys}}$ by the identity theorem on $\det(H + zV - \lambda I) = 0$; for continuum operators, second-sheet continuation across a branch cut can give $R_{\mathrm{Taylor}} > R_{\mathrm{phys}}$ (e.g.\ uniform RTA: $R_{\mathrm{phys}} = \frac{\pi}{2}$ vs.\ $R_{\mathrm{Taylor}} = \pi$).
+  \item \textbf{Microcausality radius $R_{\mathrm{causal}}(\omega_0)$:} the largest disc radius on which the analytic continuation of $\omega_0(k)$ obeys~\eqref{eq:microcausality} (permitting second-sheet continuations).
+\end{enumerate}
+
+\noindent\textbf{Observability warning ($R_{\mathrm{spec}}$ vs.\ $R_{\mathrm{pole}}$).}
+Define the observable pole radius $R_{\mathrm{pole}}(V, H; \omega_0)$ as the largest radius $R$ on which $\omega_0(k)$ extends holomorphically as a pole of the scalar $e_0$-resolvent $\langle e_0, (H + ikV - i\omega I)^{-1} e_0\rangle$ (allowing at most isolated removable residue zeros unless nonvanishing residue is proved explicitly). In general, spectral membership $\omega_0(k) \in \sigma(kV - iH)$ ($R_{\mathrm{spec}}$) is strictly weaker than $R_{\mathrm{pole}}$: in infinite dimensions, decoupled continuous spectra can mask a mode across an outer annulus (Appendix~\ref{app:loopholes}), and even in finite dimensions with $\dim\ker H \ge 2$ an eigenvalue branch emerging from $\ker H$ can decouple from $e_0$ (e.g.\ $H = 0_2$, $V = \diag(0, 1)$, $e_0 = (1, 0)^T$ has $\omega(k) = k \in \sigma(kV - iH)$ everywhere, yet no $e_0$-resolvent pole for $k \neq 0$). The numerical-range upper bounds of Proposition~\ref{thm:A4} and Theorem~\ref{thm:A5} apply unconditionally to $R_{\mathrm{spec}}$ (and a fortiori to $R_{\mathrm{pole}} \le R_{\mathrm{spec}}$). Conversely, our lower-bound realizations and strict hierarchy operate in coupled settings where $e_0$-observability is guaranteed: in $\cR_N^{\mathrm{coer}}(1)$ ($\det H_\perp \neq 0$), the $e_0$-resolvent cofactor is non-identically-zero near $k = 0$ so $\omega_0(k)$ is a genuine pole away from at most isolated residue zeros in $\D$; in $\cR_\infty^{(\rho),\mathrm{pole}}(1)$, discrete-pole coupling is built into Definition~\ref{def:classes}(3); and in our explicit Chebyshev-$U_n$ realization (Proposition~\ref{prop:cheb_sharp}), the $\omega$-plane $e_0$-resolvent residue $i(1 + b^2 k^2)$ is strictly nonvanishing throughout $\D$, giving $1 \le R_{\mathrm{pole}} \le R_{\mathrm{spec}}$ with zero residue cancellations inside $\D$.
+
+\subsection{Dissipative Transfer of Pajer--Salehian Ceilings and Bounded-Relaxation Bound}
+
+For non-dissipative real dispersion laws ($|\ImPart\omega| \le |\ImPart k|$ on $\D$), Pajer and Salehian~\cite{Pajer:2026ps} (alongside~\cite{Creminelli:2026,Rogosinski:1932}) proved $M_2 = \frac{8}{3\pi}$, $M_4 = \frac{16(1+\sqrt{2})}{15\pi}$, the sound bound $\frac{16}{3\pi}\cos^3\alpha$, uniqueness of $\omega_{\mathrm{ext}}$, and real symmetric matrix approximants (crediting Gavassino in Footnote~21), leaving dissipation for future work. (As noted in Section~\ref{sec:intro}, Serantes's Outlook~\cite{Serantes:2026ser} also announces forthcoming phase-velocity and cumulative squared-coefficient bounds from the same pencil realization.) Under Wick rotation $F(z) = -\lambda(z) = -i\omega_0(-iz)$, Kato's numerical range places every \emph{dissipative} reversible operator ($H = H^\dagger \succeq 0$, any $\gamma \ge 0$, any $N \le \infty$) inside this exact analytic class, transferring Parts~(1), (2), and~(4) below directly from Pajer--Salehian~\cite{Pajer:2026ps}, while adding the $H \succeq 0$ Rogosinski wedge and degeneracy rigidity (Part~3) and a three-line Fourier bound $R^2 D \le M$ for all bounded reversible operators $0 \le H \le M I$ (Part~5).
+
+\begin{proposition}[Dissipative Transfer of Pajer--Salehian Ceilings~\cite{Pajer:2026ps} and Bounded-Relaxation Bound]
+\label{thm:A4}
+Let $(V, H)$ be \emph{any} reversible covariantly stable operator on \emph{any} Hilbert space $\cH$ ($V = V^\dagger$, $\|V\|_{\mathrm{op}} \le 1$, closed self-adjoint $H = H^\dagger \succeq 0$ on dense $\cD(H)$, arbitrary $\gamma \ge 0$). Conditional on a holomorphic hydrodynamic branch $\omega_0(k) \in \sigma(kV - iH)$ on $|k| < R$ for any finite $R \in (0, R_{\mathrm{phys}}]$, writing $\omega_0(k) = \cs k - i D k^2 + \alpha_3 k^3 + i\beta_4 k^4 + \dots$ ($D = \frac{1}{2}\Gamma_s$):
+\begin{enumerate}
+  \item \textbf{Global reversible numerical-range inequalities ($\forall |k| < R$, $k = k_R + i k_I$):}
+  \begin{equation}
+    \text{(I)}\quad |\RePart\omega_0(k)| \;\le\; |k_R|, \qquad
+    \text{(II)}\quad k_R\big(k_R\ImPart\omega_0(k) - k_I\RePart\omega_0(k)\big) \;\le\; 0,
+    \label{eq:rev_numrange}
+  \end{equation}
+  together with $\ImPart\omega_0(k) \le |k_I|$ everywhere.
+  \item \textbf{Dissipative transfer of Pajer--Salehian's ceilings~\cite[Eqs.~(1.3), (4.5)]{Pajer:2026ps} (without requiring $\cs = \alpha_3 = 0$):}
+  \begin{equation}
+    R D \;\le\; \frac{8}{3\pi} \;=\; 0.848826363\ldots \;=\; \frac{1}{2}\,(RD)_{\mathrm{HSSW}}^{\max},
+    \qquad
+    |R^3\beta_4| \;\le\; \frac{16(1 + \sqrt{2})}{15\pi} \;=\; 0.819699\ldots
+    \label{eq:rev_diff}
+  \end{equation}
+  \item \textbf{Dissipative $H \succeq 0$ Rogosinski linear wedge~\cite{Rogosinski:1932} and degeneracy rigidity:}
+  \begin{equation}
+    -R D \;\le\; R^3\beta_4 \;\le\; 3 R D,
+    \qquad\text{and}\qquad D = 0 \implies \omega_0(k) \equiv \cs k.
+    \label{eq:rev_wedge}
+  \end{equation}
+  \item \textbf{Dissipative transfer of Pajer--Salehian's sound ceiling~\cite[Eq.~(5.16)]{Pajer:2026ps} (arbitrary $\gamma \ge 0$, including two-mode acoustic sound):}
+  \begin{equation}
+    R\Gamma_s^{\mathrm{rev}}(\cs) \;\le\; B_{\mathrm{rev}}(\cs) \;:=\; \frac{16}{3\pi}\cos^3\alpha \;\le\; 4(1 - |\cs|),
+    \qquad \frac{2\alpha + \sin(2\alpha)}{\pi} = |\cs|,\quad \alpha \in \left[0, \tfrac{\pi}{2}\right].
+    \label{eq:rev_sound}
+  \end{equation}
+  In particular, $B_{\mathrm{rev}}(0.5) = 1.299529\ldots < \frac{1}{2}(\frac{32}{3\pi} - \frac{\pi}{4}) \approx 1.3050$~\cite[Eq.~(12)]{Heller:2023jtd}, and comparing against the elementary reality-symmetric open-disc family $\omega_a \in \Hdisc^{\mathrm{sym}}(1; \cs)$ (Appendix~\ref{app:loopholes}) yields the unbounded stiff-fluid separation ratio as $|\cs| \uparrow 1$:
+  \begin{equation}
+    \frac{\sup_{\omega \in \Hdisc^{\mathrm{sym}}(1; \cs)} R\Gamma_s(\omega)}{B_{\mathrm{rev}}(\cs)} \;\ge\; \left(\frac{1}{\pi} + o(1)\right)\ln\!\frac{1}{1 - |\cs|} \;\longrightarrow\; \infty.
+    \label{eq:sound_log_ratio}
+  \end{equation}
+  \item \textbf{Bounded-relaxation area bound:} Whenever $0 \le H \le M I$ is bounded ($M > 0$, without assuming parity symmetry),
+  \begin{equation}
+    R^2 D \;\le\; M
+    \label{eq:pick_rta}
+  \end{equation}
+  for every $R \in (0, R_{\mathrm{phys}}]$ (attained at $M = 1$ by the Wigner semicircle / $(2+1)$D RTA shear mode: $R_{\mathrm{phys}} = 2$, $D = \frac{1}{4}$).
+\end{enumerate}
+\end{proposition}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.94\linewidth]{figures/fig1_transport_hierarchy.pdf}
+  \caption{Necessary outer envelopes in the $(R\beta_2, R^3\beta_4)$ plane ($R\beta_2 = -RD$). The HSSW outer region~\cite{Heller:2022ejw,Heller:2023jtd} (light blue) encloses the Proposition~\ref{thm:A4} dissipative reversible necessary outer envelope (gold, combining the transferred Pajer--Salehian ceilings~\cite{Pajer:2026ps} with the Rogosinski wedge~\cite{Rogosinski:1932}; note that at the diffusion wall $RD = \frac{8}{3\pi}$ rigidity forces $\beta_4 = -\frac{16}{15\pi}$ uniquely, Corollary~\ref{cor:rigidity}). The dashed crimson reversible wall $RD = \frac{8}{3\pi}$ is sharp in $\cR_{\mathrm{fin}}^{\mathrm{rev}}(1)$ and $\cR_\infty^{\mathrm{rev,pole}}(1)$ (Proposition~\ref{prop:cheb_sharp}; green curve shows $\widehat{\omega}_{a,b} \to \omega_{\mathrm{ext}}$, crimson diamond). All physical and explicit toy benchmarks (Table~\ref{tab:physical}) lie strictly inside the reversible outer envelope, while the certified $5\times 5$ nonreversible witness $(V_*, H_*)$ (gold star, Theorem~\ref{thm:N5} and Remark~\ref{rem:N5_exact}) strictly breaches $\frac{8}{3\pi}$ by $+0.01689$ (inset).}
+  \label{fig:hierarchy}
+\end{figure}
+
+Figure~\ref{fig:hierarchy} summarizes the resulting necessary outer envelopes in the $(R\beta_2, R^3\beta_4)$ diffusion plane alongside the certified nonreversible separation witness constructed in Section~\ref{sec:nonnormal}.
+
+\begin{proof}
+\emph{Step 1 (Numerical-range inclusion for all $N \le \infty$).}
+For fixed $k = k_R + i k_I$, $T(k) := kV - iH$ is closed on $\cD(H)$. For every unit $\psi \in \cD(H)$, $v = \langle\psi, V\psi\rangle \in [-1, 1]$ and $h = \langle\psi, H\psi\rangle \ge 0$, so $W(T(k)) \subseteq \Omega_k := \{\omega : |\RePart\omega| \le |k_R|,\; \ImPart\omega \le |k_I|,\; k_R(k_R\ImPart\omega - k_I\RePart\omega) \le 0\}$ (algebraic inequalities checked in Lean). For $\ImPart\omega > |k|$, $H = H^\dagger \succeq 0$ gives $\|(H - i\omega I)^{-1}\|_{\mathrm{op}} \le (\ImPart\omega)^{-1}$, so $\|ikV(H - i\omega I)^{-1}\|_{\mathrm{op}} < 1$ and Neumann series places $\{\ImPart\omega > |k|\} \subset \rho(T(k))$. Since $\overline{W(T(k))} \subseteq \Omega_k$ is closed convex and lies in a half-strip, $\C \setminus \overline{W(T(k))}$ is connected and meets $\rho(T(k))$; Kato's theorem~\cite[Ch.~V, Thm.~3.2]{Kato:1995} yields $\sigma(T(k)) \subseteq \overline{W(T(k))} \subseteq \Omega_k$, proving~\eqref{eq:rev_numrange}.
+
+\emph{Step 2 (Reality symmetry, ceilings, wedge, and sound bound).}
+On $k = iy$, (I) gives $\RePart\omega_0(iy) = 0$, so $\omega_0(k) = -\overline{\omega_0(-\bar k)}$ on $|k| < R$, forcing $\alpha_{2j} = 0$ and $\beta_{2j+1} = 0$ identically (while $\alpha_1 = \cs, \alpha_3, \dots$ remain free). On $|k| = r < R$, $\RePart\omega_0(re^{i\theta}) = \cs r\cos\theta + D r^2\sin 2\theta + \alpha_3 r^3\cos 3\theta - \beta_4 r^4\sin 4\theta + \dots$; because odd cosine harmonics $\cos((2j+1)\theta)$ are orthogonal to $\sin 2\theta$ and $\sin 4\theta$, integrating $|\RePart\omega_0(re^{i\theta})| \le r|\cos\theta|$ against $\sin 2\theta$ and $\sin 4\theta$ immediately yields $\pi D r^2 \le \frac{8}{3} r$ and $\pi|\beta_4| r^4 \le \frac{16(1+\sqrt{2})}{15} r$, proving~\eqref{eq:rev_diff} as $r \uparrow R$ without assuming $\cs = \alpha_3 = 0$.
+
+For~\eqref{eq:rev_wedge}, on $\theta \in [-\frac{\pi}{2}, \frac{\pi}{2}]$, (II) gives $f_r(\theta) := -\ImPart(e^{-i\theta}\omega_0(r e^{i\theta})) \ge 0$, with $\int_{-\pi/2}^{\pi/2} f_r(\theta)\cos\theta\,d\theta = \frac{\pi}{2} D r^2$ and $\int_{-\pi/2}^{\pi/2} f_r(\theta)\cos(3\theta)\,d\theta = -\frac{\pi}{2}\beta_4 r^4$ (odd $\sin(2j\theta)$ terms integrate to zero by parity). Since $-3\cos\theta \le \cos 3\theta \le \cos\theta$ on $[-\frac{\pi}{2}, \frac{\pi}{2}]$, integrating against $f_r \ge 0$ gives $-RD \le R^3\beta_4 \le 3RD$. If $D = 0$, then $f_r \equiv 0$ on $(-\frac{\pi}{2}, \frac{\pi}{2})$ for all $r < R$, so the holomorphic function $\omega_0(k)/k$ has zero imaginary part on $\{|k| < R, \RePart k > 0\}$ and is constant ($\equiv \cs$).
+
+For~\eqref{eq:rev_sound}, assume $\cs \ge 0$ by $k \mapsto -k$. Setting $g(\theta) := r^{-1}\RePart\omega_0(re^{i\theta})$ ($|g| \le |\cos\theta|$, $\int_0^{2\pi} g\cos\theta = \pi\cs$, $\int_0^{2\pi} g\sin 2\theta = \frac{\pi}{2} r\Gamma_s$), Neyman--Pearson maximization uniquely gives $g_*(\theta) = \cos\theta\,\sgn(\sin\theta + \sin\alpha)$, yielding $B_{\mathrm{rev}}(\cs) = \frac{16}{3\pi}\cos^3\alpha \le 4(1 - |\cs|)$ (checking $F(\delta) = \frac{4}{\pi}(2\delta - \sin 2\delta - \frac{4}{3}\sin^3\delta)$ has $F(0)=0, F' \ge 0$ for $\delta = \frac{\pi}{2} - \alpha$). The stiff-fluid ratio~\eqref{eq:sound_log_ratio} is verified in Appendix~\ref{app:loopholes} (Figure~\ref{fig:sound}).
+
+\emph{Step 3 (Three-line proof of $R^2 D \le M$ for bounded $0 \le H \le M I$).}
+In Feshbach coordinates $z = ik$, $\lambda(z) = i\omega_0(-iz) = \cs z - D z^2 + O(z^3)$, define $s_M(z) := (\lambda(z) - M)/z = -\frac{M}{z} + \cs - D z + O(z^2)$ on $0 < |z| < R$. By Step~1 on $H + zV$, $\lambda(z) \in \overline{W(H + zV)}$, so $\lambda(z) = h + z v$ with $v \in [-1, 1]$ and $h \in [0, M]$, giving
+\[
+  s_M(z) \;=\; v - \frac{M - h}{z} \quad\Longrightarrow\quad \ImPart s_M(z) \;=\; \frac{(M - h)\,\ImPart z}{|z|^2} \;\ge\; 0 \qquad (\ImPart z > 0,\; |z| < R)
+\]
+(and $\le 0$ for $\ImPart z < 0$). Hence $\ImPart s_M(re^{i\theta})\sin\theta \ge 0$ on $[0, 2\pi]$ for every $r \in (0, R)$, and Fourier orthogonality immediately gives
+\[
+  0 \;\le\; \int_0^{2\pi} \ImPart s_M(re^{i\theta})\sin\theta\,d\theta \;=\; \pi\!\left(\frac{M}{r} - D r\right)
+  \quad\Longrightarrow\quad R^2 D \;\le\; M \quad\text{as } r \uparrow R.
+\]
+(For pure RTA $H = P_\perp$ ($M = 1$) with spectral measure $\mu$ of $V$ at $e_0$, whenever $\omega_0$ remains an isolated $e_0$-resolvent pole on $|z| < R$ with $s_1(z) \notin \supp\mu$---automatic on $\{0 < |z| < R, \ImPart z \neq 0\}$ by the strong minimum principle for the nonconstant harmonic function $\ImPart s_1(z) \ge 0$ on $\{|z| < R,\, \ImPart z > 0\}$ and symmetrically on $\ImPart z < 0$, and across real $z$ away from the essential branch cut $\supp\mu \subset [-1, 1]$---analytic continuation extends the resolvent identity $-G_\mu(s_1(z)) = z$ from a punctured neighborhood of $0$ to all of $0 < |z| < R$. Thus $-G_\mu$ provides a left inverse of $s_1$, proving $s_1$ is univalent on $0 < |z| < R$ and yielding Gronwall's stronger all-order area inequality $\sum_{n\ge 1} n|b_n|^2 \le 1$~\cite{Gronwall:1914}---cf.~\cite{Grozdanov:2020uni}---on $F(\zeta) := -R s_1(R/\zeta) = \zeta - R\cs + \frac{R^2 D}{\zeta} + \sum_{n\ge 2}\frac{b_n}{\zeta^n}$, even without parity symmetry.)
+\end{proof}
+
+\subsection{Coupled Reversible Sharpness and Rigidity}
+
+Sharpness of $RD \le \frac{8}{3\pi}$ across finite-dimensional reversible pencils follows immediately from the explicit real symmetric matrix family of Pajer and Salehian~\cite[\S 7.4, App.~A]{Pajer:2026ps} after Wick rotation and sign reversal: for even $N$, setting $x_j = \cos\frac{j\pi}{N+1}$, $p_j = \frac{2}{N+1}\sin^2\frac{j\pi}{N+1}$, $b_j = \sgn(x_j)$, $V := -\diag(b_j)$, $e_0 := (\sqrt{p_j})_{j=1}^N$, and $H := -A$ from~\cite[Eq.~(A.8)]{Pajer:2026ps} gives $H e_0 = 0$, $\|V\|_{\mathrm{op}} = 1$, and the connected bipartite weighted graph Laplacian
+\[
+  u^\dagger H u \;=\; \frac{1}{2}\sum_{1 \le i < j \le N} p_i p_j\,\frac{b_i - b_j}{x_i - x_j}\left|\frac{u_i}{\sqrt{p_i}} - \frac{u_j}{\sqrt{p_j}}\right|^2 \;\ge\; 0
+\]
+(strictly coercive on $e_0^\perp$ with parity symmetry), achieving $R_{\mathrm{phys}} D \to \frac{8}{3\pi}$ as $N \to \infty$~\cite[Eqs.~(7.12)--(7.13)]{Pajer:2026ps}. Complementing these finite-dimensional approximants, Appendix~\ref{app:cheb} constructs a continuous-spectrum unilateral-shift realization directly inside $\cR_\infty^{\mathrm{rev,pole}}(1)$:
+
+\begin{proposition}[Coupled Reversible Sharpness and Chebyshev-$U_n$ Realization]
+\label{prop:cheb_sharp}
+The reversible diffusion ceiling is sharp across both finite-dimensional and global discrete-pole reversible classes:
+\begin{equation}
+  \sup_{\omega_0 \in \cR_{\mathrm{fin}}^{\mathrm{rev}}(1)} D(\omega_0)
+  \;=\; \sup_{\omega_0 \in \cR_\infty^{\mathrm{rev,pole}}(1)} D(\omega_0)
+  \;=\; \frac{8}{3\pi}.
+  \label{eq:cheb_sharp}
+\end{equation}
+Explicitly, for the Wick-rotated Pajer--Salehian extremizer~\cite[Eqs.~(4.10)--(4.11)]{Pajer:2026ps}
+\begin{equation}
+  \omega_{\mathrm{ext}}(k) \;:=\; -\frac{2i}{\pi}\int_0^1 \frac{(1 + t^2) k^2}{1 - t^2 k^2}\,dt \;=\; \frac{2i}{\pi} - \frac{i(1+k^2)}{\pi k}\ln\frac{1+k}{1-k},
+  \label{eq:omega_ext}
+\end{equation}
+for every $b \in (0, 1)$ and $a \in (a_0(b), 1)$, the strictly coercive Chebyshev-$U_n$ shift pencil $(\widehat{V}_{a,b}, \widehat{H}_{a,b}) := (M_{v_a},\, \frac{1}{b} S M_{h_a} S^\dagger)$ on $\ell^2(\N_0)$ realizes $\widehat{\omega}_{a,b}(k) := \frac{1}{ab}\omega_{\mathrm{ext}}(abk) \in \cR_\infty^{\mathrm{rev,pole}}(1)$ with nonvanishing $\omega$-plane $e_0$-resolvent residue $i(1 + b^2 k^2)$ on $\D$ ($1 \le R_{\mathrm{pole}} \le R_{\mathrm{spec}}$) and diffusivity $ab\frac{8}{3\pi}$ (proved in Appendix~\ref{app:cheb}).
+\end{proposition}
+
+\begin{corollary}[Diffusion-Wall Rigidity and Strict Finite-Dimensional Nonattainment~\cite{Pajer:2026ps}]
+\label{cor:rigidity}
+Any holomorphic $\omega_0 : \D \to \C$ with $\omega_0(0) = 0$ obeying $|\RePart\omega_0(k)| \le |k_R|$ on $\D$ and $D = \frac{8}{3\pi}$ satisfies $\omega_0(k) \equiv \omega_{\mathrm{ext}}(k)$ identically on $\D$ (forcing $\cs = 0$ and $\beta_4 = -\frac{16}{15\pi}$). Because $\omega_{\mathrm{ext}}$ has a logarithmic branch point at $k = 1$ (shifting by $-\frac{2(1+k^2)}{k}$ per circuit, hence non-algebraic), $D(\omega_0) < \frac{8}{3\pi}$ strictly for every $\omega_0 \in \cR_{\mathrm{fin}}^{\mathrm{rev}}(1)$.
+\end{corollary}
+\begin{proof}
+Fatou's theorem and dominated convergence in Proposition~\ref{thm:A4} Step~2 force the radial boundary limit $u(\theta) = \lim_{r\uparrow 1}\RePart\omega_0(re^{i\theta})$ to satisfy $u(\theta) = \cos\theta\,\sgn(\sin\theta)$ a.e., uniquely fixing $\omega_0 \equiv \omega_{\mathrm{ext}}$ by the Poisson integral. Every $\omega_0 \in \cR_N^{\mathrm{rev}}(1)$ is algebraic of degree $\le N$ and thus cannot equal $\omega_{\mathrm{ext}}$.
+\end{proof}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.90\linewidth]{figures/fig2_sound_separation.pdf}
+  \caption{Fixed-radius sound attenuation $R\Gamma_s(\cs)$ across $\cs \in [0, 1]$. Proposition~\ref{thm:A4}'s reversible wall $B_{\mathrm{rev}}(\cs) = \frac{16}{3\pi}\cos^3\alpha$ (crimson, gold shading; transferring~\cite[Eq.~(5.16)]{Pajer:2026ps}) sits more than a factor of $2$ below HSSW's $\frac{32}{3\pi} - \pi \cs^2$~\cite[Eq.~(12)]{Heller:2023jtd} (blue) at $\cs = 0.5$. Physical reversible/holographic models and the nonnormal conformal BDNK causal corner $(4, 4)$ (purple square, $R_{\mathrm{phys}}\Gamma_s = \frac{\sqrt{3}}{6} \approx 0.2887$, proved maximal over the full causal window in Proposition~\ref{prop:bdnk_max}; Table~\ref{tab:physical}) all sit well below $B_{\mathrm{rev}}$. Inset: logarithmic stiff-fluid divergence of $\omega_a \in \Hdisc^{\mathrm{sym}}(1;\cs)$ relative to $B_{\mathrm{rev}}(\cs)$ with slope $\frac{1}{\pi}\ln\frac{1}{1-\cs}$.}
+  \label{fig:sound}
+\end{figure}
+
+\section{Kato-Sectorial Barrier, Certified \texorpdfstring{$5\times 5$}{5x5} Nonreversible Witness, and Physical Benchmarks}
+\label{sec:nonnormal}
+
+\subsection{Continuous Kato-Sectorial Diffusion Ceiling}
+
+Dropping reversibility ($K := \frac{1}{2}(H - H^\dagger) \neq 0$) does not immediately collapse the transport bound to $\Hdisc(1)$'s $\frac{16}{3\pi}$: every finite Kato sectoriality parameter $\rho < \infty$ preserves an explicit continuous barrier strictly below $\frac{16}{3\pi}$.
+
+\begin{theorem}[Fixed-Sectoriality Separation]
+\label{thm:A5}
+Let $H$ be an $m$-sectorial operator on $\cH$ (closed sectorial form $\mathfrak{h}$ on dense $\cD(\mathfrak{h}) \ni e_0$) with $H e_0 = 0$, $\RePart\mathfrak{h}[\psi] \ge 0$, and $|\ImPart\mathfrak{h}[\psi]| \le \rho\RePart\mathfrak{h}[\psi]$ ($\rho \in [0, \infty)$, $\phi := \arctan\rho \in [0, \frac{\pi}{2})$), and let $V = V^\dagger$, $\|V\|_{\mathrm{op}} \le 1$.
+\begin{enumerate}
+  \item \textbf{Block reduction and finite-dimensional $\rho_{\min}$:} $H = 0 \oplus H_\perp$ reduces $\C e_0 \oplus e_0^\perp$ and $\mathfrak{h}[e_0, v] = \mathfrak{h}[v, e_0] = 0$. In finite dimensions, $\rho < \infty \iff \ker H_s \subseteq \ker K$, and for every strictly coercive ($\gamma > 0$) finite-dimensional pencil,
+  \begin{equation}
+    \rho_{\min} \;=\; \big\|(H_s|_{e_0^\perp})^{-1/2}\, K_\perp\, (H_s|_{e_0^\perp})^{-1/2}\big\|_{\mathrm{op}} \;\le\; \frac{\|K_\perp\|_{\mathrm{op}}}{\gamma} \;<\; \infty.
+    \label{eq:rho_min}
+  \end{equation}
+  \item \textbf{Continuous diffusion ceiling:} Conditional on a holomorphic diffusive branch $\omega_0(k) = -i D k^2 + O(k^3) \in \sigma(kV - iH)$ on $|k| < R$ ($R \in (0, R_{\mathrm{phys}}]$ finite),
+  \begin{equation}
+    R\,\RePart D \;\le\; \min\!\left\{\,\frac{8}{3\pi} + \frac{4\rho}{\pi},\;\; \frac{4}{\pi}\!\left(1 + \frac{\rho}{3\sqrt{1 + \rho^2}}\right)\right\} \;<\; \frac{16}{3\pi}
+    \qquad \forall \rho \in [0, \infty).
+    \label{eq:sectorial_bound}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Failure of Automatic Finite Sectoriality at $\gamma = 0$]
+When $\gamma = 0$, finite-dimensional pencils can have $\rho = \infty$ (e.g.\ $N = 3$ real $H = 0 \oplus \begin{psmallmatrix} 0 & 1 \\ -1 & 1 \end{psmallmatrix}$, $V = \begin{psmallmatrix} 0 & 1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 0 \end{psmallmatrix}$ has $\ker H_s \not\subseteq \ker K$), whereas any self-adjoint $H \succeq 0$ with $\dim\ker H \ge 2$ has $\gamma = 0$ yet $\rho = 0$.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A5}]
+\emph{Part 1.} Lemma~\ref{lem:block} yields $H = 0 \oplus H_\perp$, and Kato's First Representation Theorem~\cite[Ch.~VI, Thm.~2.1]{Kato:1995} extends $\mathfrak{h}[e_0, v] = \mathfrak{h}[v, e_0] = 0$ to $\cD(\mathfrak{h})$. In finite dimensions, testing $\psi = u + t w$ ($u \in \ker H_s$, $t \to 0^\pm$) gives $\rho < \infty \iff \ker H_s \subseteq \ker K$; when $H_s \succeq \gamma P_\perp$, substituting $\eta = (H_s|_{e_0^\perp})^{1/2}\psi_\perp$ yields~\eqref{eq:rho_min} since $(H_s|_{e_0^\perp})^{-1/2} K_\perp (H_s|_{e_0^\perp})^{-1/2}$ is skew-Hermitian (hence normal).
+
+\emph{Part 2.} For $\rho = 0$, $H = H^\dagger \succeq 0$ and the inclusion $\omega_0(k) \in \overline{W(T(k))}$ already follows from Proposition~\ref{thm:A4} Step~1. For $\rho > 0$, Neumann series again gives $\{\ImPart\omega > |k|\} \subset \rho(T(k))$, while $\overline{W(T(k))}$ lies inside a shifted closed wedge of opening angle $2\phi < \pi$ (whose complement is connected and meets $\{\ImPart\omega > |k|\}$), so Kato~\cite[Ch.~V, Thm.~3.2]{Kato:1995} yields $\omega_0(k) \in \overline{W(T(k))}$. Every $\omega = (k_R v + \kappa) + i(k_I v - h_s)$ ($|v| \le 1$, $h_s \ge 0$, $|\kappa| \le \rho h_s = (\tan\phi) h_s$) satisfies pointwise (Lean: \code{theorem_A5_kato_sectorial_bounds}, \code{theorem_A5_companion_bound}):
+\begin{align}
+  \cos\phi\RePart\omega_0 + \sin\phi\ImPart\omega_0 &\;\le\; r|\cos(\theta - \phi)|, \label{eq:sect_A} \\
+  |\RePart\omega_0| &\;\le\; r|\cos\theta| + \rho\big(r|\sin\theta| - \ImPart\omega_0\big). \label{eq:sect_C}
+\end{align}
+On $|k| = r < R$, integrating~\eqref{eq:sect_A} against $1 + \sin(2\theta - \phi) \ge 0$ gives $\pi r^2\RePart D \le r(4 + \frac{4}{3}\sin\phi)$, while integrating~\eqref{eq:sect_C} against $|\sin 2\theta| \in [0, 1]$ and applying $(r|\sin\theta| - \ImPart\omega_0)|\sin 2\theta| \le r|\sin\theta| - \ImPart\omega_0$ (valid because $r|\sin\theta| - \ImPart\omega_0 \ge 0$ by microcausality) together with $\int_0^{2\pi}\ImPart\omega_0 = 0$ gives $\pi r^2\RePart D \le \frac{8}{3} r + 4\rho r$. Dividing by $\pi r$ and sending $r \uparrow R$ yields~\eqref{eq:sectorial_bound} (Figure~\ref{fig:sectorial_N4}(a)).
+\end{proof}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.96\linewidth]{figures/fig3_sectorial_and_N4.pdf}
+  \caption{(a) Kato-sectorial diffusion ceiling $R\RePart D$ vs.\ half-angle $\phi = \arctan\rho$ (Theorem~\ref{thm:A5}, proved bounds only): the paired bound (solid navy) matches $\frac{8}{3\pi}$ at $\phi = 0$ and stays strictly below $\frac{16}{3\pi}$ for every finite $\rho < \infty$; the gold star marks the $5\times 5$ nonreversible witness $(V_*, H_*)$ at $\phi_* = 89.43^\circ$, $R_{\mathrm{phys}} D_* = 0.865718 > \frac{8}{3\pi}$ (Theorem~\ref{thm:N5}, Remark~\ref{rem:N5_exact}). (b) Order-4 fixed-coercivity ($\gamma = 1$) real-diffusion envelope (Theorem~\ref{thm:A1}, light blue) strictly enlarging the reversible parabola (Theorem~\ref{thm:A3}, gold), with explicit 3D and 4D normal witnesses marked by stars.}
+  \label{fig:sectorial_N4}
+\end{figure}
+
+\subsection{Certified Exact Rational \texorpdfstring{$5\times 5$}{5x5} Nonreversible Separation Witness}
+
+We now prove that a strictly coercive ($\gamma > 0$) rational $5\times 5$ nonreversible pencil strictly breaches the sharp coupled reversible ceiling $R_{\mathrm{phys}} D \le \frac{8}{3\pi}$ of Proposition~\ref{thm:A4} and Proposition~\ref{prop:cheb_sharp} (Figure~\ref{fig:hierarchy}, inset). Note that while HSSW's PRL~\cite[Eq.~(24)]{Heller:2022ejw} quotes $RD \simeq 1.22$ for a numerical four-square-root test function $\omega(k) = A_0 + \sum_{j=1}^4 A_j\sqrt{1 - B_j k^2}$, direct evaluation of its printed footnote parameters ($D = -\frac{i}{2}\sum_j A_j B_j$, $R = (\max_j |B_j|)^{-1/2}$) yields $R \approx 1.221$ and $R\RePart D \approx 0.977$ rather than $1.22$, and in any case its distinct branch cuts permit analytic continuation to unstable alternate sheets (e.g.\ flipping the sign of the second square root shifts $\omega(0)$ into the upper half-plane), so it is not a covariantly stable operator pencil; $(V_*, H_*)$ below is an exact global covariantly stable $5\times 5$ matrix pencil.
+
+\begin{theorem}[Certified Exact Rational $5\times 5$ Nonreversible Separation Witness]
+\label{thm:N5}
+Define the exact rational $5\times 5$ real matrices
+\begin{equation}
+  V_* \;=\; \begin{pmatrix}
+    0 & 0 & 1 & 0 & 0 \\
+    0 & 0 & 0 & 1 & 0 \\
+    1 & 0 & 0 & 0 & 0 \\
+    0 & 1 & 0 & 0 & 0 \\
+    0 & 0 & 0 & 0 & 0
+  \end{pmatrix},
+  \qquad
+  H_* \;=\; \diag\!\left(0,\; 1,\; \frac{1}{625} H_{O,\mathrm{int}}\right),
+  \quad
+  H_{O,\mathrm{int}} \;=\; \begin{pmatrix}
+    66 & -183 & -99 \\
+    -183 & 531 & -517 \\
+    151 & 383 & 14
+  \end{pmatrix}.
+  \label{eq:N5_matrices}
+\end{equation}
+Then $(V_*, H_*)$ satisfies:
+\begin{enumerate}
+  \item \textbf{Contraction and parity:} $V_* = V_*^T$, $V_*^2 = \diag(1,1,1,1,0) \preceq I_5$ ($\|V_*\|_2 = 1$), and $J = \diag(1,1,-1,-1,-1)$ obeys $J^2 = I_5$, $J H_* J = H_*$, $J V_* J = -V_*$, making $\det(H_* + z V_* - \lambda I_5)$ even in $z$ ($w := z^2$).
+  \item \textbf{Strict coercivity, oscillatory spectrum, and nonnormality:} $H_* e_0 = H_*^T e_0 = 0$ with strict global coercivity $\gamma = \frac{1}{625} > 0$, witnessed by the exact sum-of-squares identity
+  \begin{equation}
+    625\, x^T(H_* + H_*^T)x = 1250 x_1^2 + 2(-8x_2 + 23x_3 - 3x_4)^2 + 2(x_2 + x_3 + 2x_4)^2 + 2(x_2^2 + x_3^2 + x_4^2) \ge 2\|x_\perp\|^2.
+    \label{eq:N5_sos}
+  \end{equation}
+  Its zero-momentum non-hydrodynamic spectrum is genuinely oscillatory:
+  \[
+    \sigma(H_{*,\perp}) \;=\; \big\{\,1,\;\; 0.520313\ldots,\;\; 0.228644\ldots \pm 0.529481\ldots\, i\,\big\}.
+  \]
+  In this realization $H_*$ is also nonnormal ($((625H_O)(625H_O)^T)_{00} = 47646 \neq 60646 = ((625H_O)^T(625H_O))_{00}$), with exact Kato sectoriality $\rho_*^2 = \frac{938875}{92}$ ($\rho_* = 101.0206\ldots$, $\phi_* = 89.43^\circ$).
+  \item \textbf{Exact diffusivity and quartic coefficient:}
+  \begin{align}
+    D_* &\;=\; (H_O^{-1})_{00} \;=\; \frac{25680625}{8450703} \;=\; 3.03887439897\ldots, \nonumber\\
+    \beta_{4*} &\;=\; -\frac{8780344227207143359375}{603501725401045578927} \;=\; -14.54899606\ldots
+    \label{eq:N5_Dstar}
+  \end{align}
+  \item \textbf{Certified breach of the sharp reversible ceiling:} The hydrodynamic branch $\omega_0(k) \in \sigma(k V_* - i H_*)$ extends holomorphically across $|k| < R_{\mathrm{all,lo}} = 0.284881229391425\ldots > R_{\mathrm{rat}} := \frac{284881}{10^6}$, every spectral point $\omega \in \sigma(k V_* - i H_*)$ obeys global microcausality $\ImPart\omega \le |\ImPart k|$ for all $k \in \C$, and
+  \begin{equation}
+    R_{\mathrm{phys}}(V_*, H_*)\, D_* \;\ge\; R_{\mathrm{rat}}\, D_* \;=\; 0.86571757765\ldots \;>\; \frac{8}{3\pi} \;=\; 0.84882636316\ldots
+    \label{eq:N5_breach}
+  \end{equation}
+  (certified margin $+0.01689121$ via Method~1 and $+0.01689191$ via Method~2).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The finite matrix and polynomial identities for Items~1--3 are verified directly in exact arithmetic and checked inside Lean~4's kernel (Appendix~\ref{app:formal}). In particular,~\eqref{eq:N5_sos} holds over $\R^5$ (and hence $\C^5$ by summing real and imaginary parts); direct $3\times 3$ cofactor arithmetic gives $\det(H_{O,\mathrm{int}}) = 42253515 = 5\cdot 8450703$, $\cof_{00}(H_{O,\mathrm{int}}) = 205445$, and $D_* = 625\cdot 205445 / 42253515 = 25680625/8450703$.
+
+For $\rho_*^2$, write $H_{O,\mathrm{int}} = S + K$ with $S \succ 0$ symmetric ($\det S = 4140$) and $K$ skew-symmetric. Since $M := S^{-1/2} K S^{-1/2}$ is real $3\times 3$ skew-symmetric, its spectrum is $\{0, \pm i\rho_*\}$ with $\rho_* = \|M\|_{\mathrm{op}}$, so $\det(S+K)/\det(S) - 1 = -\frac{1}{2}\Tr((S^{-1}K)^2) = \rho_*^2 = \frac{938875}{92}$. Global microcausality $\ImPart\omega \le |\ImPart k|$ holds algebraically for every $k \in \C$ and $\omega \in \sigma(kV_* - iH_*)$ via $\ImPart\omega = (\ImPart k)\langle\psi, V_*\psi\rangle - \langle\psi, H_s\psi\rangle \le |\ImPart k|$.
+
+For Item~4, scaling rows $2, 3, 4$ of $H_* + zV_* - \lambda I_5$ by $625$ yields a polynomial matrix $M(\lambda, z)$ with $\det M(\lambda, z) = 5 P_{\mathrm{int}}(\lambda, z^2)$ ($w = z^2$; exact coefficients in Appendix~\ref{app:witness}), where $\lambda = -D_* w - \beta_{4*} w^2 + O(w^3)$ annihilates $P_{\mathrm{int}}$ through $O(w^2)$. Clearing denominators in the Sylvester resultant gives the primitive degree-8 polynomial $\widetilde{\mathcal{D}}(w) \in \Z[w]$ with $\widetilde{\mathcal{D}}(0) \neq 0$, locked to $P_{\mathrm{int}}$ by the B\'ezout identity $U_{\mathrm{int}} P_{\mathrm{int}} + V_{\mathrm{int}}\partial_\lambda P_{\mathrm{int}} = \widetilde{\mathcal{D}}(w)$ (checked in Lean~4). Hence any multiple eigenvalue of $H_* + zV_*$ forces $\widetilde{\mathcal{D}}(z^2) = 0$.
+
+We exclude all complex roots of $\widetilde{\mathcal{D}}(w)$ from $|w| \le R_{\mathrm{rat}}^2$ by two independent methods:
+\begin{itemize}
+  \item \textbf{Method 1 (Pure-integer Schur--Cohn + Monodromy Theorem):} Rescaling $Q_8(X) := \operatorname{prim}(10^{96}\widetilde{\mathcal{D}}(R_{\mathrm{rat}}^2 X)) \in \Z[X]$ ($R_{\mathrm{rat}} = 284881/10^6$) and running exact primitive Schur--Cohn reduction $Q_{d-1} := \operatorname{prim}(a_0 Q_d - a_d Q_d^\#)$ for $d = 8, \dots, 1$, Lean's kernel (\code{by decide}) verifies $a_0^2 > a_d^2$ strictly at every step (ratios $|a_0/a_d|$ in Appendix~\ref{app:witness}) with $Q_0 \neq 0$. By induction on $d = 1, \dots, 8$~\cite{Cohn:1922,Marden:1966}: if $Q_{d-1}$ is zero-free on $|X| \le 1$ and $|a_0| > |a_d|$, then $Q_d$ cannot vanish on $|X| = 1$ (else $Q_d^\# = Q_{d-1} = 0$), and $|a_d Q_d^\#| < |a_0 Q_d|$ on $|X| = 1$ implies by Rouch\'e's theorem that $Q_d$ is zero-free on $|X| \le 1$. Thus $P_{\mathrm{int}}(\lambda, z^2) = 0$ defines an unramified 5-sheeted covering on $|z| < R_{\mathrm{rat}}$ (with constant leading coefficient $-48828125 \neq 0$); by the Monodromy Theorem, $\lambda_0(z)$ extends holomorphically across $|z| < R_{\mathrm{rat}}$, giving $R_{\mathrm{phys}} \ge R_{\mathrm{rat}}$. Combining $284881\cdot 25680625\cdot 3\cdot 3141592 > 8\cdot 8450703\cdot 10^{12}$ with $\pi > 3.141592$ proves~\eqref{eq:N5_breach}.
+  \item \textbf{Method 2 (80-digit native Arb enclosures):} Running \code{verify.py --with-arb} with \code{python-flint 0.9.0} (\code{dps=80}, zero \code{float()} casts) encloses all 8 complex roots $w_j$ of $\widetilde{\mathcal{D}}$ and their moduli $r_j = |w_j|^{1/2}$ to half-widths $< 10^{-70}$ (max radial half-width $1.14\times 10^{-73}$), certifying $R_{\mathrm{rat}} < R_{\mathrm{all,lo}} = 0.28488122939\ldots$ and $R_{\mathrm{all,lo}} D_* \ge 0.8657182747\ldots > \frac{8}{3\pi}$.
+\end{itemize}
+\end{proof}
+
+\begin{remark}[Certified Exactness $R_{\mathrm{phys}}(V_*, H_*) = |w_0|^{1/2}$ via Interval Rouch\'e Sheet Separation]
+\label{rem:N5_exact}
+Theorem~\ref{thm:N5} establishes the conservative strict breach $R_{\mathrm{phys}}(V_*, H_*) \ge R_{\mathrm{all,lo}} > R_{\mathrm{rat}}$ using pure-algebraic discriminant root exclusion alone. In addition, 80-digit native Arb interval arithmetic in \code{verify.py --with-arb} (Suite~6) rigorously certifies that the hydrodynamic sheet itself collides at the nearest discriminant root $w_0 \approx -0.068610 + 0.043350i$, so $R_{\mathrm{phys}}(V_*, H_*) = |w_0|^{1/2} = 0.2848812293914259\ldots$ is exact:
+\begin{enumerate}
+  \item Exact integer GCD (\code{fmpz_poly}) verifies $\gcd(\widetilde{\mathcal{D}}, \widetilde{\mathcal{D}}') = 1$, so $w_0$ is a simple zero of $\widetilde{\mathcal{D}}(w)$.
+  \item Along the radial path $w(t) = t w_0$ ($t \in [0, 1]$), consider the three moving closed discs $\overline{D}(c_j(t), \frac{1}{20})$ centered at $c_1(t) = 1 + (-0.141 + 0.166i)t$, $c_2(t) = 0.520 + (-0.032 + 0.011i)t$, and $c_3(t) = 0.229 + 0.529i + (-0.045 + 0.007i)t$. Subdividing $[0, 1]$ into $1{,}024$ subintervals in Arb certifies that (a) the three closed discs remain pairwise disjoint across all $t \in [0, 1]$ (minimum boundary gap $> 0.3019$), (b) $0 \notin \bigcup_{j=1}^3 \overline{D}(c_j(0), \frac{1}{20})$, and (c) all $3{,}072$ interval Rouch\'e inequalities $\sum_{h \neq 1} |a_h|(\frac{1}{20})^h < 0.9\,|a_1|(\frac{1}{20})$ hold for $P_{\mathrm{int}}(c_j(t) + X, t w_0) = \sum_{h=0}^5 a_h X^h$ (maximum certified ratio $< 0.7956$).
+  \item By Rouch\'e's theorem, three simple eigenvalue sheets remain confined to these three disjoint discs throughout $t \in [0, 1]$, while the hydrodynamic root $\lambda = 0$ starts outside them at $t = 0$. At $t = 1$, the multiple root forced by $\widetilde{\mathcal{D}}(w_0) = 0$ must therefore be a double collision of the remaining two sheets (one of which is the hydrodynamic branch). Since $P_{\mathrm{int}}$ has constant leading coefficient $-48828125$ and $\widetilde{\mathcal{D}}(w)$ is square-free, the two colliding sheets cannot both be holomorphic at $w_0$ (otherwise $(\lambda_+ - \lambda_-)^2$ would vanish to order $\ge 2$ at $w_0$, forcing $\widetilde{\mathcal{D}}'(w_0) = 0$). Hence $w_0$ is a genuine square-root branch point of $\lambda_0$, certifying $R_{\mathrm{phys}}(V_*, H_*) = |w_0|^{1/2}$, $R_{\mathrm{phys}} D_* = 0.86571827474\ldots$, and $R_{\mathrm{phys}}^3 \beta_{4*} = -0.33637563522\ldots$ Moreover, the exact resultant of $P_{\mathrm{int}}(\lambda, w)$ with the primitive $e_0$-resolvent cofactor $C(\lambda, w)$ (minor $(0,0)$ of $M(\lambda, z)$ divided by $5$) factors over $\Q[w]$ as $\Res_\lambda(P_{\mathrm{int}}, C) = c\,w^5(174421875\,w - 613723306)(79013109375\,w - 295458330808)$ (verified in exact rational arithmetic in \code{verify.py} Suite~1), whose only nonzero cofactor-cancellation candidates $w \approx 3.5186$ and $w \approx 3.7394$ lie far outside $|w| \le R_{\mathrm{phys}}^2 \approx 0.08116$, certifying zero $e_0$-resolvent residue cancellations throughout the punctured disc $0 < |k| < R_{\mathrm{phys}}$.
+\end{enumerate}
+\end{remark}
+
+\begin{remark}[Reversible vs.\ Oscillatory-Mode Separation and Witness Structure]
+Because $\sigma(H_{*,\perp})$ contains the oscillatory pair $0.2286 \pm 0.5295i$, Theorem~\ref{thm:N5} strictly separates \emph{nonreversible (oscillatory-mode)} from \emph{reversible (purely relaxational)} operator realizability at fixed $R_{\mathrm{phys}}$. Although $(V_*, H_*)$ is nonnormal in its displayed basis, whether a \emph{normal} oscillatory pencil can also breach $\frac{8}{3\pi}$ at fixed $R_{\mathrm{phys}}$ remains open (Open Problem~1). Note also that $(V_*, H_*)$ is finely tuned ($\gamma = \frac{1}{625}$, $\rho_* \approx 101$, with three distinct discriminant-induced momentum radii lying within $1.4\%$), achieving a $+2.0\%$ breach that leaves the nonreversible supremum open in $[0.865718, \frac{16}{3\pi}]$; whether a smaller nonreversible pencil of dimension $N \le 4$ can also breach $\frac{8}{3\pi}$ remains open.
+\end{remark}
+
+\begin{corollary}[Strict Operator Hierarchy Across Coupled Classes]
+\label{cor:hierarchy}
+Combining Propositions~\ref{thm:A4}, \ref{prop:cheb_sharp} with Theorems~\ref{thm:A5}, \ref{thm:N5} establishes
+\begin{equation}
+  \cR_5^{\mathrm{coer}}(1) \setminus \cR_\infty^{\mathrm{rev,pole}}(1) \;\neq\; \varnothing,
+  \qquad
+  \cR_\infty^{\mathrm{rev,pole}}(1) \;=\; \cR_\infty^{(0),\mathrm{pole}}(1) \;\subsetneq\; \cR_\infty^{(\rho<\infty),\mathrm{pole}}(1) \;\subsetneq\; \Hdisc(1).
+  \label{eq:cor_inc}
+\end{equation}
+The final strict inclusion into $\Hdisc(1)$ is witnessed by HSSW's boundary-singular extremizer $\omega_*$~\cite[App.~A, Eq.~(32) at $a_1 = 1$]{Heller:2023jtd}, which attains $D(\omega_*) = \frac{16}{3\pi}$ while featuring pole-like divergences with logarithmic branch points on $\partial\D$ at $k = \pm 1$ (excluded from HSSW's global-causality hydrohedron).
+\end{corollary}
+\begin{proof}
+Rescaling $(V_*, H_*)$ to $(V_*, H_*/R_{\mathrm{rat}})$ places $\widehat{\omega}_0(k) = R_{\mathrm{rat}}^{-1}\omega_0(R_{\mathrm{rat}} k)$ inside $\cR_5^{\mathrm{coer}}(1) \subseteq \cR_\infty^{(\rho<\infty),\mathrm{pole}}(1)$ with $\widehat{D} = R_{\mathrm{rat}} D_* > \frac{8}{3\pi}$, excluding it from $\cR_\infty^{\mathrm{rev,pole}}(1)$ by Proposition~\ref{thm:A4}(2). For the right strict inclusion, $\omega_*(z) := i\big[\frac{1-z^2}{\pi z}\ln\frac{1+z}{1-z} - \frac{2}{\pi}\frac{1+z^2}{1-z^2}\big]$ obeys $\omega_* \in \Hdisc(1)$ by the extended maximum principle on $\D_\pm$ with $D(\omega_*) = \frac{16}{3\pi}$, strictly excluded from $\cR_\infty^{(\rho),\mathrm{pole}}(1)$ for every $\rho < \infty$ by Theorem~\ref{thm:A5}(2). (Appendix~\ref{app:loopholes} shows why global discrete-pole coupling is essential to block decoupled-annulus loopholes and exhibits a 6D RTA degree-6 obstruction showing $\cR_{\mathrm{fin}}^{\mathrm{rev}}(1) \not\subseteq \cR_5^{\mathrm{coer}}(1)$.)
+\end{proof}
+
+\subsection{Three-Scale Hierarchy and Physical Benchmarks (Including Conformal BDNK Sound)}
+\label{sec:benchmarks}
+
+For nonnormal relaxation operators, three distinct relaxation scales govern transport: the coercivity $\gamma = \min\sigma(\RePart H_\perp)$, Serantes's inverse pseudospectral scale $\tau_\star^{-1} = \sigma_{\min}(H_\perp) = \|H_\perp^{-1}\|_{\mathrm{op}}^{-1}$~\cite{Serantes:2026ser}, and the spectral abscissa $\min\RePart\sigma(H_\perp)$~\cite{Gavassino:2026nn} (always obeying $\gamma \le \tau_\star^{-1} \le \min|\sigma(H_\perp)|$). On our $5\times 5$ witness $(V_*, H_*)$,
+\[
+  \gamma \;=\; 0.0016 \;\ll\; \min\RePart\sigma(H_\perp) \;\approx\; 0.2286 \;<\; \tau_\star^{-1} \;\approx\; 0.2357 \;<\; \min|\sigma(H_\perp)| \;\approx\; 0.5203,
+\]
+with extreme sectoriality $\rho_* \approx 101.02$ ($\phi_* = 89.43^\circ$): Theorem~\ref{thm:A5} gives $RD \le \frac{4}{\pi}\big(1 + \frac{\rho_*}{3\sqrt{1 + \rho_*^2}}\big) \approx 1.6976319$ (barely below $\frac{16}{3\pi} \approx 1.6976527$) against $R_{\mathrm{phys}} D_* = 0.865718$, underscoring how wide the fixed-radius nonreversible gap remains.
+
+To test a \emph{realistic physical nonnormal theory}, consider conformal BDNK sound~\cite{Bemfica:2018,Kovtun:2019} ($\cs = \frac{1}{\sqrt{3}}$, $\Gamma_s = \frac{4}{3}\bar\eta$), for which Serantes~\cite[\S 7.3.1, Prop.~11]{Serantes:2026ser} proved that every admissible realization is a $4\times 4$ nonnormal pencil across the closed causal window $a_1 \ge 4$, $a_2 > 0$, $\frac{1}{a_1} + \frac{3}{a_2} \le 1$ (Serantes~\cite[Eq.~(7.55)]{Serantes:2026ser}, including the causal boundary of~\cite{Bemfica:2018}, whereas~\cite[Eq.~(4.23)]{Kovtun:2019} states the open strict inequalities). Moreover, as in Serantes's general similarity analysis~\cite[\S 5.2]{Serantes:2026ser}, the nonhydrodynamic coercivity constant $\gamma_{\mathrm{nh}}$ varies across realizations of the same dispersion curve: at the causal corner $(a_1, a_2) = (4, 4)$ (setting $\bar\eta = 1$, since $R_{\mathrm{phys}}\Gamma_s$ is $\bar\eta$-invariant, and noting $\chi = 0$), conjugating Serantes's tridiagonal pencil by $S = \diag(1, 1, 1, t)$ ($t > 0$) commutes with the velocity matrix and maps the nonhydrodynamic block to $H_{\mathrm{nh}}(t) = \frac{1}{8}\begin{psmallmatrix} 3 & -1/t \\ t & 1 \end{psmallmatrix}$, shifting $\gamma_{\mathrm{nh}} = \min\sigma(\RePart H_{\mathrm{nh}}(t))$ from $\frac{1}{8}$ ($t = 1$) to $\frac{3}{32}$ ($t = 2$) while leaving the spectral curve unchanged. At $t = 1$, $H_{\mathrm{nh}} = \frac{1}{8}\begin{psmallmatrix} 3 & -1 \\ 1 & 1 \end{psmallmatrix}$ is a defective Jordan block with mild nonnormality ($\gamma_{\mathrm{nh}} = 0.125$, $\tau_{\star,\mathrm{nh}}^{-1} = \frac{\sqrt{5}-1}{8} \approx 0.1545$, $\min\RePart\sigma(H_{\mathrm{nh}}) = 0.25$) and exact characteristic polynomial ($s = -i\omega$, $w = k^2$)
+\begin{equation}
+  P_{(4,4)}(s, w) \;=\; \left(s^2 + \frac{1}{4}s\right)^2 + w\!\left(s^2 + \frac{1}{4}s + \frac{1}{48}\right) \;=\; 0,
+  \label{eq:bdnk_44}
+\end{equation}
+whose discriminant $\frac{w^2(12w - 1)^2(64w + 3)}{110592}$ vanishes closest to the origin at $w = -\frac{3}{64}$, where a sound mode collides with a non-hydrodynamic mode at $s = -\frac{1}{8}$. Hence $R_{\mathrm{phys}} = \frac{\sqrt{3}}{8} \approx 0.216506$ and $R_{\mathrm{phys}}\Gamma_s = \frac{\sqrt{3}}{6} \approx 0.288675$---barely $24.8\%$ of the reversible sound ceiling $B_{\mathrm{rev}}(1/\sqrt{3}) \approx 1.164147$ (and even below reversible conformal MIS). We now prove analytically that $(4, 4)$ is the exact global maximum across the entire conformal BDNK causal window (Figure~\ref{fig:sound}, Table~\ref{tab:physical}).
+
+\begin{proposition}[Exact Conformal BDNK Causal-Window Maximum]
+\label{prop:bdnk_max}
+Across the full conformal BDNK causal window $a_1 \ge 4$, $a_2 > 0$, $\frac{1}{a_1} + \frac{3}{a_2} \le 1$ ($\cs = \frac{1}{\sqrt{3}}$, $\Gamma_s = \frac{4}{3}\bar\eta$, Serantes~\cite[Eq.~(7.51)]{Serantes:2026ser}), every admissible choice obeys
+\begin{equation}
+  R_{\mathrm{phys}} \;\le\; \frac{\sqrt{3}}{8\bar\eta},
+  \qquad
+  R_{\mathrm{phys}}\Gamma_s \;\le\; \frac{\sqrt{3}}{6} \;\approx\; 0.288675 \;\approx\; 0.248\,B_{\mathrm{rev}}(1/\sqrt{3}),
+  \label{eq:bdnk_max}
+\end{equation}
+with equality uniquely attained at the causal corner $(a_1, a_2) = (4, 4)$.
+\end{proposition}
+\begin{proof}
+Set $\bar\eta = 1$ by scale invariance and introduce $x := 1/a_1 \in (0, \frac{1}{4}]$, $y := 1/a_2 \in (0, \frac{1 - x}{3}]$, $s = -r$, and $k^2 = -3Q$ (so imaginary momentum $k = i\kappa$, $\kappa > 0$, corresponds to $Q = \kappa^2/3 > 0$, and the sound branch $\omega_-(i\kappa) = -\frac{i\kappa}{\sqrt{3}} + \frac{i}{2}\Gamma_s \kappa^2 + \dots$ has $r = -s = i\omega_-(i\kappa) = \frac{\kappa}{\sqrt{3}} - \frac{2}{3}\kappa^2 + O(\kappa^3) > 0$). Substituting $s = -r$ and $k^2 = -3Q$ into Serantes's normalized characteristic polynomial~\cite[Eq.~(7.51)]{Serantes:2026ser} (equivalently dividing the determinant of~\cite[Eq.~(7.47)]{Serantes:2026ser} by $a_1 a_2$ at $\bar\eta = 1$) yields the exact identity (checked symbolically in \code{verify.py} Suite~4)
+\begin{align}
+  P(r, Q) &\;=\; (r^2 - Q)\big[(x - r)(y - r) - (1 - 4x)Q\big] - 4 Q r\big[(x + y)r - xy\big] \nonumber \\
+          &\;=\; A(r, Q)\big[(x - r)(y - r) - Q\big] - 4 Q(Q - r^2)(x - r),
+  \qquad A(r, Q) \;:=\; r^2 - (1 - 4r)Q.
+  \label{eq:bdnk_identity}
+\end{align}
+Let $m := \min(x, y) \le \frac{1}{4}$. For every $r \in (0, m)$ (so $1 - 4r > 0$), $P(r, 0) = r^2(x - r)(y - r) > 0$, $P(r, \frac{r^2}{1 - 4r}) = -\frac{16r^5(x - r)}{(1 - 4r)^2} < 0$, and the $Q^2$-coefficient of $P(r, Q)$ is $1 - 4x \ge 0$. Hence $P(r, \cdot) = 0$ has a unique simple root $Q_-(r) \in (0, \frac{r^2}{1 - 4r})$, real-analytic on $(0, m)$ with $Q_-(r) = r^2 + O(r^3) \to 0$ as $r \downarrow 0$. At $r = m$, direct evaluation gives $P(x, Q) = Q[(1 - 4x)Q - x^2] < 0$ for all $Q \in (0, \frac{x^2}{1-4x})$ when $m = x < \frac{1}{4}$ and for all $Q > 0$ in the linear case $m = x = \frac{1}{4}$ (interpreting the upper endpoint $\frac{x^2}{1-4x}$ as $+\infty$), and $P(y, Q) = Q[(1 - 4x)Q - y^2(1 - 4x + 4y)] < 0$ for $Q \in (0, \frac{y^2}{1-4y})$ when $m = y < x$ (since $\frac{1-4x}{1-4y} - (1 - 4x + 4y) = \frac{16y(x-y)}{4y - 1} < 0$). Thus $\lim_{r \uparrow m} Q_-(r) = 0$ in all cases.
+
+We claim $Q_-(r) \le Q_0 := \frac{1}{64}$ for all $r \in (0, m)$. If $A(r, Q_0) \le 0$, then $Q_-(r) < \frac{r^2}{1 - 4r} \le Q_0$ immediately. Otherwise $A(r, Q_0) > 0$, which forces $64 r^2 + 4r - 1 > 0$, hence $r > \frac{\sqrt{17} - 1}{32} > \frac{1}{16}$ and $x - r < \frac{3}{16}$. Dividing~\eqref{eq:bdnk_identity} by $x - r > 0$,
+\[
+  \frac{P(r, Q_0)}{x - r} \;=\; A(r, Q_0)\!\left(y - r - \frac{Q_0}{x - r}\right) - 4 Q_0(Q_0 - r^2)
+\]
+increases strictly with $y \le \frac{1 - x}{3}$, and along the causal boundary $y = \frac{1 - x}{3}$ its $x$-derivative is $A(r, Q_0)\!\big(\frac{Q_0}{(x - r)^2} - \frac{1}{3}\big) > 0$ because $(x - r)^2 < \frac{9}{256} < \frac{3}{64} = 3 Q_0$. Hence $\frac{P(r, Q_0)}{x - r}$ is strictly maximized at $x = y = \frac{1}{4}$, where
+\[
+  P\!\left(\tfrac{1}{4}, \tfrac{1}{4};\, r, \tfrac{1}{64}\right) \;=\; \frac{(8r - 1)^2(16r^2 - 4r - 1)}{1024} \;\le\; 0
+\]
+(as $16r^2 - 4r - 1 < -1 < 0$ on $(0, \frac{1}{4})$), with equality only at $x = y = \frac{1}{4}, r = \frac{1}{8}$. Since $P(r, 0) > 0$, $P(r, Q_0) \le 0$, $P(r, \frac{r^2}{1-4r}) < 0$, and $P(r, \cdot)$ has degree $\le 2$ with leading coefficient $\ge 0$, it follows that $Q_-(r) \le \frac{1}{64}$ on $(0, m)$ (strictly unless $x = y = \frac{1}{4}, r = \frac{1}{8}$).
+
+Finally, because $Q_-(r) > 0$ on $(0, m)$ vanishes at $0$ and $m$, its first critical point $r_1 := \inf\{r \in (0, m) : Q_-'(r) = 0\}$ lies in $(0, m)$ with $Q_1 := Q_-(r_1) \in (0, \frac{1}{64}]$. For $\kappa \in (0, \sqrt{3 Q_1})$, the sound branch obeys $Q_-(r_s(\kappa)) = \kappa^2/3$ with $r_s(\kappa) \uparrow r_1$ as $\kappa \uparrow \kappa_1 := \sqrt{3 Q_1}$. If $\omega_-(k)$ extended holomorphically across $k = i\kappa_1$, differentiating $Q_-(r_s(\kappa)) = \kappa^2/3$ at $\kappa_1$ would give $0 = Q_-'(r_1) r_s'(\kappa_1) = \frac{2\kappa_1}{3} > 0$, a contradiction. Therefore $R_{\mathrm{phys}} \le \sqrt{3 Q_1} \le \frac{\sqrt{3}}{8}$ and $R_{\mathrm{phys}}\Gamma_s \le \frac{\sqrt{3}}{6}$, uniquely attained at $(a_1, a_2) = (4, 4)$ by~\eqref{eq:bdnk_44}.
+\end{proof}
+
+\begin{table}[tbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}l@{\hspace{4.5pt}}l@{\hspace{5pt}}r@{\hspace{6pt}}r@{\hspace{6pt}}l@{}}
+\toprule
+System / Model Class & Chan. & $R D$ (or $R\Gamma_s$)$^*$ & $R^3 \beta_4$ & 2nd-sheet $R_{\mathrm{Taylor}}/R_{\mathrm{causal}}$ \\
+\midrule
+$N = 2$ Telegrapher / MC ($v=1$) & Diff. & $0.500000$ & $-0.125000$ & $= R_{\mathrm{phys}}$ \\
+$3\times 3$ SH toy diff $(0.30, 0.95, 0.10)$ & Diff. & $0.028449$ & $+0.025399$ & $= R_{\mathrm{phys}}$ \\
+Conformal RTA shear ($R = \frac{3}{2}$)~\cite{Heller:2020uuy} & Diff. & $0.300000$ & $+0.019286$ & --- \\
+Conformal RTA charge ($R = \frac{\pi}{2}$)~\cite{Romatschke:2015gic} & Diff. & $\frac{\pi}{6} \approx 0.523599$ & $-\frac{\pi^3}{360} \approx -0.08613$ & $R_{\mathrm{causal}} = \pi$, $RD = \frac{\pi}{3} \approx 1.0472$ \\
+Wigner / $(2+1)$D RTA~\cite{Bajec:2024} (Thm.~\ref{thm:A3}) & Diff. & $0.500000$ & $0.000000$ & $R_{\mathrm{Taylor}} = \infty$, $R_{\mathrm{causal}} D = 1.0000$ \\
+$\mathcal{N}=4$ SYM shear$^*$~\cite{Grozdanov:2019uhi} & Diff. & $0.7457$ & $-0.2544$ & --- \\
+\midrule
+\textbf{Prop.~\ref{thm:A4} Reversible Ceiling}~\cite{Pajer:2026ps} & Diff. & $\le \frac{8}{3\pi} \approx \mathbf{0.848826}$ & $[-0.81970, +0.81970]$ & --- \\
+\textbf{Thm.~\ref{thm:N5} $5\times 5$ Witness $(V_*, H_*)$} & Diff. & $\mathbf{0.865718}^\dagger$ & $-0.336376^\dagger$ & $= R_{\mathrm{phys}}$ \\
+HSSW Outer Bounds~\cite{Heller:2022ejw,Heller:2023jtd} & Diff. & $\le \frac{16}{3\pi} \approx 1.697653$ & $\ge -\frac{64}{15\pi} \approx -1.35812$ & $\Hdisc$ / $R_{\mathrm{causal}}$ class \\
+\midrule
+$N = 2$ Boosted MC ($\cs = 0.5$) & Sound & $0.750000$ & --- & $= R_{\mathrm{phys}}$ \\
+$N = 2$ Boosted MC ($\cs = 0.95$) & Sound & $0.097500$ & --- & $= R_{\mathrm{phys}}$ \\
+Conformal MIS ($\cs = \frac{1}{\sqrt{3}}$, $c_\eta = \frac{1}{2}$) & Sound & $\frac{2}{3^{5/4}} \approx 0.506557$ & --- & $= R_{\mathrm{phys}} = 3^{-1/4}$ \\
+Conformal BDNK $(4, 4)$ (Prop.~\ref{prop:bdnk_max})~\cite{Serantes:2026ser} & Sound & $\frac{\sqrt{3}}{6} \approx 0.288675$ & --- & $= R_{\mathrm{phys}} = \frac{\sqrt{3}}{8}$ \\
+$\mathcal{N}=4$ SYM sound$^*$ ($\cs = \frac{1}{\sqrt{3}}$)~\cite{Grozdanov:2019uhi} & Sound & $\frac{2\sqrt{2}}{3} \approx 0.942809$ & --- & $R_{\mathrm{Taylor}} = \sqrt{2}$ \\
+\textbf{Prop.~\ref{thm:A4} Rev.\ Ceiling ($\cs = \frac{1}{\sqrt{3}} / 0.5$)}~\cite{Pajer:2026ps} & Sound & $\le \mathbf{1.1641}$ / $\mathbf{1.2995}$ & --- & --- \\
+HSSW Outer Bound ($\cs = 0.5$)~\cite[Eq.~(12)]{Heller:2023jtd} & Sound & $\le \frac{32}{3\pi} - \frac{\pi}{4} \approx 2.6100$ & --- & $\Hdisc$ / $R_{\mathrm{causal}}$ class \\
+\bottomrule
+\end{tabular}
+\caption{Physical, toy, and theoretical benchmark comparison across diffusion and sound channels (in \texttt{verify.py}, algebraic operator models are checked against their defining matrices or dispersion polynomials---nearest discriminant-root moduli for $3\times 3$ SH and MIS, exact polynomial identities plus an auxiliary $Q_-(r)$ grid for BDNK, and published-value inequality checks for RTA shear and $\mathcal{N}=4$ SYM). $^*$For operator pencils $R = R_{\mathrm{phys}}$; for $\mathcal{N}=4$ SYM~\cite{Grozdanov:2019uhi} (empirical holographic context), $R = R_{\mathrm{Taylor}}$. Explicit toy/model definitions: $3\times 3$ SH toy diff $(v_1, v_2, a) = (0.30, 0.95, 0.10)$ has $V = \begin{psmallmatrix} 0 & v_1 & 0 \\ v_1 & 0 & v_2 \\ 0 & v_2 & 0 \end{psmallmatrix}$, $H = \diag(0, 1, a)$; Boosted MC solves $\omega^2 - k^2 + i\gamma(\omega - \cs k) = 0$ ($\gamma = (1-\cs^2)^{-1/2}$); Conformal MIS ($c_\eta = \frac{1}{2}$) solves $(\omega+i)(\omega^2 - \frac{1}{3}k^2) - \frac{2}{3}\omega k^2 = 0$; Conformal BDNK $(4, 4)$ is~\eqref{eq:bdnk_44} from~\cite[\S 7.3.1]{Serantes:2026ser}. Uniform RTA charge $\omega(k) = -i + i k\cot k$~\cite[Eq.~(37)]{Romatschke:2015gic} exits the first sheet at $R_{\mathrm{phys}} = \frac{\pi}{2}$ while remaining microcausal on $|k| < \pi$ ($R_{\mathrm{causal}} D = \frac{\pi}{3}$). $^\dagger$Evaluated at the certified exact $R_{\mathrm{phys}} = |w_0|^{1/2} = 0.28488122939\ldots$ (Remark~\ref{rem:N5_exact}: $R_{\mathrm{phys}} D_* = 0.86571827$, $R_{\mathrm{phys}}^3 \beta_{4*} = -0.33637564$; Method~1 conservative rational bound $R_{\mathrm{rat}} = 284881/10^6$ gives $R_{\mathrm{rat}} D_* \ge 0.86571757$, $R_{\mathrm{rat}}^3 \beta_{4*} = -0.33637482$).}
+\label{tab:physical}
+\end{table}
+
+\section{Conclusions and Open Problems}
+\label{sec:conclusions}
+
+We have addressed two complementary realizability questions for covariantly stable causal operator pencils $\omega(k) \in \sigma(kV - iH)$: what hydrodynamic jets are realizable at fixed coercivity ($\gamma = 1$), and what survives when coercivity is replaced by a fixed first-sheet physical analyticity radius ($R_{\mathrm{phys}} \ge 1$). At fixed coercivity, finite-order Gram LMI feasibility equals finite-dimensional realizability (Proposition~\ref{prop:lmi}); every reversible relaxation operator ($N \le \infty$, including unbounded self-adjoint $H \succeq P_\perp$) collapses onto an effective RTA velocity law via Voiculescu's free $R$-transform (Theorem~\ref{thm:A3}, specializing Dinh--Le--Vuong~\cite[Lemma~3.2]{DinhLeVuong:2026} in finite dimensions and extending it to unbounded Hilbert-space operators); and nonreversible relaxation expands the coefficient bodies to sharp low-order envelopes (Theorem~\ref{thm:A1}, Corollary~\ref{cor:drift_order3}) while remaining completely captured at every finite jet order by normal realizations via Egerv\'ary's finite unitary dilation (Theorem~\ref{thm:egervary}). At fixed $R_{\mathrm{phys}}$, Kato's numerical range transfers Pajer--Salehian's reversible ceilings to dissipative systems alongside the $H \succeq 0$ wedge and $R^2 D \le M$ (Propositions~\ref{thm:A4}--\ref{prop:cheb_sharp}), finite sectoriality maintains a barrier strictly below $\frac{16}{3\pi}$ (Theorem~\ref{thm:A5}), and our certified $5\times 5$ rational witness $(V_*, H_*)$ proves that nonreversible oscillatory-mode pencils strictly breach $\frac{8}{3\pi}$ (Theorem~\ref{thm:N5}, Remark~\ref{rem:N5_exact}; open nonreversible supremum interval $[0.865718, \frac{16}{3\pi}]$), whereas conformal BDNK sound satisfies $R_{\mathrm{phys}}\Gamma_s \le \frac{\sqrt{3}}{6} \approx 0.25\,B_{\mathrm{rev}}(1/\sqrt{3})$ across its entire causal window, uniquely attained at $(4, 4)$ (Proposition~\ref{prop:bdnk_max}).
+
+Three open problems stand out:
+\begin{enumerate}
+  \item \textbf{Fixed-$R_{\mathrm{phys}}$ normal oscillatory separation and minimal normal jet dimension:} Can a finite-dimensional or globally discrete-pole strictly coercive \emph{normal} oscillatory pencil ($H H^\dagger = H^\dagger H \neq H^2$, $\gamma > 0$) breach $R_{\mathrm{phys}} D = \frac{8}{3\pi}$ (in contrast to Theorem~\ref{thm:egervary}'s fixed-$\gamma$ jet attainment, which pays a quadratic dimension cost and does not preserve $R_{\mathrm{phys}}$)? Relatedly, what is the minimal normal realization dimension for fixed-coercivity jets at $K \ge 5$?
+  \item \textbf{Compact-open closure of coupled coercive pencils inside $\Hdisc(1)$:} As $\rho \to \infty$, can coupled pencils in $\cR_{\mathrm{fin}}^{\mathrm{coer}}(1)$ or $\cR_\infty^{(\rho<\infty),\mathrm{pole}}(1)$ approach $\RePart D = \frac{16}{3\pi}$, or does a universal coupled-mode determinantal barrier strictly separate them from $\Hdisc(1)$?
+  \item \textbf{Closed-form higher-order nonreversible coercive bodies ($K \ge 6$):} Obtain a closed-form semialgebraic description of $\cR_6(\gamma = 1)$, leveraging Theorem~\ref{thm:egervary}'s reduction to normal realizations and operator-valued subordination~\cite{Belinschi:2017}.
+\end{enumerate}
+
+\paragraph{Authorship and AI Assistance.}
+Analytical derivations, manuscript drafting, the zero-dependency Lean~4 package (\code{DeterminantalHydrohedron}), and the Python~3 verification suite (\code{verify.py}) were produced primarily via AI-assisted mathematical research workflows under human direction and oversight. Independent line-by-line human verification of every analytic step has not been performed; all mathematical claims rest solely on the explicit proofs presented in this manuscript and the independently reproducible Lean~4 and exact-rational certificates in the companion archive (\code{determinantal-hydrohedron-v9}).
+
+\appendix
+
+\section{Exact Integer Polynomials and Schur--Cohn Certificate of \texorpdfstring{$(V_*, H_*)$}{(V*, H*)}}
+\label{app:witness}
+
+For $(V_*, H_*)$ in Theorem~\ref{thm:N5}, the row-scaled determinant $\det M(\lambda, z) = 5 P_{\mathrm{int}}(\lambda, z^2)$ ($w := z^2$) has primitive integer factor
+\begin{align*}
+  P_{\mathrm{int}}(\lambda, w) \;=\;
+  &-48828125\,\lambda^5 + 96562500\,\lambda^4 + (97656250\,w - 75593750)\,\lambda^3 \\
+  &+ (-97656250\,w + 36310078)\,\lambda^2 + (-48828125\,w^2 + 70242875\,w - 8450703)\,\lambda \\
+  &+ 1093750\,w^2 - 25680625\,w.
+\end{align*}
+Its primitive degree-8 resultant $\widetilde{\mathcal{D}}(w) = \sum_{j=0}^8 c_j w^j \in \Z[w]$ (satisfying $U_{\mathrm{int}} P_{\mathrm{int}} + V_{\mathrm{int}}\partial_\lambda P_{\mathrm{int}} = \widetilde{\mathcal{D}}(w)$ in \code{DeterminantalHydrohedron.lean}) has exact coefficients:
+\begin{align*}
+  c_0 &= 53586119414375831157377725579433291688277872, \\
+  c_1 &= 2997778271835432960703895974593920361368432000, \\
+  c_2 &= 69089652076709817075065633497621135950413625000, \\
+  c_3 &= 819452679851076118405333328716172163320312500000, \\
+  c_4 &= 4977021434287558565116311553633398952484130859375, \\
+  c_5 &= 12418992041013452567172057151734828948974609375000, \\
+  c_6 &= 5049039675155248678916832432150840759277343750000, \\
+  c_7 &= 39898237696766597509849816560745239257812500000000, \\
+  c_8 &= -12419093786320445360615849494934082031250000000000.
+\end{align*}
+Under $w = (284881/10^6)^2 X$, all 8 exact integer Schur--Cohn steps satisfy $a_0^2 > a_d^2$ with $|a_0/a_d|$ ratios ($d = 8, \dots, 1$)
+\[
+  2292.6969,\quad 51.9582,\quad 17.6130,\quad 1.0904,\quad 1.0058,\quad 1.0019,\quad 1.0135,\quad 1.1656,
+\]
+and nonzero final constant (\code{cert_N5_schur_cohn_284881}).
+
+\section{Chebyshev-\texorpdfstring{$U_n$}{Un} Unilateral-Shift Realization in \texorpdfstring{$\cR_\infty^{\mathrm{rev,pole}}(1)$}{R\_infty\^{}\{rev,pole\}(1)}}
+\label{app:cheb}
+
+We supply the complete proof of the continuous-spectrum discrete-pole realization in Proposition~\ref{prop:cheb_sharp} (working in the orthonormal Chebyshev-$U_n$ basis of $\cH := L^2([-1, 1], \frac{2}{\pi}\sqrt{1-x^2}\,dx) \cong \ell^2(\N_0)$ with unilateral shift $S U_k = U_{k+1}$~\cite{SzNagyFoias:2010}).
+
+\begin{proof}[Proof of Proposition~\ref{prop:cheb_sharp} (Global Discrete-Pole Realization)]
+\emph{Step 1 (Strict numerical-range inequality and multipliers).}
+On $\D \setminus \{0\}$, $\RePart\frac{k}{1 - t^2 k^2} = \frac{k_R(1 - t^2|k|^2)}{|1 - t^2 k^2|^2}$ has the sign of $k_R$, while $\RePart\omega_{\mathrm{ext}}(r e^{i\theta}) = \sum_{n\ge 1}\frac{8n}{\pi(4n^2-1)}r^{2n}\sin(2n\theta)$ is the Poisson extension of $\cos\theta\,\sgn(\sin\theta)$ on $\partial\D$. By the bounded-harmonic and strong maximum principles on $\D_R := \{k \in \D : k_R > 0\}$, $|\RePart\omega_{\mathrm{ext}}(k)| < |k_R|$ strictly on $\{k \in \D : k_R \neq 0\}$ (i.e.\ $|\ImPart\lambda_{\mathrm{ext}}(z)| < |\ImPart z|$ on $\D \setminus \R$, where $\lambda_{\mathrm{ext}}(z) := i\omega_{\mathrm{ext}}(-iz) = \sum_{n\ge 1}(-1)^n\frac{8n}{\pi(4n^2-1)} z^{2n}$).
+
+For $a \in (0, 1)$, set $\lambda_a(z) := \lambda_{\mathrm{ext}}(az)/a = \sum_{n\ge 1} a_{2n} z^{2n}$ ($a_{2n} := (-1)^n \frac{8n}{\pi(4n^2-1)} a^{2n-1}$). With $x = \cos\theta \in [-1, 1]$ and $\zeta = e^{i\theta}$, define the real-analytic functions
+\begin{align}
+  v_a(x) &\;:=\; \frac{\ImPart\lambda_a(\zeta)}{\sin\theta}
+  \;=\; \sum_{n=1}^{\infty} a_{2n} U_{2n-1}(x)
+  \;=\; -\frac{4 a x}{\pi}\int_0^1 \frac{1 + t^2}{(1 - a^2 t^2)^2 + 4 a^2 t^2 x^2}\,dt, \label{eq:cheb_va} \\
+  h_a(x) &\;:=\; -\frac{\ImPart(\lambda_a(\zeta)/\zeta)}{\sin\theta}
+  \;=\; -\sum_{n=1}^{\infty} a_{2n} U_{2n-2}(x)
+  \;=\; \frac{2 a}{\pi}\int_0^1 \frac{(1 + t^2)(1 - a^2 t^2)}{(1 - a^2 t^2)^2 + 4 a^2 t^2 x^2}\,dt. \label{eq:cheb_ha}
+\end{align}
+Then $\|v_a\|_\infty \le 1$, $\gamma_a := \min_{[-1,1]} h_a = h_a(1) > 0$, and $V_a := M_{v_a}$, $H_a := S M_{h_a} S^\dagger$ define a strictly coercive reversible pencil ($H_a e_0 = 0$, $H_a|_{e_0^\perp} \succeq \gamma_a I_\perp$).
+
+\emph{Step 2 (Exact Wiener--Hopf factorization).}
+From $M_{U_m} U_k = \sum_{\ell=0}^{\min(m, k)} U_{m+k-2\ell}$ ($U_{-1} := 0$) follows $S M_{U_m} + M_{U_m} S^\dagger = M_{U_{m+1}} + S M_{U_{m-1}} S^\dagger$, so $(S - zI) M_{p_n(\cdot, z)} (S^\dagger - zI) = S M_{-U_{n-2}} S^\dagger + z M_{U_{n-1}} - z^n I$ for $p_n(x, z) := -\sum_{j=0}^{n-2} z^j U_{n-2-j}(x)$. Summing against $a_{2n}$ ($|a_{2n}| = O(a^{2n})$) yields $g_{a,z}(x) := \sum_{n\ge 1} a_{2n} p_{2n}(x, z) = \frac{h_a(x) + z v_a(x) - \lambda_a(z)}{1 - 2xz + z^2}$ and
+\[
+  H_a + z V_a - \lambda_a(z) I \;=\; (S - z I)\, M_{g_{a, z}}\, (S^\dagger - z I) \qquad \forall z \in \overline{\D}.
+\]
+
+\emph{Step 3 (Uniform spectral isolation on $|z| \le b' < 1$).}
+Fix $b' \in (0, 1)$. Suppose for contradiction that $a_n \uparrow 1$, $z_n \to z \in \overline{\D}_{b'}$, $x_n \to x \in [-1, 1]$ satisfy $h_{a_n}(x_n) + z_n v_{a_n}(x_n) - \lambda_{a_n}(z_n) \to 0$, forcing $h_{a_n}(x_n)$ to stay bounded. If $x = 0$, substituting $u = 1 - a^2 t^2$ in~\eqref{eq:cheb_ha} gives $h_a(x) \ge \frac{a}{2\pi}\ln\frac{1 + 4x^2}{(1-a^2)^2 + 4x^2} \to +\infty$, contradiction. If $x \neq 0$, assume $x \in (0, 1]$ by parity; dominated convergence gives $v_{a_n}(x_n) \to -1$ and $h_{a_n}(x_n) \to h_\infty(x) \ge \frac{2}{\pi}\int_0^1 \frac{1-t^2}{1+t^2}\,dt = 1 - \frac{2}{\pi}$, so $h_\infty(x) - z = \lambda_{\mathrm{ext}}(z)$. If $\ImPart z \neq 0$, $|\ImPart\lambda_{\mathrm{ext}}(z)| = |\ImPart z|$ contradicts Step~1. If $z \in [-b', b']$, then $\lambda_{\mathrm{ext}}(z) + z \ge 1 - \frac{2}{\pi}$; for $z = 0$ this fails directly, and for $r = |z| \in (0, 1)$ we have $\lambda_{\mathrm{ext}}(z) + z \le (1 - \frac{2}{\pi}) + (1-r)\frac{2\phi(r)}{\pi r}$ where $\phi(r) := (1+r)\arctan r - \frac{\pi}{2}r$ satisfies $\phi(0) = \phi(1) = 0$ and $\phi''(r) = \frac{2(1-r)}{(1+r^2)^2} > 0$, forcing $\phi(r) < 0$, contradiction. Hence $\inf_{|z|\le b', x\in[-1,1]} |h_a(x) + z v_a(x) - \lambda_a(z)| > 0$ for all $a \in (a_0(b'), 1)$.
+
+\emph{Step 4 (Global discrete-pole membership).}
+Given $b \in (0, 1)$, pick $b' \in (b, 1)$, $a \in (a_0(b'), 1)$, and set $\widehat{V}_{a,b} := V_a$, $\widehat{H}_{a,b} := \frac{1}{b} H_a$, $\widehat{\lambda}_{a,b}(z) := \frac{1}{ab}\lambda_{\mathrm{ext}}(abz)$. For every $z \in \overline{\D}$, $M_{g_{a, bz}}$ is boundedly invertible, $S - bz I$ is Fredholm of index $-1$ with range $\psi(\overline{bz})^\perp$ ($\psi(w) := (1, w, w^2, \dots)^T$), and $S^\dagger - bz I$ is Fredholm of index $+1$ with kernel $\C\psi(bz)$. Since $\langle\psi(\overline{bz}), \psi(bz)\rangle = (1 - b^2 z^2)^{-1} \neq 0$ on $\overline{\D}$, $0$ is an isolated simple discrete eigenvalue of $\widehat{H}_{a,b} + z\widehat{V}_{a,b} - \widehat{\lambda}_{a,b}(z) I$ outside $\sigma_{\mathrm{ess}}$ with nonvanishing $\omega$-plane $e_0$-resolvent residue $i(1 + b^2 k^2) \neq 0$ on $\overline{\D}$ (hence $1 \le R_{\mathrm{pole}} \le R_{\mathrm{spec}}$). Thus $\widehat{\omega}_{a,b} \in \cR_\infty^{\mathrm{rev,pole}}(1)$ with $\widehat{D}_{a,b} = ab\frac{8}{3\pi} \uparrow \frac{8}{3\pi}$.
+\end{proof}
+
+\begin{remark}[Finite-Dimensional Sharpness and Numerical Sanity Check]
+Finite-dimensional sharpness $\sup_{\cR_{\mathrm{fin}}^{\mathrm{rev}}(1)} D = \frac{8}{3\pi}$ is already established by Pajer--Salehian's Appendix~A graph-Laplacian matrices in Section~\ref{sec:fixedR}. Suite~4 of \code{verify.py} confirms isolation numerically at $a = 0.98$ (sampled gap $3.73\times 10^{-4}$) and truncated eigenvector residual $< 10^{-13}$ at $a = 0.90$.
+\end{remark}
+
+\section{Stiff-Fluid Sound Witness, Coupled-Pole Necessity, and 6D Obstruction}
+\label{app:loopholes}
+
+\paragraph{1. Self-contained stiff-fluid sound witness $\omega_a \in \Hdisc^{\mathrm{sym}}(1; \cs)$ (Proposition~\ref{thm:A4}(4)).}
+For $a > 0$, set $h(k) := \frac{1}{\pi}\ln\frac{1+k}{1-k}$ on $\D$, $\varepsilon := (1 + e^{a/2} + e^{-a/2})^{-1}$, $\delta := 2\varepsilon e^{-a/2}$, and
+\begin{equation}
+  \omega_a(k) \;:=\; (1 - \delta)k - i\varepsilon(1 - k^2)\big(1 - e^{i a h(k)}\big), \qquad k \in \D.
+  \label{eq:omega_a_witness}
+\end{equation}
+Since $\ImPart h(k) \in (0, \frac{1}{2})$ on $\D_+ = \{\ImPart k > 0\}$ and $(-\frac{1}{2}, 0)$ on $\D_-$, $\omega_a$ extends continuously to $\overline{\D}$ and obeys reality symmetry $\omega_a(k) = -\overline{\omega_a(-\bar k)}$. On $(-1, 1)$, $\ImPart\omega_a(x) \le 0$; on the upper semicircle $k = e^{i\theta}$ ($\theta \in (0, \pi)$), $|e^{i a h(k)}| = e^{-a/2}$ gives $\ImPart\omega_a(e^{i\theta}) \le (1 - \delta + 2\varepsilon e^{-a/2})\sin\theta = \sin\theta$; on the lower semicircle, $|1 - e^{iah(k)}| \le 1 + e^{a/2}$ gives $\ImPart\omega_a(e^{i\theta}) \le (2\varepsilon(1 + e^{a/2} + e^{-a/2}) - 1)|\sin\theta| = |\sin\theta|$. By the maximum principle on $\overline{\D_\pm}$, $\omega_a \in \Hdisc^{\mathrm{sym}}(1; \cs(a))$. Expanding $h(k) = \frac{2}{\pi}k + O(k^3)$ yields $1 - \cs(a) = \delta + \frac{2a}{\pi}\varepsilon = \frac{2a}{\pi}e^{-a/2}(1 + o(1))$ and $R\Gamma_s(\omega_a) = \frac{4a^2}{\pi^2}\varepsilon = \frac{2a}{\pi}(1 - \cs(a))(1 + o(1))$. As $a \to \infty$, $a = 2\ln\frac{1}{1-\cs} + 2\ln\ln\frac{1}{1-\cs} + O(1)$, so $R\Gamma_s(\omega_a) / B_{\mathrm{rev}}(\cs) \ge (\frac{1}{\pi} + o(1))\ln\frac{1}{1-\cs} \to \infty$, proving~\eqref{eq:sound_log_ratio}.
+
+\paragraph{2. Why global discrete-pole coupling is essential in Definition~\ref{def:classes}(3).}
+Dropping global discrete-pole coupling allows decoupled continuous spectra to trivialize the infinite-dimensional hierarchy:
+\begin{itemize}
+  \item \emph{Unrestricted spectral selections:} Given $f \in \Hdisc(1)$ and $r, \varepsilon \in (0, 1)$, define the approximant $f_{r,\varepsilon}(k) := (1-\varepsilon)\frac{f(rk)}{r} - \frac{i\varepsilon}{2} k^2$. Since $f(0) = 0$, $\ImPart f(x) \le 0$ on $(-1, 1)$, and $\ImPart f(iy) \le |y|$ on $(-1, 1)$, we have $f'(0) \in [-1, 1]$ real and $\ImPart(f''(0)/2) \le 0$; hence $f_{r,\varepsilon}(k) = c_1' k + (a + i b_2)k^2 + O(k^3)$ with $c_1' = (1-\varepsilon)f'(0) \in [-(1-\varepsilon), 1-\varepsilon]$ and $b_2 \le -\frac{\varepsilon}{2} < 0$. Choose $\delta \in (0, 1)$ small enough that $2(|a| + |b_2|)\delta \le \varepsilon$ and the $O(|k|^3)$ remainder in $h$ below is at most $\frac{\varepsilon}{4}|k|^2$ on $|k| \le \delta$. Writing $k = x + iy$, set $v(k) := c_1' - 2 b_2 y + 2 a x \in [-1, 1]$ on $|k| \le \delta$, which gives exact $xy$-cancellation:
+  \begin{align*}
+    h(k) &:= y v(k) - \ImPart f_{r,\varepsilon}(k) = -b_2 |k|^2 + O(|k|^3) \ge \frac{\varepsilon}{4}|k|^2, \\
+    b(k) &:= \RePart f_{r,\varepsilon}(k) - x v(k) = -a |k|^2 + O(|k|^3),
+  \end{align*}
+  keeping $|b(k)|/h(k)$ uniformly bounded as $k \to 0$. On $\delta < |k| \le 1$, set $v(k) := \sgn(y) \in [-1, 1]$ (with $v = 0$ on $y = 0$), which gives $h(k) = |y| - \ImPart f_{r,\varepsilon}(k) \ge \frac{\varepsilon}{2}(|y| + x^2) \ge \frac{\varepsilon}{4}\min(\delta, \delta^2) > 0$ and bounded $|b(k)|$. Hence $\rho(f, r, \varepsilon) := \sup_{0 < |k| \le 1} |b(k)|/h(k) < \infty$, so on $\C e_0 \oplus L^2(S_\rho, e^{-h}\,dv\,dh\,db)$ ($S_\rho := \{|v| \le 1,\, h \ge 0,\, |b| \le \rho h\}$), the decoupled normal multiplication pencil $V = 0 \oplus M_v$, $H = 0 \oplus M_{h+ib}$ realizes $f_{r,\varepsilon}$ in its essential spectrum, yielding compact-open density in $\Hdisc(1)$ even with commuting normal operators.
+  \item \emph{Local-germ $+$ outer-annulus loophole:} For any $D \in (\frac{8}{3\pi}, 1)$, take the rescaled Wigner semicircle RTA pencil $(V_{\mathrm{sc}}, \frac{1}{4D} H_{\mathrm{sc}})$ (which realizes $\omega(k) = -iDk^2$ as an isolated $e_0$-coupled pole on $|k| < \frac{1}{2D}$) and direct-sum the decoupled strictly coercive normal multiplication block $V_{\mathrm{ext}} = M_v$, $H_{\mathrm{ext}} = M_{h+ib}$ on $L^2(\mathcal{A}, d^2 k)$ over the compact annulus $\mathcal{A} := \{\frac{1}{4D} \le |k| \le 1\}$, with smooth bounded multipliers $v(x + iy) := y \in [-1, 1]$, $h(x + iy) := D x^2 + (1 - D)y^2$, and $b(x + iy) := (2D - 1) x y$. Then $k v(k) - i(h(k) + i b(k)) = -i D k^2$ identically on $\mathcal{A}$, with uniform coercivity $h(k) \ge \min(D, 1 - D)/(16 D^2) > 0$ and uniform finite sectoriality $|b(k)|/h(k) \le |2D - 1|/(2\min(D, 1 - D)) < \infty$, breaching $\frac{8}{3\pi}$ via its decoupled outer essential spectrum. Requiring $\omega_0(k) \in \sigma_{\mathrm{disc}}(kV - iH)$ outside $\sigma_{\mathrm{ess}}$ with a persistent $e_0$-resolvent pole on all of $\D$ closes both loopholes cleanly.
+\end{itemize}
+
+\paragraph{3. Dimension obstruction: $\cR_{\mathrm{fin}}^{\mathrm{rev}}(1) \not\subseteq \cR_5^{\mathrm{coer}}(1)$.}
+For the 6-dimensional reversible RTA pencil $V = \diag(-1, -\frac{1}{2}, -\frac{1}{3}, \frac{1}{3}, \frac{1}{2}, 1)$, $e_0 = \frac{1}{\sqrt{6}}(1, \dots, 1)^T$, $H = 2 P_\perp$, we have $\|(2P_\perp - \lambda I)^{-1}\|_2 = 1$ on $|\lambda| = 1$, so $\|zV(2P_\perp - \lambda I)^{-1}\|_2 < 1$ on $|z| < 1$ and $R_{\mathrm{phys}} \ge 1$ analytically. For $H = 2 P_\perp$, the scaled Cauchy-transform relation $-z/2 = G_\mu(s) = A(s)/B(s)$ with $s := (\lambda - 2)/z$ has six distinct atoms, so $[\C(z, \lambda) : \C(z)] = [\C(s) : \C(z)] = 6 > 5$, and this branch in $\cR_6^{\mathrm{rev}}(1) \cap \cR_\infty^{\mathrm{rev,pole}}(1)$ cannot be realized by any $5\times 5$ pencil.
+
+\section{Machine-Checked Lean~4 Scope, Chain of Trust, and Independent Verification}
+\label{app:formal}
+
+The companion archive (\code{determinantal-hydrohedron-v9}) provides two verification layers plus 26 targeted negative tests and archived receipts (\code{BUILD_RECEIPT.log}, \code{verify_arb_receipt.json}):
+\begin{enumerate}
+  \item \textbf{Zero-dependency Lean~4 package (\code{lean/DeterminantalHydrohedron.lean}, Lean~\code{v4.36.0}):} Built strictly on \code{Init} and audited at compile time by \code{AxiomAudit.lean} across 10 principal load-bearing polynomial/matrix certificates + 26 supporting identities/helpers (36 designated declarations / 203 total non-internal declarations, \textbf{0 \code{sorry}}, \textbf{0 \code{native_decide}}, strictly standard axioms \code{[propext, Classical.choice, Quot.sound]}):
+  \begin{itemize}\raggedright
+    \item \emph{Principal polynomial/matrix certificates (10):} \code{theorem_A1_upper}, \code{theorem_A1_lower} (scalar optimization core of Theorem~\ref{thm:A1}); and the matrix-linked $5\times 5$ witness chain \code{cert_N5_parity_involution}, \code{cert_N5_strict_separation_coercivity}, \code{cert_N5_kato_sectorial_rho_sq}, \code{cert_N5_strict_separation_arithmetic}, \code{cert_N5_beta4_exact}, \code{cert_N5_charpoly_det5} (Laplace $5\times 5$ determinant and formal Taylor-derivative lock), \code{cert_N5_bezout_discriminant}, and \code{cert_N5_schur_cohn_284881}.
+    \item \emph{Supporting identities, Gram/Hankel checks, and helpers (26):} \code{finSum_ext}, \code{sq_nonneg}, \code{rpsd_of_cpsd}, \code{theorem_A0_real_complex_reduction}, \code{theorem_A0_reversibility_preserved}, \code{theorem_A1_cayley_scalar_bound}, \code{theorem_A1_witness_3D_lower}, \code{theorem_A1_witness_4D_upper}, \code{theorem_A1_strict_separation_rational}, \code{phiDiff_inv_left}, \code{phiDiff_inv_right}, \code{theorem_A3_order4_iff}, \code{theorem_A3_order6_upper_iff}, \code{theorem_A3_order6_lower_iff}, \code{theorem_A3_order6_width_factorization}, \code{theorem_A3_order8_iff}, \code{theorem_A3_sound_order3_bounds}, \code{cert_order6_rev_infeasible}, \code{cert_order8_rev_infeasible}, \code{theorem_A4_numrange_bounds}, \code{theorem_A4_trig_wedge}, \code{theorem_A5_kato_sectorial_bounds}, \code{theorem_A5_companion_bound}, \code{cert_N5_double_root_implies_disc_zero}, \code{cert_N5_disc_coeffs_match}, and \code{cert_N5_nonnormal_and_schur_invariants}.
+  \end{itemize}
+  \textbf{Explicit chain of trust (external to Lean~4's kernel):} (i) Algebraic/matrix interpretation bridges: identifying \code{det5MatK} with the matrix determinant, row-scaling factor, \code{Int}-to-$\C$ polynomial extension, adjugate/$D_*$ and Taylor/$\beta_{4*}$ interpretations, $3\times 3$ skew spectrum $\{0, \pm i\rho_*\}$, and soundness of \code{normalizePoly} / Boolean \code{schurCohnAllStrict} as the classical Schur--Cohn recursion on $\C$; (ii) Classical analysis and operator theory proved conventionally in Sections~\ref{sec:framework}--\ref{sec:nonnormal} and Appendices~\ref{app:cheb}--\ref{app:loopholes}: Lemma~\ref{lem:block}, Proposition~\ref{prop:lmi}, Dinh--Le--Vuong reduction / Rouch\'e--Herglotz / Krylov compression (Theorem~\ref{thm:A3}), truncated Hausdorff moment theory (Corollary~\ref{cor:A3_bodies}), Hilbert-space Cayley contraction and Egerv\'ary unitary dilation (Theorems~\ref{thm:A1}, \ref{thm:egervary}, Corollary~\ref{cor:drift_order3}), Kato numerical-range / Fourier / Chebyshev-$U_n$ proofs (Propositions~\ref{thm:A4}, \ref{prop:cheb_sharp}, Corollary~\ref{cor:rigidity}, Theorem~\ref{thm:A5}), Schur--Cohn/Monodromy continuation (Theorem~\ref{thm:N5}), the conformal BDNK causal-window maximum (Proposition~\ref{prop:bdnk_max}), and $\pi > 3.141592$ (bracketed via Machin's identity in \code{verify.py}).
+  \item \textbf{Pure-stdlib verifier (\code{verify.py}, Python~$\ge 3.9$) and negative suite (\code{test_verify_negative.py}):} Zero third-party imports by default, zero bare \code{assert}s (\code{python3 -B -O}). Suites~1--5 check the exact rational $5\times 5$ witness chain (live-parsing \code{N5_P_int}, \code{N5_dP_int}, and \code{N5_disc_coeffs} from Lean, plus the exact $e_0$-resolvent cofactor resultant $\Res_\lambda(P_{\mathrm{int}}, C)$), Voiculescu's free $R$-transform through Order~8, Theorem~\ref{thm:A1} / Corollary~\ref{cor:drift_order3} witnesses and Theorem~\ref{thm:egervary}'s Egerv\'ary dilation at $K = 8$ (both complex and realified; observed errors $\le 2.8\times 10^{-17}$, enforced tolerance $10^{-14}$), Table~\ref{tab:physical} benchmarks (conformal BDNK $(4, 4)$'s $4\times 4$ matrix determinant and similarity scaling, exact rational verification of Proposition~\ref{prop:bdnk_max}'s polynomial identity plus an auxiliary $Q_-(r)$ sanity grid, $(V_*, H_*)$'s three scales, Appendix~\ref{app:loopholes} near-origin checks down to $|k| = 10^{-5}$ along $y = x^3$, and Chebyshev-$U_n$ sanity checks), and Lean/metadata sync. Optional Suite~6 (\code{--with-arb}, \code{python-flint 0.9.0}, \code{dps=80}) constructs its shifted polynomial directly from Suite~1's live-parsed Lean \code{N5_P_int} dictionary, certifies all complex and radial root-ball half-widths $< 10^{-70}$, verifies $\gcd(\widetilde{\mathcal{D}}, \widetilde{\mathcal{D}}') = 1$ in \code{fmpz_poly}, and executes the $3{,}072$ interval Rouch\'e sheet-separation inequalities certifying $R_{\mathrm{phys}}(V_*, H_*) = |w_0|^{1/2}$ exact (Remark~\ref{rem:N5_exact}). Companion \code{test_verify_negative.py} runs 26 targeted fault-injection tests (including Suite~6 \code{N5_P_int} mutation rejection) failing closed with \code{VerificationError}.
+\end{enumerate}
+
+{\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1.5pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{Heller:2022ejw}
+M.~P.~Heller, A.~Serantes, M.~Spali\'nski, and B.~Withers,
+``Rigorous bounds on transport from causality,''
+\emph{Phys.\ Rev.\ Lett.} \textbf{130} (2023) 261601,
+\href{https://arxiv.org/abs/2212.07434}{arXiv:2212.07434 [hep-th]}.
+
+\bibitem{Heller:2023jtd}
+M.~P.~Heller, A.~Serantes, M.~Spali\'nski, and B.~Withers,
+``The space of transport coefficients allowed by causality,''
+\emph{Nature Physics} \textbf{20} (2024) 1948
+(preprint title: ``The Hydrohedron: Bootstrapping Relativistic Hydrodynamics''),
+\href{https://arxiv.org/abs/2305.07703}{arXiv:2305.07703 [hep-th]}.
+
+\bibitem{Serantes:2026ser}
+A.~Serantes,
+``Rigorous bounds on transport for hydrodynamic models,''
+\href{https://arxiv.org/abs/2612.02945}{arXiv:2612.02945 [hep-th]} (Dec.\ 2026).
+
+\bibitem{Pajer:2026ps}
+E.~Pajer and B.~Salehian,
+``Microcausality Bounds on Real Dispersion Relations,''
+\href{https://arxiv.org/abs/2611.38176}{arXiv:2611.38176 [hep-th]} (Nov.\ 2026).
+
+\bibitem{Creminelli:2026}
+P.~Creminelli, M.~Mancini, and W.~P.~McBlain,
+``Microcausality Bounds on Dispersion Laws,''
+\href{https://arxiv.org/abs/2611.17407}{arXiv:2611.17407 [hep-th]} (Nov.\ 2026).
+
+\bibitem{Creminelli:2025pos}
+P.~Creminelli, A.~Longo, B.~Salehian, and A.~Zahed,
+``Analyticity and positivity of Green's functions without Lorentz,''
+\href{https://arxiv.org/abs/2512.10843}{arXiv:2512.10843 [hep-th]} (Dec.\ 2025).
+
+\bibitem{Gavassino:2023caus}
+L.~Gavassino, M.~M.~Disconzi, and J.~Noronha,
+``Dispersion relations alone cannot guarantee causality,''
+\emph{Phys.\ Rev.\ Lett.} \textbf{132} (2024) 162301,
+\href{https://arxiv.org/abs/2307.05987}{arXiv:2307.05987 [hep-th]}.
+
+\bibitem{Gavassino:2024}
+L.~Gavassino,
+``Convergence of the hydrodynamic gradient expansion in relativistic kinetic theory,''
+\emph{Phys.\ Rev.\ D} \textbf{110} (2024) 094012,
+\href{https://arxiv.org/abs/2408.14316}{arXiv:2408.14316 [nucl-th]}.
+
+\bibitem{Gavassino:2025rad}
+L.~Gavassino,
+``Causality constraints on radiative transfer,''
+\emph{Phys.\ Rev.\ D} \textbf{111} (2025) 103011,
+\href{https://arxiv.org/abs/2502.08740}{arXiv:2502.08740 [nucl-th]}.
+
+\bibitem{Gavassino:2026prl}
+L.~Gavassino,
+``The diffusion equation is compatible with special relativity,''
+\emph{Phys.\ Rev.\ Lett.} \textbf{137} (2026) 022302,
+\href{https://arxiv.org/abs/2601.19464}{arXiv:2601.19464 [gr-qc]}.
+
+\bibitem{Gavassino:2026plb}
+L.~Gavassino,
+``How acausal equations emerge from causal dynamics,''
+\emph{Phys.\ Lett.\ B} \textbf{883} (2026) 141131,
+\href{https://arxiv.org/abs/2604.07031}{arXiv:2604.07031 [nucl-th]}.
+
+\bibitem{Brants:2026}
+R.~Brants,
+``Causal UV completions of relativistic hydrodynamics,''
+\href{https://arxiv.org/abs/2605.21377}{arXiv:2605.21377 [hep-th]} (May 2026).
+
+\bibitem{Gavassino:2026prx}
+L.~Gavassino,
+``The Lorentzian geometry of relaxation,''
+\emph{Phys.\ Rev.\ X} \textbf{16} (2026) 041060,
+\href{https://arxiv.org/abs/2607.10148}{arXiv:2607.10148 [nucl-th]}.
+
+\bibitem{Gavassino:2026diamond}
+L.~Gavassino,
+``The causal diamond of relativistic hydrodynamics,''
+\href{https://arxiv.org/abs/2610.02416}{arXiv:2610.02416 [nucl-th]} (Oct.\ 2026).
+
+\bibitem{Gavassino:2026resum}
+L.~Gavassino,
+``Exact resummation of hydrodynamics for arbitrary elastic scattering integral,''
+\href{https://arxiv.org/abs/2610.05930}{arXiv:2610.05930 [cond-mat.stat-mech]} (Oct.\ 2026).
+
+\bibitem{Gavassino:2026nn}
+L.~Gavassino, Z.-L.~Zhou, and J.~Noronha,
+``Hydrodynamic Universality Classes in Non-Normal Kinetic Theory,''
+\href{https://arxiv.org/abs/2612.10150}{arXiv:2612.10150 [hep-th]} (Dec.\ 2026).
+
+\bibitem{Bajec:2024}
+M.~Bajec, S.~Grozdanov, and A.~Soloviev,
+``Spectra of correlators in the relaxation time approximation of kinetic theory,''
+\emph{JHEP} \textbf{08} (2024) 065,
+\href{https://arxiv.org/abs/2403.17769}{arXiv:2403.17769 [hep-th]}.
+
+\bibitem{Gueneau:2025}
+M.~Gu\'eneau, S.~N.~Majumdar, and G.~Schehr,
+``Large Deviations in Switching Diffusion: from Free Cumulants to Dynamical Transitions,''
+\emph{Phys.\ Rev.\ Lett.} \textbf{135} (2025) 067102,
+\href{https://arxiv.org/abs/2501.13754}{arXiv:2501.13754 [cond-mat.stat-mech]}.
+
+\bibitem{Gueneau:2026}
+M.~Gu\'eneau, T.~Schorlepp, S.~N.~Majumdar, and G.~Schehr,
+``Large Deviations in Switching Diffusion: Dynamical Condensation and Diffusivity BBP Transition,''
+\href{https://arxiv.org/abs/2610.25072}{arXiv:2610.25072 [cond-mat.stat-mech]} (Oct.\ 2026).
+
+\bibitem{Grozdanov:2019uhi}
+S.~Grozdanov, P.~K.~Kovtun, A.~O.~Starinets, and P.~Tadi\'c,
+``The complex life of hydrodynamic modes,''
+\emph{JHEP} \textbf{11} (2019) 097,
+\href{https://arxiv.org/abs/1904.12862}{arXiv:1904.12862 [hep-th]}.
+
+\bibitem{Grozdanov:2020uni}
+S.~Grozdanov,
+``Bounds on transport from univalence and pole-skipping,''
+\emph{Phys.\ Rev.\ Lett.} \textbf{126} (2021) 051601,
+\href{https://arxiv.org/abs/2008.00888}{arXiv:2008.00888 [hep-th]}.
+
+\bibitem{Heller:2020uuy}
+M.~P.~Heller, A.~Serantes, M.~Spali\'nski, V.~Svensson, and B.~Withers,
+``Convergence of hydrodynamic modes: insights from kinetic theory and holography,''
+\emph{SciPost Phys.} \textbf{10} (2021) 123,
+\href{https://arxiv.org/abs/2012.15393}{arXiv:2012.15393 [hep-th]}.
+
+\bibitem{Romatschke:2015gic}
+P.~Romatschke,
+``Retarded Correlators in Kinetic Theory: Branch Cuts, Poles and Hydrodynamic Onset Transitions,''
+\emph{Eur.\ Phys.\ J.\ C} \textbf{76} (2016) 352,
+\href{https://arxiv.org/abs/1512.02641}{arXiv:1512.02641 [hep-th]}.
+
+\bibitem{Hoult:2023clg}
+R.~E.~Hoult and P.~Kovtun,
+``Causality and classical dispersion relations,''
+\emph{Phys.\ Rev.\ D} \textbf{109} (2024) 046018,
+\href{https://arxiv.org/abs/2309.11703}{arXiv:2309.11703 [hep-th]}.
+
+\bibitem{Hoult:2025aniso}
+R.~E.~Hoult,
+``Causality constraints and anisotropic states,''
+\href{https://arxiv.org/abs/2512.24819}{arXiv:2512.24819 [hep-th]} (Dec.\ 2025).
+
+\bibitem{Voiculescu:1986}
+D.~Voiculescu,
+``Addition of certain non-commuting random variables,''
+\emph{J.\ Funct.\ Anal.} \textbf{66} (1986) 323--346.
+
+\bibitem{Speicher:1994}
+R.~Speicher,
+``Multiplicative functions on the lattice of non-crossing partitions and free convolution,''
+\emph{Math.\ Ann.} \textbf{298} (1994) 611--628.
+
+\bibitem{Biane:1998}
+P.~Biane,
+``Processes with free increments,''
+\emph{Math.\ Z.} \textbf{227} (1998) 143--174.
+
+\bibitem{NicaSpeicher:2006}
+A.~Nica and R.~Speicher,
+\emph{Lectures on the Combinatorics of Free Probability},
+LMS Lecture Note Series \textbf{335}, Cambridge Univ.\ Press, Cambridge (2006).
+
+\bibitem{BelinschiBercovici:2007}
+S.~T.~Belinschi and H.~Bercovici,
+``A new approach to subordination results in free probability,''
+\emph{J.\ Anal.\ Math.} \textbf{101} (2007) 357--365.
+
+\bibitem{Belinschi:2017}
+S.~T.~Belinschi, T.~Mai, and R.~Speicher,
+``Analytic subordination theory of operator-valued free additive convolution and the solution of a general random matrix problem,''
+\emph{J.\ Reine Angew.\ Math.} \textbf{732} (2017) 21--53,
+\href{https://arxiv.org/abs/1303.3196}{arXiv:1303.3196 [math.OA]}.
+
+\bibitem{Egervary:1954}
+E.~Egerv\'ary,
+``On the contractive linear transformations of $n$-dimensional vector space,''
+\emph{Acta Sci.\ Math.\ (Szeged)} \textbf{15} (1954) 178--182.
+
+\bibitem{LevyShalit:2014}
+E.~Levy and O.~Shalit,
+``Dilation theory in finite dimensions: the possible, the impossible and the unknown,''
+\emph{Rocky Mountain J.\ Math.} \textbf{44} (2014) 203--221,
+\href{https://arxiv.org/abs/1012.4514}{arXiv:1012.4514 [math.FA]}.
+
+\bibitem{SzNagyFoias:2010}
+B.~Sz.-Nagy, C.~Foias, H.~Bercovici, and L.~K\'erchy,
+\emph{Harmonic Analysis of Operators on Hilbert Space}, 2nd ed.,
+Universitext, Springer, New York (2010).
+
+\bibitem{Rogosinski:1932}
+W.~Rogosinski,
+``\"Uber positive harmonische Entwicklungen und typisch-reelle Potenzreihen,''
+\emph{Math.\ Z.} \textbf{35} (1932) 93--121.
+
+\bibitem{Aronszajn:1957}
+N.~Aronszajn,
+``On a problem of Weyl in the theory of singular Sturm--Liouville equations,''
+\emph{Amer.\ J.\ Math.} \textbf{79} (1957) 597--610.
+
+\bibitem{Donoghue:1974}
+W.~F.~Donoghue,
+\emph{Monotone Matrix Functions and Analytic Continuation},
+Grundlehren der mathematischen Wissenschaften \textbf{207}, Springer, Berlin (1974).
+
+\bibitem{Akhiezer:1965}
+N.~I.~Akhiezer,
+\emph{The Classical Moment Problem and Some Related Questions in Analysis},
+Oliver \& Boyd, Edinburgh (1965).
+
+\bibitem{Kato:1995}
+T.~Kato,
+\emph{Perturbation Theory for Linear Operators}, 2nd ed.,
+Grundlehren der mathematischen Wissenschaften \textbf{132}, Springer, Berlin (1995).
+
+\bibitem{Gronwall:1914}
+T.~H.~Gronwall,
+``Some remarks on conformal representation,''
+\emph{Ann.\ of Math.} \textbf{16} (1914--1915) 72--76.
+
+\bibitem{Cohn:1922}
+A.~Cohn,
+``\"Uber die Anzahl der Wurzeln einer algebraischen Gleichung in einem Kreise,''
+\emph{Math.\ Z.} \textbf{14} (1922) 110--148.
+
+\bibitem{Marden:1966}
+M.~Marden,
+\emph{Geometry of Polynomials}, 2nd ed.,
+Mathematical Surveys \textbf{3}, AMS, Providence (1966).
+
+\bibitem{Krein:1977}
+M.~G.~Krein and A.~A.~Nudelman,
+\emph{The Markov Moment Problem and Extremal Problems},
+Transl.\ Math.\ Monogr.\ \textbf{50}, AMS, Providence (1977).
+
+\bibitem{KreinLanger:1977}
+M.~G.~Krein and H.~Langer,
+``\"Uber einige Fortsetzungsprobleme, die eng mit der Theorie hermitescher Operatoren im Raume $\Pi_\kappa$ zusammenh\"angen. I. Einige Funktionenklassen und ihre Darstellungen,''
+\emph{Math.\ Nachr.} \textbf{77} (1977) 187--236.
+
+\bibitem{DerkachHassiDeSnoo:2002}
+V.~Derkach, S.~Hassi, and H.~de~Snoo,
+``Rank one perturbations in a Pontryagin space with one negative square,''
+\emph{J.\ Funct.\ Anal.} \textbf{188} (2002) 317--349.
+
+\bibitem{ShizutaKawashima:1985}
+Y.~Shizuta and S.~Kawashima,
+``Systems of equations of hyperbolic-parabolic type with applications to the discrete Boltzmann equation,''
+\emph{Hokkaido Math.\ J.} \textbf{14} (1985) 249--275.
+
+\bibitem{GerochLindblom:1990}
+R.~Geroch and L.~Lindblom,
+``Dissipative relativistic fluid theories of divergence type,''
+\emph{Phys.\ Rev.\ D} \textbf{41} (1990) 1855--1861.
+
+\bibitem{HeltonVinnikov:2007}
+J.~W.~Helton and V.~Vinnikov,
+``Linear matrix inequality representation of sets,''
+\emph{Comm.\ Pure Appl.\ Math.} \textbf{60} (2007) 654--674.
+
+\bibitem{Grinshpan:2016}
+A.~Grinshpan, D.~S.~Kaliuzhnyi-Verbovetskyi, V.~Vinnikov, and H.~J.~Woerdeman,
+``Stable and real-zero polynomials in two variables,''
+\emph{Multidimens.\ Syst.\ Signal Process.} \textbf{27} (2016) 1--26,
+\href{https://arxiv.org/abs/1306.6655}{arXiv:1306.6655 [math.FA]}.
+
+\bibitem{Knese:2019}
+G.~Knese,
+``Global bounds on stable polynomials,''
+\emph{Complex Anal.\ Oper.\ Theory} \textbf{13} (2019), no.~4, 1895--1915,
+\href{https://arxiv.org/abs/1708.01699}{arXiv:1708.01699 [math.CV]}.
+
+\bibitem{Baran:2026}
+R.~Baran, P.~Pikul, H.~J.~Woerdeman, and M.~Wojtylak,
+``The classes of bivariate Schur and Herglotz matrix-valued rational functions: realizations, symmetrizations, and related determinantal representations,''
+\href{https://arxiv.org/abs/2609.03054}{arXiv:2609.03054 [math.FA]} (Sep.\ 2026).
+
+\bibitem{Heinavaara:2025}
+O.~Hein\"avaara,
+``Tracial joint spectral measures,''
+\emph{Invent.\ Math.} \textbf{239} (2025) 505--526,
+\href{https://arxiv.org/abs/2310.03227}{arXiv:2310.03227 [math.FA]}.
+
+\bibitem{DinhLeVuong:2026}
+T.~H.~Dinh, C.~T.~Le, and T.~D.~Vuong,
+``Positive Planar Measures for Spectral Pinching and the Corrected BMV Conjecture,''
+\href{https://arxiv.org/abs/2610.31851}{arXiv:2610.31851 [math.FA]} (Oct.\ 2026).
+
+\bibitem{PaunescuRadulescuThom:2026}
+L.~P\u{a}unescu, F.~R\u{a}dulescu, and A.~Thom,
+``The Bessis Moussa Villani conjecture in finite von Neumann algebras,''
+\href{https://arxiv.org/abs/2611.23122}{arXiv:2611.23122 [math.OA]} (Nov.\ 2026).
+
+\bibitem{DinhHoLe:2026}
+T.~H.~Dinh, C.~T.~Le, and M.~T.~Ho,
+``The Corrected BMV Conjecture and Centrality in Finite von Neumann Algebras,''
+\href{https://arxiv.org/abs/2612.04952}{arXiv:2612.04952 [math.OA]} (Dec.\ 2026).
+
+\bibitem{Bemfica:2018}
+F.~S.~Bemfica, M.~M.~Disconzi, and J.~Noronha,
+``Causality and existence of solutions of relativistic viscous fluid dynamics with gravity,''
+\emph{Phys.\ Rev.\ D} \textbf{98} (2018) 104064,
+\href{https://arxiv.org/abs/1708.06255}{arXiv:1708.06255 [gr-qc]}.
+
+\bibitem{Kovtun:2019}
+P.~Kovtun,
+``First-order relativistic hydrodynamics is stable,''
+\emph{JHEP} \textbf{10} (2019) 034,
+\href{https://arxiv.org/abs/1907.08191}{arXiv:1907.08191 [hep-th]}.
+
+\end{thebibliography}
+}
+
+\end{document}

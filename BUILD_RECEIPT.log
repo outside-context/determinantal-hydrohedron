@@ -1,0 +1,51 @@
+Lean (version 4.36.0, [platform redacted], commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+info: DeterminantalHydrohedron: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+✔ [2/7] Built DeterminantalHydrohedron (29s)
+ℹ [5/7] Built DeterminantalHydrohedron.AxiomAudit (1.2s)
+info: DeterminantalHydrohedron/AxiomAudit.lean:14:0: 'DeterminantalHydrohedron.finSum_ext' depends on axioms: [Quot.sound]
+info: DeterminantalHydrohedron/AxiomAudit.lean:15:0: 'DeterminantalHydrohedron.sq_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeterminantalHydrohedron/AxiomAudit.lean:16:0: 'DeterminantalHydrohedron.rpsd_of_cpsd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeterminantalHydrohedron/AxiomAudit.lean:17:0: 'DeterminantalHydrohedron.theorem_A0_real_complex_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeterminantalHydrohedron/AxiomAudit.lean:18:0: 'DeterminantalHydrohedron.theorem_A0_reversibility_preserved' does not depend on any axioms
+info: DeterminantalHydrohedron/AxiomAudit.lean:19:0: 'DeterminantalHydrohedron.theorem_A1_cayley_scalar_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeterminantalHydrohedron/AxiomAudit.lean:20:0: 'DeterminantalHydrohedron.theorem_A1_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeterminantalHydrohedron/AxiomAudit.lean:21:0: 'DeterminantalHydrohedron.theorem_A1_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeterminantalHydrohedron/AxiomAudit.lean:22:0: 'DeterminantalHydrohedron.theorem_A1_witness_3D_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeterminantalHydrohedron/AxiomAudit.lean:23:0: 'DeterminantalHydrohedron.theorem_A1_witness_4D_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeterminantalHydrohedron/AxiomAudit.lean:24:0: 'DeterminantalHydrohedron.theorem_A1_strict_separation_rational' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DeterminantalHydrohedron/AxiomAudit.lean:25:0: 'DeterminantalHydrohedron.phiDiff_inv_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeterminantalHydrohedron/AxiomAudit.lean:26:0: 'DeterminantalHydrohedron.phiDiff_inv_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeterminantalHydrohedron/AxiomAudit.lean:27:0: 'DeterminantalHydrohedron.theorem_A3_order4_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeterminantalHydrohedron/AxiomAudit.lean:28:0: 'DeterminantalHydrohedron.theorem_A3_order6_upper_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeterminantalHydrohedron/AxiomAudit.lean:29:0: 'DeterminantalHydrohedron.theorem_A3_order6_lower_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeterminantalHydrohedron/AxiomAudit.lean:30:0: 'DeterminantalHydrohedron.theorem_A3_order6_width_factorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DeterminantalHydrohedron/AxiomAudit.lean:31:0: 'DeterminantalHydrohedron.theorem_A3_sound_order3_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeterminantalHydrohedron/AxiomAudit.lean:32:0: 'DeterminantalHydrohedron.cert_order6_rev_infeasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeterminantalHydrohedron/AxiomAudit.lean:33:0: 'DeterminantalHydrohedron.theorem_A3_order8_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeterminantalHydrohedron/AxiomAudit.lean:34:0: 'DeterminantalHydrohedron.cert_order8_rev_infeasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeterminantalHydrohedron/AxiomAudit.lean:35:0: 'DeterminantalHydrohedron.theorem_A4_numrange_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeterminantalHydrohedron/AxiomAudit.lean:36:0: 'DeterminantalHydrohedron.theorem_A4_trig_wedge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeterminantalHydrohedron/AxiomAudit.lean:37:0: 'DeterminantalHydrohedron.theorem_A5_kato_sectorial_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeterminantalHydrohedron/AxiomAudit.lean:38:0: 'DeterminantalHydrohedron.theorem_A5_companion_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeterminantalHydrohedron/AxiomAudit.lean:39:0: 'DeterminantalHydrohedron.cert_N5_strict_separation_coercivity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DeterminantalHydrohedron/AxiomAudit.lean:40:0: 'DeterminantalHydrohedron.cert_N5_strict_separation_arithmetic' depends on axioms: [propext, Quot.sound]
+info: DeterminantalHydrohedron/AxiomAudit.lean:41:0: 'DeterminantalHydrohedron.cert_N5_charpoly_det5' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeterminantalHydrohedron/AxiomAudit.lean:42:0: 'DeterminantalHydrohedron.cert_N5_bezout_discriminant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeterminantalHydrohedron/AxiomAudit.lean:43:0: 'DeterminantalHydrohedron.cert_N5_double_root_implies_disc_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DeterminantalHydrohedron/AxiomAudit.lean:44:0: 'DeterminantalHydrohedron.cert_N5_disc_coeffs_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeterminantalHydrohedron/AxiomAudit.lean:45:0: 'DeterminantalHydrohedron.cert_N5_schur_cohn_284881' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeterminantalHydrohedron/AxiomAudit.lean:46:0: 'DeterminantalHydrohedron.cert_N5_parity_involution' depends on axioms: [propext, Quot.sound]
+info: DeterminantalHydrohedron/AxiomAudit.lean:47:0: 'DeterminantalHydrohedron.cert_N5_kato_sectorial_rho_sq' depends on axioms: [propext, Quot.sound]
+info: DeterminantalHydrohedron/AxiomAudit.lean:48:0: 'DeterminantalHydrohedron.cert_N5_beta4_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeterminantalHydrohedron/AxiomAudit.lean:49:0: 'DeterminantalHydrohedron.cert_N5_nonnormal_and_schur_invariants' depends on axioms: [propext, Quot.sound]
+info: DeterminantalHydrohedron/AxiomAudit.lean:52:0: [AXIOM GATE PASSED] All 36 designated theorems + ALL 203 DeterminantalHydrohedron.* declarations verified: 0 sorry, 0 native_decide, strictly [propext, Classical.choice, Quot.sound].
+Build completed successfully (7 jobs).

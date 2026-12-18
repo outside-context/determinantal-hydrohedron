@@ -1,0 +1,10 @@
+name = "DeterminantalHydrohedron"
+version = "0.1.0"
+defaultTargets = ["DeterminantalHydrohedron", "AxiomAudit"]
+
+[[lean_lib]]
+name = "DeterminantalHydrohedron"
+
+[[lean_lib]]
+name = "AxiomAudit"
+roots = ["DeterminantalHydrohedron.AxiomAudit"]
